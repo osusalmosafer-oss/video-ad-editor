@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة العز | طلب حجز</title>
+<meta name="description" content="أرسل تفاصيل حجزك وسيتواصل معك فريق رحلة العز عبر الواتساب.">
+<meta name="theme-color" content="#0b0f12">
+<link rel="icon" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f12;--card:#12181c;--line:#252d33;--gold:#b79b5e;--gold2:#d6bd84;--text:#f2ede2;--mute:#8d949a}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:Tajawal,system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:560px;margin:0 auto;padding:24px 16px 48px}
+header{text-align:center;margin-bottom:20px}
+header img{width:150px;height:150px;border-radius:50%}
+h1{font-size:22px;margin:8px 0 4px;color:var(--gold2)}
+header p{margin:0;color:var(--mute);font-size:15px}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.row>div{min-width:0}input[type=date]{min-width:0;-webkit-appearance:none;appearance:none;height:48px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:14px;margin:14px 0 6px;color:var(--gold2);font-weight:500}
+label small{color:var(--mute);font-weight:400}
+input,select,textarea{width:100%;background:#0b0f12;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+textarea{min-height:80px;resize:vertical}
+input[type=date]{color-scheme:dark}
+button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#14110a;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+button:active{transform:scale(.98)}
+.note{text-align:center;color:var(--mute);font-size:13px;margin-top:14px}
+.hp{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="wrap" style="position:relative">
+  <header>
+    <img src="logo.jpg" alt="رحلة العز - Journey of Glory">
+    <h1>طلب حجز</h1>
+    <p>عبّ بياناتك ونحوّلك للواتساب برسالة جاهزة</p>
+  </header>
+
+  <form id="f" autocomplete="off" novalidate>
+    <label for="name">الاسم الكامل *</label>
+    <input id="name" maxlength="60" required>
+
+    <label for="city">الوجهة *</label>
+    <select id="city" required>
+      <option value="">اختر...</option>
+      <option>مكة المكرمة</option>
+      <option>المدينة المنورة</option>
+      <option>مكة والمدينة</option>
+      <option>أخرى</option>
+    </select>
+
+    <label for="hotel">اسم الفندق *</label>
+    <input id="hotel" maxlength="80" required>
+
+    <div class="row">
+      <div><label for="cin">تاريخ الوصول *</label><input type="date" id="cin" required></div>
+      <div><label for="cout">تاريخ المغادرة *</label><input type="date" id="cout" required></div>
+    </div>
+
+    <div class="row">
+      <div><label for="adults">عدد البالغين *</label><input type="number" id="adults" min="1" max="99" value="2" inputmode="numeric" required></div>
+      <div><label for="kids">عدد الأطفال</label><input type="number" id="kids" min="0" max="99" value="0" inputmode="numeric"></div>
+    </div>
+
+    <div class="row">
+      <div><label for="rooms">عدد الغرف *</label><input type="number" id="rooms" min="1" max="99" value="1" inputmode="numeric" required></div>
+      <div>
+        <label for="rtype">نوع الغرفة</label>
+        <select id="rtype">
+          <option value="">أي نوع</option>
+          <option>مفردة</option><option>مزدوجة</option><option>ثلاثية</option>
+          <option>رباعية</option><option>خماسية</option><option>جناح</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="view">الإطلالة <small>(اختياري)</small></label>
+    <select id="view">
+      <option value="">لا يهم</option><option>إطلالة على الحرم</option><option>بدون إطلالة</option>
+    </select>
+
+    <label for="notes">ملاحظات <small>(اختياري)</small></label>
+    <textarea id="notes" maxlength="300"></textarea>
+
+    <input class="hp" id="website" tabindex="-1" aria-hidden="true">
+    <button type="submit">إرسال عبر واتساب</button>
+    <p class="note">سيُفتح الواتساب برسالة جاهزة، راجعها ثم اضغط إرسال.</p>
+  </form>
+</div>
+
+<script>
+const PHONE = "966555059657";
+const $ = id => document.getElementById(id);
+const today = new Date().toISOString().slice(0,10);
+$("cin").min = today; $("cout").min = today;
+$("cin").addEventListener("change", () => { $("cout").min = $("cin").value || today; });
+
+// تنظيف النص: إزالة الأحرف الخاصة بالتحكم وتقليص المسافات
+const clean = s => (s||"").replace(/[\u0000-\u001f\u007f]+/g," ").replace(/\s+/g," ").trim();
+
+$("f").addEventListener("submit", e => {
+  e.preventDefault();
+  if ($("website").value) return;               // فخ للبوتات
+  const v = {
+    name: clean($("name").value), city: $("city").value, hotel: clean($("hotel").value),
+    cin: $("cin").value, cout: $("cout").value,
+    adults: parseInt($("adults").value,10), kids: parseInt($("kids").value,10) || 0,
+    rooms: parseInt($("rooms").value,10), rtype: $("rtype").value, view: $("view").value,
+    notes: clean($("notes").value)
+  };
+  if (!v.name || !v.city || !v.hotel || !v.cin || !v.cout || !(v.adults>0) || !(v.rooms>0)) {
+    alert("فضلاً عبّ الحقول المطلوبة (*)"); return;
+  }
+  if (v.cout <= v.cin) { alert("تاريخ المغادرة يجب أن يكون بعد الوصول"); return; }
+  const nights = Math.round((new Date(v.cout) - new Date(v.cin)) / 864e5);
+  const lines = [
+    "السلام عليكم، أرغب بطلب حجز عبر رحلة العز:",
+    "",
+    "👤 الاسم: " + v.name,
+    "📍 الوجهة: " + v.city,
+    "🏨 الفندق: " + v.hotel,
+    "📅 الوصول: " + v.cin,
+    "📅 المغادرة: " + v.cout + " (" + nights + " ليلة)",
+    "👥 البالغين: " + v.adults + (v.kids ? " | الأطفال: " + v.kids : ""),
+    "🛏 الغرف: " + v.rooms + (v.rtype ? " (" + v.rtype + ")" : "")
+  ];
+  if (v.view) lines.push("🕋 الإطلالة: " + v.view);
+  if (v.notes) lines.push("📝 ملاحظات: " + v.notes);
+  window.location.href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.join("\n"));
+});
+</script>
+</body>
+</html>
