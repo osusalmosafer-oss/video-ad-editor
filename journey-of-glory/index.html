@@ -118,16 +118,16 @@ $("f").addEventListener("submit", e => {
   const lines = [
     "السلام عليكم، أرغب بطلب حجز عبر رحلة العز:",
     "",
-    "👤 الاسم: " + v.name,
-    "📍 الوجهة: " + v.city,
-    "🏨 الفندق: " + v.hotel,
-    "📅 الوصول: " + v.cin,
-    "📅 المغادرة: " + v.cout + " (" + nights + " ليلة)",
-    "👥 البالغين: " + v.adults + (v.kids ? " | الأطفال: " + v.kids : ""),
-    "🛏 الغرف: " + v.rooms + (v.rtype ? " (" + v.rtype + ")" : "")
+    "الاسم: " + v.name,
+    "الوجهة: " + v.city,
+    "الفندق: " + v.hotel,
+    "الوصول: " + v.cin,
+    "المغادرة: " + v.cout + " (" + nights + " ليلة)",
+    "البالغين: " + v.adults + (v.kids ? " | الأطفال: " + v.kids : ""),
+    "الغرف: " + v.rooms + (v.rtype ? " (" + v.rtype + ")" : "")
   ];
-  if (v.view) lines.push("🕋 الإطلالة: " + v.view);
-  if (v.notes) lines.push("📝 ملاحظات: " + v.notes);
+  if (v.view) lines.push("الإطلالة: " + v.view);
+  if (v.notes) lines.push("ملاحظات: " + v.notes);
   window.location.href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.join("\n"));
 });
 </script>
