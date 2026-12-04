@@ -1,0 +1,165 @@
+{
+ "name": "عرض فندق فوكو مكة",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "bpm": 120,
+ "beatsPerBar": 4,
+ "beatOffset": 0,
+ "palette": {
+  "bg": "#1F2449",
+  "ink": "#FFFFFF",
+  "acc": "#2884FF",
+  "clay": "#1C6FE0",
+  "hi": "#7FB4FF",
+  "mut": "#A9B1D6"
+ },
+ "fonts": {
+  "display": "Cairo",
+  "body": "Cairo",
+  "num": "Cairo"
+ },
+ "extraFonts": [
+  {
+   "family": "Cairo",
+   "file": "assets/Cairo-900.ttf",
+   "weight": "900"
+  }
+ ],
+ "images": {
+  "logoDark": "assets/logo-vertical-on-dark.png",
+  "logoColor": "assets/logo-vertical-color.png",
+  "icon": "assets/icon-on-dark.png"
+ },
+ "post": {
+  "grain": 0.0,
+  "vignette": 0.0
+ },
+ "offer": {
+  "_ملاحظة": "هذا هو الملف الوحيد اللي تغيّره كل عرض. بعده شغّل: python3 build.py",
+  "hook": "غرفة تكفي أربعة أشخاص في مكة، بكم تتوقع؟",
+  "hookEmphasis": "بكم تتوقع؟",
+  "teaser": "جرّب تخمّن.",
+  "price": 225,
+  "priceSpoken": "مئتين وخمسة وعشرين",
+  "unit": "ريال",
+  "per": "لليلة",
+  "capacity": "أربعة أشخاص",
+  "capacityCount": 4,
+  "features": [
+   "مواصلات مجانية",
+   "على مدار 24 ساعة"
+  ],
+  "featuresSpoken": "ومعها مواصلات مجانية على مدار أربعة وعشرين ساعة.",
+  "hotel": "فندق فوكو مكة",
+  "endDate": "18/12",
+  "cta": "للحجز والاستفسار",
+  "ctaSpoken": "للحجز والاستفسار تواصل معنا، والرابط في البايو.",
+  "whatsapp": "+966 56 640 3938",
+  "bio": "الرابط في البايو"
+ },
+ "timing": {
+  "snap": "none",
+  "leadIn": 0.3,
+  "gap": 0.2,
+  "startPad": 0.25,
+  "tail": 0.9
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "file": "scenes/s1.js",
+   "lines": [
+    "l1"
+   ],
+   "minDur": 3.0
+  },
+  {
+   "id": "s2",
+   "file": "scenes/s2.js",
+   "lines": [
+    "l2"
+   ],
+   "minDur": 2.2,
+   "transition": {
+    "type": "wipe",
+    "dur": 0.32,
+    "dir": "ltr",
+    "bar": 60,
+    "color": "#2884FF",
+    "ease": "expoInOut"
+   }
+  },
+  {
+   "id": "s3",
+   "file": "scenes/s3.js",
+   "lines": [
+    "l3"
+   ],
+   "minDur": 3.4,
+   "transition": {
+    "type": "flash",
+    "dur": 0.2
+   }
+  },
+  {
+   "id": "s4",
+   "file": "scenes/s4.js",
+   "lines": [
+    "l4"
+   ],
+   "minDur": 2.8,
+   "transition": {
+    "type": "push",
+    "dur": 0.34,
+    "dir": "up",
+    "ease": "expoInOut"
+   }
+  },
+  {
+   "id": "s5",
+   "file": "scenes/s5.js",
+   "lines": [
+    "l5"
+   ],
+   "minDur": 4.4,
+   "transition": {
+    "type": "wipe",
+    "dur": 0.32,
+    "dir": "rtl",
+    "bar": 60,
+    "color": "#2884FF",
+    "ease": "expoInOut"
+   }
+  },
+  {
+   "id": "s6",
+   "file": "scenes/s6.js",
+   "lines": [
+    "l6"
+   ],
+   "minDur": 3.4,
+   "transition": {
+    "type": "iris",
+    "dur": 0.4,
+    "at": [
+     540,
+     900
+    ],
+    "ease": "expoInOut"
+   }
+  },
+  {
+   "id": "s7",
+   "file": "scenes/s7.js",
+   "lines": [
+    "l8"
+   ],
+   "minDur": 5.2,
+   "transition": {
+    "type": "crossfade",
+    "dur": 0.4
+   }
+  }
+ ]
+}
