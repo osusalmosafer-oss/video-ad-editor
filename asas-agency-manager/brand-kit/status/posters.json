@@ -1,0 +1,61 @@
+{
+ "whatsapp": "+966 56 640 3938",
+ "handle": "@osusalmosafer",
+ "posters": [
+  {
+   "id": "jumaa-salawat",
+   "kind": "salawat",
+   "tag": "جمعة مباركة",
+   "h": "اللهم صلِّ وسلِّم<br>على نبينا محمد",
+   "sub": "نسأل الله لكم يوماً طيباً<br>وإجازة سعيدة",
+   "photo": "gate-real.jpg",
+   "pos": "center 18%",
+   "foot": "handle"
+  },
+  {
+   "id": "offer-voco",
+   "kind": "offer",
+   "tag": "عرض",
+   "h": "سكن في مكة بـ <mark>225 ريال</mark>",
+   "sub": "لليلة، ويكفي لأربعة أشخاص",
+   "chips": [
+    "مواصلات مجانية على مدار الساعة"
+   ],
+   "hotel": "فندق فوكو مكة",
+   "until": "العرض حتى 18/12",
+   "photo": "haram-courtyard-a.jpg",
+   "pos": "center 22%",
+   "foot": "wa"
+  },
+  {
+   "id": "reminder-dates",
+   "kind": "reminder",
+   "tag": "تذكير",
+   "h": "أرسل لنا <mark>تاريخ وصولك</mark><br>وعدد الأشخاص",
+   "sub": "ونعطيك السعر الدقيق",
+   "photo": "jabal-omar-towers.jpg",
+   "pos": "center 14%",
+   "foot": "wa"
+  },
+  {
+   "id": "tip-luggage",
+   "kind": "tip",
+   "tag": "نصيحة",
+   "h": "حفظ الأمتعة <mark>مجاني</mark>",
+   "sub": "مواقع حفظ الأمتعة<br>في المسجد الحرام",
+   "photo": "luggage-center2.jpg",
+   "pos": "center 30%",
+   "foot": "handle"
+  },
+  {
+   "id": "tip-musalla",
+   "kind": "tip",
+   "tag": "نصيحة",
+   "h": "مصلى برج الساعة؟<br><mark>حسب إدارة الفندق</mark>",
+   "sub": "أحياناً يسمحون وأحياناً لا",
+   "photo": "haram-wide.jpg",
+   "pos": "center 20%",
+   "foot": "handle"
+  }
+ ]
+}
