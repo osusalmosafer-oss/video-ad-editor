@@ -43,7 +43,7 @@ const body = p => {
   let main;
   if (p.kind === 'salawat') main = `<div class=card><h1>${p.h}</h1></div>${sub}`;
   else if (p.kind === 'offer') main = `<h1>${p.h}</h1>${sub}<div class=chips>${(p.chips||[]).map(c => `<div class=chip>${c}</div>`).join('')}</div><div class=hotel>${p.hotel||''}</div>${p.until ? `<div class=until>${p.until}</div>` : ''}`;
-  else main = `<h1>${p.h}</h1>${sub}`;
+  else main = `<h1${p.fs ? ` style="font-size:${p.fs}px"` : ""}>${p.h}</h1>${sub}`;
   const foot = p.foot === 'wa' ? `<div class="foot"><div>راسلنا على الواتساب<br><span class=wa>${cfg.whatsapp}</span></div></div>` : `<div class=foot><div style="direction:ltr">${cfg.handle}</div></div>`;
   return `<div class=photo style="background-image:url(data:image/jpeg;base64,${fs.readFileSync(path.join(__dirname,'..','carousel','bg',p.photo)).toString('base64')});background-position:${p.pos||'center'}"></div><div class=tint></div>
 <div class=logo><img src="${logo}"></div><div class=tag><span>${p.tag}</span></div><div class=main>${main}</div>${foot}`;

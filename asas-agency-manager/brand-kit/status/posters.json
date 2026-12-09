@@ -56,6 +56,80 @@
    "photo": "haram-wide.jpg",
    "pos": "center 20%",
    "foot": "handle"
+  },
+  {
+   "id": "tip-door-1",
+   "kind": "tip",
+   "tag": "نصيحة",
+   "h": "أقرب باب للحرم؟<br><mark>باب الملك عبدالعزيز (1)</mark>",
+   "fs": 88,
+   "sub": "لنزلاء العليان جراند<br>والشهداء وسويس أوتيل مكة",
+   "photo": "gate-real.jpg",
+   "pos": "center 18%",
+   "foot": "handle"
+  },
+  {
+   "id": "tip-door-79",
+   "kind": "tip",
+   "tag": "نصيحة",
+   "h": "أقرب باب للحرم؟<br><mark>باب الملك فهد (79)</mark>",
+   "fs": 96,
+   "sub": "لنزلاء أنجم وأبراج الكسوة",
+   "photo": "haram-courtyard-b.jpg",
+   "pos": "center 30%",
+   "foot": "handle"
+  },
+  {
+   "id": "tip-door-19",
+   "kind": "tip",
+   "tag": "نصيحة",
+   "h": "أقرب باب للحرم؟<br><mark>باب السلام (19)</mark>",
+   "fs": 100,
+   "sub": "للقادم من محبس الجن",
+   "photo": "haram-wide.jpg",
+   "pos": "center 20%",
+   "foot": "handle"
+  },
+  {
+   "id": "jumaa-salawat-2",
+   "kind": "salawat",
+   "tag": "جمعة مباركة",
+   "h": "اللهم صلِّ وسلِّم<br>على نبينا محمد",
+   "sub": "جمعة مباركة عليكم وعلى أهلكم",
+   "photo": "haram-courtyard-b.jpg",
+   "pos": "center 28%",
+   "foot": "handle"
+  },
+  {
+   "id": "reminder-voco-ends",
+   "kind": "reminder",
+   "tag": "تذكير",
+   "h": "عرض فوكو مكة<br><mark>ينتهي 18/12</mark>",
+   "sub": "225 ريال لليلة، تكفي 4 أشخاص",
+   "photo": "haram-courtyard-a.jpg",
+   "pos": "center 22%",
+   "foot": "wa"
+  },
+  {
+   "id": "tip-walk-distance",
+   "kind": "tip",
+   "tag": "نصيحة",
+   "h": "اسأل عن <mark>مسافة المشي</mark> الفعلية",
+   "fs": 100,
+   "sub": "مو بس المسافة على الخريطة",
+   "photo": "jabal-omar-towers.jpg",
+   "pos": "center 14%",
+   "foot": "handle"
+  },
+  {
+   "id": "reminder-general",
+   "kind": "reminder",
+   "tag": "تذكير",
+   "h": "فنادق مكة<br><mark>بأفضل الأسعار</mark>",
+   "sub": "أرسل لنا تاريخ وصولك وعدد الأشخاص",
+   "photo": "haram-wide.jpg",
+   "pos": "center 24%",
+   "foot": "wa"
   }
  ]
 }
