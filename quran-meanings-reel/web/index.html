@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تدبر وازداد — آية النور</title>
+<style>
+@font-face{font-family:"TjB";src:url(fonts/Tajawal-Black.ttf)}
+@font-face{font-family:"TjBold";src:url(fonts/Tajawal-Bold.ttf)}
+@font-face{font-family:"TjR";src:url(fonts/Tajawal-Regular.ttf)}
+@font-face{font-family:"Quran";src:url(fonts/amiri-quran-arabic-400-normal.woff2)}
+:root{--g1:#3f9a45;--g2:#2f7a3a;--ink:#25302a;--glass:rgba(255,255,255,.34)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#b9c7bd}
+#stage{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;
+  background:linear-gradient(180deg,#cfd9d2 0%,#b6c5ba 55%,#a7b9ac 100%)}
+.ray{position:absolute;top:-200px;width:260px;height:2400px;transform-origin:top center;
+  background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 75%);filter:blur(14px)}
+.bubble{position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.9) 0,rgba(255,255,255,.25) 22%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.35) 100%);
+  border:2px solid rgba(255,255,255,.45)}
+/* لوح الزجاج */
+#panel{position:absolute;left:90px;width:900px;border-radius:64px;overflow:hidden;
+  background:rgba(255,255,255,.28);
+  border:6px solid rgba(255,255,255,.7);
+  box-shadow:0 30px 70px rgba(30,60,45,.28),inset 0 0 0 2px rgba(255,255,255,.4)}
+#panel canvas{position:absolute;left:0;width:900px;height:900px}
+#panel .shine{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 28%,rgba(255,255,255,0) 70%,rgba(255,255,255,.12) 100%)}
+#sweep{position:absolute;top:0;bottom:0;width:340px;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));opacity:0}
+#ring{position:absolute;border:7px solid #5ed36a;border-radius:50%;opacity:0;pointer-events:none;
+  box-shadow:0 0 28px rgba(94,211,106,.8),inset 0 0 18px rgba(94,211,106,.5)}
+/* الآية */
+#qal{position:absolute;left:0;width:1080px;text-align:center;font:36px "TjBold";color:#3a4a41;top:1175px}
+#pill{position:absolute;left:100px;width:880px;height:170px;top:1220px;border-radius:44px;
+  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(238,246,240,.6));
+  border:4px solid rgba(255,255,255,.9);
+  box-shadow:0 16px 40px rgba(30,60,45,.22);
+  display:flex;align-items:center;justify-content:center;direction:rtl}
+#pill .chev{font:900 58px "TjB";color:var(--g1);position:absolute;top:50%;transform:translateY(-52%)}
+#pill .chev.r{right:26px}#pill .chev.l{left:26px}
+#words{display:flex;direction:rtl;gap:20px;align-items:baseline;font:100px/1.3 "Quran";white-space:nowrap}
+#words span{color:#2c3a32;display:inline-block;transition:none}
+#ref{position:absolute;left:0;width:1080px;text-align:center;top:1440px;font:34px "TjR";color:#4b5b52}
+#ref b{font:34px "TjR";background:rgba(255,255,255,.5);padding:4px 26px;border-radius:14px;border:2px solid rgba(255,255,255,.7)}
+/* بطاقة التدبر */
+#title{position:absolute;left:0;width:1080px;text-align:center;top:150px;font:96px "TjB";color:#2c3a32;opacity:0}
+#title i{font-style:normal;color:var(--g1);position:relative}
+#title i:after{content:"";position:absolute;left:-6px;right:-6px;bottom:-6px;height:10px;border-radius:6px;background:rgba(94,211,106,.55)}
+.row{position:absolute;left:90px;width:900px;height:124px;border-radius:34px;opacity:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(236,245,238,.66));
+  border:4px solid rgba(255,255,255,.95);box-shadow:0 12px 30px rgba(30,60,45,.2);
+  display:flex;align-items:center;direction:rtl;padding:0 34px}
+.row .w{font:76px/1.2 "Quran";color:#2f7a3a;min-width:290px;text-align:right}
+.row .sep{width:5px;height:70px;border-radius:3px;background:rgba(63,154,69,.5);margin:0 26px}
+.row .m{font:34px/1.4 "TjBold";color:#25302a;text-align:right;flex:1}
+.row .m b{display:block;font:36px/1.35 "TjB";color:#2f7a3a}
+#foot{position:absolute;left:90px;width:900px;border-radius:38px;opacity:0;padding:26px 40px;text-align:center;
+  background:linear-gradient(180deg,rgba(63,154,69,.95),rgba(47,122,58,.95));
+  border:4px solid rgba(255,255,255,.8);box-shadow:0 14px 34px rgba(30,60,45,.3);
+  font:46px/1.6 "TjBold";color:#fff}
+#foot b{font:46px "TjB";color:#f3ffbd}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="rays"></div>
+  <div id="bubbles"></div>
+  <div id="title">تدبّر <i>وازداد</i></div>
+  <div id="panel">
+    <canvas id="gl" width="900" height="900"></canvas>
+    <div class="shine"></div>
+    <div id="sweep"></div>
+  </div>
+  <div id="ring"></div>
+  <div id="qal">قال تعالى:</div>
+  <div id="pill"><span class="chev r">❯</span><span class="chev l">❮</span><div id="words"></div></div>
+  <div id="ref"><b>(سورة النور: ٣٥)</b></div>
+  <div class="row" id="r0"><div class="w">الْمِشْكَاةُ</div><div class="sep"></div><div class="m"><b>كُوَّةٌ في الجدار</b>لا تَنفُذ إلى الجهة الأخرى</div></div>
+  <div class="row" id="r1"><div class="w">الْمِصْبَاحُ</div><div class="sep"></div><div class="m"><b>السِّراجُ المُضيء</b>بفتيلةٍ مُشتعلة</div></div>
+  <div class="row" id="r2"><div class="w">الزُّجَاجَةُ</div><div class="sep"></div><div class="m"><b>قِنديلٌ صافٍ</b>يحمي الشُّعلة ويُبرزُ ضياءها</div></div>
+  <div class="row" id="r3"><div class="w">الدُّرِّيُّ</div><div class="sep"></div><div class="m"><b>كوكبٌ لامعٌ</b>كاللؤلؤ في صفائه</div></div>
+  <div id="foot">ضَرَبَ اللهُ مثلاً لـ<b>نورِ هُداه</b> في قلبِ المؤمن</div>
+</div>
+
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from './three/examples/jsm/environments/RoomEnvironment.js';
+
+/* ---------- أدوات ---------- */
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eO=x=>1-Math.pow(1-x,3);
+const eOB=x=>{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* ---------- خلفية: أشعة وفقاعات ---------- */
+const rays=document.getElementById('rays');
+[[120,-14,.8],[360,-6,1],[640,4,.9],[880,12,.7]].forEach(([x,r,o])=>{
+  const d=document.createElement('div');d.className='ray';d.style.left=x+'px';d.style.opacity=o;d.dataset.r=r;rays.appendChild(d)});
+const bubbles=document.getElementById('bubbles');
+const R=rng(7);const BUB=[];
+for(let i=0;i<16;i++){const s=26+R()*74;const d=document.createElement('div');d.className='bubble';
+  d.style.width=d.style.height=s+'px';bubbles.appendChild(d);
+  BUB.push({d,x:R()*1000,y0:R()*2200,sp:18+R()*34,ph:R()*6.28,s})}
+
+/* ---------- المشهد ثلاثي الأبعاد ---------- */
+const W=900,H=900;
+const canvas=document.getElementById('gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(W,H,false);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.9;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x0e1613);
+const pm=new THREE.PMREMGenerator(renderer);
+scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+scene.environmentIntensity=0.16;
+const cam=new THREE.PerspectiveCamera(34,W/H,0.1,60);
+
+function noiseTex(seed,base,var_){
+  const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');
+  g.fillStyle=base;g.fillRect(0,0,512,512);const r=rng(seed);
+  for(let i=0;i<9000;i++){const v=Math.floor(r()*255);g.fillStyle=`rgba(${v},${v},${v},${r()*var_})`;
+    const s=1+r()*5;g.fillRect(r()*512,r()*512,s,s)}
+  for(let i=0;i<40;i++){g.strokeStyle=`rgba(60,50,40,${.04+r()*.05})`;g.lineWidth=1+r()*2;g.beginPath();
+    const x=r()*512,y=r()*512;g.moveTo(x,y);g.lineTo(x+(r()-.5)*160,y+(r()-.5)*160);g.stroke()}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t}
+const wallTex=noiseTex(3,'#c9b995',.16);wallTex.repeat.set(2,2.4);
+const bumpTex=noiseTex(5,'#808080',.5);bumpTex.repeat.set(2,2.4);bumpTex.colorSpace=THREE.NoColorSpace;
+const wallMat=new THREE.MeshStandardMaterial({map:wallTex,bumpMap:bumpTex,bumpScale:2.2,roughness:.95,envMapIntensity:.15});
+
+/* الجدار والمشكاة (كوّة بقوس) */
+const outer=new THREE.Shape();outer.moveTo(-6,-6);outer.lineTo(6,-6);outer.lineTo(6,6);outer.lineTo(-6,6);outer.lineTo(-6,-6);
+const hole=new THREE.Path();
+hole.moveTo(-.85,-1.25);hole.lineTo(.85,-1.25);hole.lineTo(.85,.55);hole.absarc(0,.55,.85,0,Math.PI,false);hole.lineTo(-.85,-1.25);
+outer.holes.push(hole);
+const wallGeo=new THREE.ExtrudeGeometry(outer,{depth:1.1,bevelEnabled:false,curveSegments:48});
+// UV بالمتر
+(()=>{const p=wallGeo.attributes.position,uv=wallGeo.attributes.uv;for(let i=0;i<p.count;i++){uv.setXY(i,p.getX(i)/6+p.getZ(i)*.3,p.getY(i)/6+p.getZ(i)*.1)}})();
+const wall=new THREE.Mesh(wallGeo,wallMat);wall.position.z=-1.1;scene.add(wall);
+const back=new THREE.Mesh(new THREE.PlaneGeometry(2.2,3.6),wallMat);back.position.set(0,.2,-1.1);scene.add(back);
+// حافة بارزة أسفل الكوّة
+const ledge=new THREE.Mesh(new THREE.BoxGeometry(2.1,.12,1.3),wallMat);ledge.position.set(0,-1.31,-.45);scene.add(ledge);
+// إطار قوس بارز
+const frameShape=new THREE.Shape();
+frameShape.moveTo(-1.05,-1.3);frameShape.lineTo(1.05,-1.3);frameShape.lineTo(1.05,.55);frameShape.absarc(0,.55,1.05,0,Math.PI,false);frameShape.lineTo(-1.05,-1.3);
+const fh=new THREE.Path();fh.moveTo(-.85,-1.25);fh.lineTo(.85,-1.25);fh.lineTo(.85,.55);fh.absarc(0,.55,.85,0,Math.PI,false);fh.lineTo(-.85,-1.25);frameShape.holes.push(fh);
+const frame=new THREE.Mesh(new THREE.ExtrudeGeometry(frameShape,{depth:.09,bevelEnabled:true,bevelSize:.025,bevelThickness:.025,bevelSegments:3,curveSegments:48}),
+  new THREE.MeshStandardMaterial({color:0xb8a47c,roughness:.8,bumpMap:bumpTex,bumpScale:1.5,envMapIntensity:.2}));
+frame.position.z=0;scene.add(frame);
+
+/* المصباح (سراج نحاسي) */
+const lamp=new THREE.Group();
+const prof=[[0,0],[.26,0],[.29,.025],[.27,.06],[.15,.11],[.085,.2],[.1,.3],[.22,.4],[.33,.52],[.35,.63],[.3,.73],[.14,.79],[.09,.8],[.09,.86],[.0,.86]].map(([r,y])=>new THREE.Vector2(r,y));
+const smooth=pts=>new THREE.SplineCurve(pts).getPoints(90).map(p=>new THREE.Vector2(Math.max(0,p.x),p.y));
+const bronze=new THREE.MeshStandardMaterial({color:0xc9964a,metalness:.95,roughness:.32,envMapIntensity:1.6});
+lamp.add(new THREE.Mesh(new THREE.LatheGeometry(smooth(prof.slice(0,12)),64),bronze));
+const wick=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.1,16),new THREE.MeshStandardMaterial({color:0x2a2018,roughness:1}));wick.position.y=.9;lamp.add(wick);
+// الشعلة
+const fprof=[[0,0],[.045,.03],[.085,.12],[.08,.22],[.045,.34],[.012,.44],[0,.5]].map(([r,y])=>new THREE.Vector2(r,y));
+const flameMat=new THREE.MeshBasicMaterial({color:0xffb347,transparent:true,opacity:.96,toneMapped:false});
+const flame=new THREE.Mesh(new THREE.LatheGeometry(fprof,24),flameMat);flame.position.y=.95;lamp.add(flame);
+const core=new THREE.Mesh(new THREE.LatheGeometry(fprof,24),new THREE.MeshBasicMaterial({color:0xfff2c2,transparent:true,opacity:.95,toneMapped:false}));
+core.scale.set(.5,.62,.5);core.position.y=.95;lamp.add(core);
+// وهج
+function glowTex(stops){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+  const gr=g.createRadialGradient(128,128,0,128,128,128);stops.forEach(([o,col])=>gr.addColorStop(o,col));g.fillStyle=gr;g.fillRect(0,0,256,256);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const gt=glowTex([[0,'rgba(255,225,150,1)'],[.25,'rgba(255,170,70,.55)'],[.6,'rgba(255,140,40,.12)'],[1,'rgba(255,120,30,0)']]);
+const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:gt,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,toneMapped:false}));
+glow.position.set(0,1.15,0);lamp.add(glow);
+const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:gt,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:.0,toneMapped:false}));
+halo.position.set(0,0,-.5);scene.add(halo);
+lamp.position.set(0,-1.25,-.5);scene.add(lamp);
+const lampLight=new THREE.PointLight(0xffb15a,0,9,1.6);lampLight.position.set(0,-.1,-.2);scene.add(lampLight);
+
+/* الزجاجة (قنديل) */
+const gprof=[[.22,0],[.27,.12],[.31,.3],[.3,.5],[.21,.68],[.16,.86],[.15,1.02],[.17,1.1]].map(([r,y])=>new THREE.Vector2(r,y));
+const glassMat=new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.24,roughness:.04,metalness:0,clearcoat:1,clearcoatRoughness:.03,
+  envMapIntensity:2.6,side:THREE.DoubleSide,depthWrite:false,ior:1.5});
+const glass=new THREE.Mesh(new THREE.LatheGeometry(smooth(gprof),72),glassMat);glass.renderOrder=3;
+const glassGroup=new THREE.Group();glassGroup.add(glass);
+// خطوط انعكاس لامعة على الزجاج
+const streak=new THREE.Mesh(new THREE.PlaneGeometry(.035,.55),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));
+streak.position.set(-.2,.5,.2);streak.rotation.z=.12;glassGroup.add(streak);
+const streak2=streak.clone();streak2.scale.set(.6,.45,1);streak2.position.set(.19,.42,.22);streak2.rotation.z=-.1;glassGroup.add(streak2);
+glassGroup.position.set(0,-1.25+.36,-.5);scene.add(glassGroup);
+
+/* نجوم التلألؤ */
+function starTex(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+  g.translate(128,128);
+  const gr=g.createRadialGradient(0,0,0,0,0,128);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.12,'rgba(255,245,210,.8)');gr.addColorStop(.5,'rgba(255,230,160,.12)');gr.addColorStop(1,'rgba(255,230,160,0)');
+  g.fillStyle=gr;g.fillRect(-128,-128,256,256);
+  for(let k=0;k<2;k++){g.save();g.rotate(k*Math.PI/4);const L=k?80:126,hh=k?4:7;
+    for(let i=-L;i<=L;i+=1){const f=1-Math.abs(i)/L;g.fillStyle=`rgba(255,250,225,${f*f*(k?.6:.95)})`;g.fillRect(i,-hh*f*f-.5,1.4,2*hh*f*f+1);
+      g.fillRect(-hh*f*f-.5,i,2*hh*f*f+1,1.4)}g.restore()}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const stT=starTex();const STARS=[];
+const RS=rng(21);
+for(let i=0;i<9;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:stT,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,toneMapped:false,opacity:0}));
+  const a=RS()*6.28,rr=.3+RS()*.55;s.userData={a,rr,ph:RS()*6.28,sz:.22+RS()*.3,y:RS()*1.4-.15};scene.add(s);STARS.push(s)}
+const mainStar=new THREE.Sprite(new THREE.SpriteMaterial({map:stT,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,toneMapped:false,opacity:0}));
+scene.add(mainStar);
+
+// إضاءة عامة هادئة (ضوء قمر بارد)
+const moon=new THREE.DirectionalLight(0x9bb6ff,.55);moon.position.set(-3,4,6);scene.add(moon);
+scene.add(new THREE.AmbientLight(0x6b7a8f,.16));
+
+/* ---------- الجدول الزمني ---------- */
+const T={niche:[1.3,4.1],lamp:[4.1,8.95],glass:[8.95,12.05],star:[12.05,18.65],card:[19.2,20.5]};
+const PHR=[
+ {a:1.3,b:4.1,words:[['مَثَلُ',1.3],['نُورِهِ',1.85],['كَمِشْكَاةٍ',2.71]]},
+ {a:4.1,b:8.95,words:[['فِيهَا',4.13],['مِصْبَاحٌ',5.15]]},
+ {a:8.95,b:12.05,words:[['الْمِصْبَاحُ',8.95],['فِي',10.05],['زُجَاجَةٍ',10.45]]},
+ {a:12.05,b:19.4,words:[['الزُّجَاجَةُ',12.05],['كَأَنَّهَا',13.55],['كَوْكَبٌ',15.15],['دُرِّيٌّ',16.05]]},
+];
+const wordsEl=document.getElementById('words');let curPh=-1;
+function buildPhrase(i){wordsEl.innerHTML='';PHR[i].words.forEach(([w])=>{const s=document.createElement('span');s.textContent=w;wordsEl.appendChild(s)});
+  // اضبط حجم الخط ليسع العرض
+  wordsEl.style.fontSize='100px';
+}
+const $=id=>document.getElementById(id);
+const panel=$('panel'),pill=$('pill'),qal=$('qal'),refEl=$('ref'),title=$('title'),ring=$('ring'),sweep=$('sweep'),foot=$('foot');
+const rows=[0,1,2,3].map(i=>$('r'+i));
+
+const v3=new THREE.Vector3();
+function ringAt(world,rad,op,t){
+  v3.copy(world).project(cam);
+  const px=(v3.x*.5+.5)*W,py=(-v3.y*.5+.5)*H;
+  const pt=parseFloat(panel.style.top)||0;
+  const pulse=1+.06*Math.sin(t*7);
+  const r=rad*pulse;
+  ring.style.left=(90+6+px-r)+'px';ring.style.top=(pt+6+py-r)+'px';ring.style.width=ring.style.height=(2*r)+'px';ring.style.opacity=op;
+}
+
+window.setT=function(t){
+  /* خلفية */
+  rays.childNodes.forEach(d=>{d.style.transform=`rotate(${+d.dataset.r+Math.sin(t*.35+ +d.dataset.r)*2.2}deg)`});
+  BUB.forEach(b=>{const y=((b.y0-b.sp*t)%2300+2300)%2300-200;b.d.style.left=(b.x+Math.sin(t*.8+b.ph)*18)+'px';b.d.style.top=y+'px'});
+
+  /* لوح الزجاج: وضعه وحجمه */
+  const cp=eIO(prog(t,T.card[0],T.card[1]));
+  const intro=eO(prog(t,0,.9));
+  const pTop=lerp(250,330,cp)+(1-intro)*40, pH=lerp(900,430,cp);
+  panel.style.top=pTop+'px';panel.style.height=pH+'px';panel.style.opacity=intro;
+  canvas.style.top=((pH-H)/2)+'px';
+
+  /* شريحة لمعان عند تبدّل المشهد */
+  let sw=0;[T.lamp[0],T.glass[0],T.star[0]].forEach(s=>{const p=prog(t,s-.05,s+.55);if(p>0&&p<1)sw=p});
+  if(sw>0){sweep.style.opacity=Math.sin(sw*Math.PI)*.9;sweep.style.left=lerp(-340,900,sw)+'px'}else sweep.style.opacity=0;
+
+  /* ===== المشهد ===== */
+  const camT=new THREE.Vector3(),camP=new THREE.Vector3();
+  const flick=1+.05*Math.sin(t*23)+.03*Math.sin(t*37+1);
+  // قيم افتراضية
+  let lampY=-1.25,lampOp=0,flameS=0,glassY=1.6,glassOp=0,lightI=0,haloOp=0,starK=0;
+
+  // المصباح يصعد
+  const lp=eOB(prog(t,T.lamp[0]+.05,T.lamp[0]+1.1));
+  lampY=lerp(-2.4,-1.25,lp);
+  const lampVis=t>=T.lamp[0]-.2;
+  // اشتعال الشعلة
+  const fp=eO(prog(t,T.lamp[0]+1.5,T.lamp[0]+2.1));
+  flameS=fp*flick;
+  lightI=fp*(1.5+Math.sin(t*19)*.12);
+  haloOp=fp*.16;
+  // الزجاجة تهبط
+  const gp=eOB(prog(t,T.glass[0]+.1,T.glass[0]+1.2));
+  glassY=lerp(1.2,-1.25+.355,gp);
+  const glassVis=t>=T.glass[0]-.1;
+  glassOp=eO(prog(t,T.glass[0]-.05,T.glass[0]+.35));
+  // نجمة
+  starK=eO(prog(t,T.star[0]+.2,T.star[0]+1.3));
+  // قبل الإشعال: المشكاة وحدها
+  // الكاميرا
+  let cz,cx,cy,tx,ty,ang=0;
+  const pN=eIO(prog(t,T.niche[0],T.niche[1]+.2));
+  const pL=eIO(prog(t,T.lamp[0],T.lamp[0]+1.6));
+  const pG=eIO(prog(t,T.glass[0],T.glass[0]+1.3));
+  const pS=eIO(prog(t,T.star[0],T.star[1]));
+  const pB=eIO(prog(t,17.9,19.8));
+  // مراحل: (z,y)
+  cz=lerp(9.5,6.0,pN);cy=lerp(.35,.15,pN);ty=lerp(.2,.15,pN);
+  cz=lerp(cz,3.9,pL);cy=lerp(cy,-.55,pL);ty=lerp(ty,-.55,pL);
+  cz=lerp(cz,3.3,pG);cy=lerp(cy,-.35,pG);ty=lerp(ty,-.35,pG);
+  cz=lerp(cz,2.6,pS);cy=lerp(cy,-.2,pS);ty=lerp(ty,-.2,pS);
+  cz=lerp(cz,6.2,pB);cy=lerp(cy,.1,pB);ty=lerp(ty,.05,pB);
+  ang=Math.sin(pS*Math.PI)*.35*(1-pB)+Math.sin(t*.6)*.025;
+  cx=Math.sin(ang)*cz;const czz=Math.cos(ang)*cz;
+  cam.position.set(cx,cy,czz-.5);cam.lookAt(0,ty,-.5);cam.updateMatrixWorld(true);
+
+  lamp.visible=lampVis;lamp.position.y=lampY;
+  flame.scale.set(1,flameS,1);flame.visible=fp>0.01;core.visible=fp>0.01;core.scale.set(.5*flick,.62*flameS,.5*flick);
+  glow.material.opacity=fp*(0.6+0.1*Math.sin(t*17));
+  halo.material.opacity=haloOp*(glassVis?1.15:1);halo.scale.setScalar(lerp(4.5,7,eO(prog(t,T.glass[0],T.star[1]))));halo.position.set(0,-.35,-1.05);
+  lampLight.intensity=lightI;lampLight.position.set(0,lampY+1.15,-.2);
+  moon.intensity=lerp(.55,.12,fp);
+  scene.background.setRGB(.03,.045,.04);
+  glassGroup.visible=glassVis;glassGroup.position.y=glassY;glass.material.opacity=.24*glassOp;
+  streak.material.opacity=.55*glassOp;streak2.material.opacity=.4*glassOp;
+  // الشعلة داخل الزجاجة تتوهّج أكثر
+  glow.scale.setScalar((1.1+.5*eO(prog(t,T.glass[0]+.9,T.glass[0]+1.8))+.3*starK)*fp+.01);
+  // نجوم
+  const sc=new THREE.Vector3(0,-.15,.05);
+  mainStar.position.set(0,-.15,.1);mainStar.material.opacity=starK*(.55+.25*Math.sin(t*5));
+  mainStar.scale.setScalar((.8+.2*Math.sin(t*3.1))*starK+.001);mainStar.material.rotation=t*.4;
+  STARS.forEach((s,i)=>{const u=s.userData;const tw=.5+.5*Math.sin(t*(2.2+i*.37)+u.ph);
+    s.position.set(Math.cos(u.a+t*.15)*u.rr*1.1,-1.1+u.y,Math.sin(u.a+t*.15)*u.rr*.8);
+    s.material.opacity=starK*tw*.6;s.scale.setScalar(u.sz*.7*(.6+.7*tw)*starK+.001);s.material.rotation=t*.6+u.ph});
+  // الحلقة الخضراء
+  const ringOn=[[1.9,4.1,new THREE.Vector3(0,.15,-.5),150],[5.4,8.8,new THREE.Vector3(0,lampY+.95,-.5),90],[9.7,12.0,new THREE.Vector3(0,-.3,-.5),170]];
+  let ro=0;
+  for(const [a,b,wp,rad] of ringOn){if(t>a&&t<b){const o=Math.min(prog(t,a,a+.3),1-prog(t,b-.3,b));ringAtScaled(wp,rad,o,t);ro=1;break}}
+  if(!ro)ring.style.opacity=0;
+  renderer.render(scene,cam);
+
+  /* ===== الآية والنص ===== */
+  const showPill=t>=.5&&t<19.2;
+  const pillIn=eO(prog(t,.4,1.1))*(1-eIO(prog(t,18.9,19.5)));
+  pill.style.opacity=pillIn;pill.style.transform=`translateY(${(1-pillIn)*40}px)`;
+  refEl.style.opacity=pillIn;
+  qal.style.opacity=pillIn*(1-prog(t,3.7,4.2));
+  let pi=-1;for(let i=0;i<PHR.length;i++){if(t>=PHR[i].a-.001)pi=i}
+  if(pi<0)pi=0;
+  if(pi!==curPh){curPh=pi;buildPhrase(pi)}
+  const ph=PHR[pi];
+  // تبدّل العبارة: يدخل بحركة
+  const inP=eO(prog(t,ph.a,ph.a+.45));
+  wordsEl.style.opacity=pi===0&&t<1.3?prog(t,.7,1.2):inP;
+  wordsEl.style.transform=`translateY(${(1-inP)*26}px)`;
+  wordsEl.style.filter=`blur(${(1-inP)*6}px)`;
+  [...wordsEl.children].forEach((s,i)=>{const wt=ph.words[i][1];const on=t>=wt-.02;
+    const cur=on&&(i===ph.words.length-1||t<ph.words[i+1][1]);
+    s.style.color=cur?'#2f9a3d':(on?'#27352c':'#8a998f');
+    s.style.opacity=on||cur?1:.55;
+    s.style.transform=cur?'scale(1.07)':'scale(1)';});
+  // قياس: ضبط حجم الخط
+  wordsEl.style.fontSize='100px';const bw=wordsEl.scrollWidth;if(bw>690){wordsEl.style.fontSize=(100*690/bw)+'px'}
+
+  /* ===== بطاقة التدبر ===== */
+  title.style.opacity=eO(prog(t,T.card[0]+.2,T.card[0]+1.0));
+  title.style.transform=`translateY(${(1-eO(prog(t,T.card[0]+.2,T.card[0]+1.0)))*-40}px) scale(${1+.04*(1-eO(prog(t,T.card[0]+.2,T.card[0]+1.2)))})`;
+  const rowT=[20.4,22.0,23.6,25.2];
+  rows.forEach((r,i)=>{const p=eOB(prog(t,rowT[i],rowT[i]+.7));const o=prog(t,rowT[i],rowT[i]+.4);
+    r.style.top=(790+i*148)+'px';
+    r.style.opacity=o;r.style.transform=`translateY(${(1-p)*70}px) scale(${.96+.04*p})`;
+    // وميض أخضر لحظة الظهور
+    const flash=Math.max(0,1-Math.abs(t-(rowT[i]+.5))/.9);
+    r.style.boxShadow=`0 12px 30px rgba(30,60,45,.2),0 0 ${50*flash}px rgba(94,211,106,${.85*flash})`;
+  });
+  const fp2=eOB(prog(t,27.0,27.8));
+  foot.style.top='1400px';foot.style.opacity=prog(t,27,27.5);foot.style.transform=`translateY(${(1-fp2)*60}px)`;
+};
+function ringAtScaled(world,rad,op,t){ringAt(world,rad,op,t)}
+buildPhrase(0);
+window.setT(0);
+window.READY=true;
+</script>
+</body>
+</html>
