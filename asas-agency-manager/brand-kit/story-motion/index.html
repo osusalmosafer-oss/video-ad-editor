@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:C;font-weight:900;src:url(file:///home/user/video-ad-editor/asas-agency-manager/brand-kit/fonts/Cairo-900.ttf)}
+@font-face{font-family:C;font-weight:700;src:url(file:///home/user/video-ad-editor/asas-agency-manager/brand-kit/fonts/Cairo-700.ttf)}
+*{margin:0;padding:0}html,body{width:1080px;height:1920px;background:#1F2449;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const NAVY='#1F2449',BLUE='#2884FF',WHITE='#fff';
+const B='file:///home/user/video-ad-editor/asas-agency-manager/brand-kit/logos/';
+const imgs={};const loads=[['p1','photo1.jpg'],['p2','photo2.jpg'],['p3','photo3.jpg'],['p4','photo4.jpg'],['icon',B+'icon-color.png'],['logo',B+'logo-vertical-on-dark.png']].map(([k,s])=>new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src=s.startsWith('file')?s:'file://'+location.pathname.replace(/[^/]*$/,'')+s;imgs[k]=i;}));
+window.ready=Promise.all([...loads,document.fonts.load('900 40px C'),document.fonts.load('700 40px C')]);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3),ei=x=>Math.pow(clamp(x),2.2),eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=clamp(x);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+function txt(s,x,y,size,color,w=900,align='center'){ctx.font=w+' '+size+'px C';ctx.fillStyle=color;ctx.textAlign=align;ctx.direction='rtl';ctx.textBaseline='middle';ctx.fillText(s,x,y)}
+function tw(s,size,w=900){ctx.font=w+' '+size+'px C';ctx.direction='rtl';return ctx.measureText(s).width}
+function pill(s,cx,cy,size,bg,fg,padX=44,a=1){const w=tw(s,size)+padX*2,h=size*1.55;ctx.save();ctx.globalAlpha*=a;ctx.fillStyle=bg;rr(cx-w/2,cy-h/2,w,h,h/2);ctx.fill();txt(s,cx,cy+size*.04,size,fg);ctx.restore()}
+// ---- world / route
+const route0=[[420,260],[470,640],[640,1000],[900,1380],[1120,1700],[1300,2050],[1580,2380],[1760,2680],[1830,2900]];
+function cr(p0,p1,p2,p3,t){const t2=t*t,t3=t2*t;return[0,1].map(i=>.5*((2*p1[i])+(-p0[i]+p2[i])*t+(2*p0[i]-5*p1[i]+4*p2[i]-p3[i])*t2+(-p0[i]+3*p1[i]-3*p2[i]+p3[i])*t3))}
+const R=[];for(let i=0;i<route0.length-1;i++){const p0=route0[Math.max(0,i-1)],p1=route0[i],p2=route0[i+1],p3=route0[Math.min(route0.length-1,i+2)];for(let k=0;k<24;k++)R.push(cr(p0,p1,p2,p3,k/24))}R.push(route0[route0.length-1]);
+const L=[0];for(let i=1;i<R.length;i++)L.push(L[i-1]+Math.hypot(R[i][0]-R[i-1][0],R[i][1]-R[i-1][1]));const TOT=L[L.length-1];
+function at(p){const d=clamp(p)*TOT;let i=1;while(i<L.length-1&&L[i]<d)i++;const f=(d-L[i-1])/(L[i]-L[i-1]||1);return{x:R[i-1][0]+(R[i][0]-R[i-1][0])*f,y:R[i-1][1]+(R[i][1]-R[i-1][1])*f,ang:Math.atan2(R[i][1]-R[i-1][1],R[i][0]-R[i-1][0]),i,f}}
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const blocks=[];for(let x=-200;x<2300;x+=230)for(let y=-200;y<3300;y+=230){if(rnd()<.78)blocks.push([x+14+rnd()*12,y+14+rnd()*12,230-28-rnd()*30,230-28-rnd()*30])}
+const diag=[];for(let i=0;i<9;i++)diag.push([rnd()*2000,rnd()*3000,rnd()*2000,rnd()*3000]);
+const prog=t=>clamp((t-3)/32);
+function eta(t){return Math.max(0,Math.round(58*(1-prog(t))))}
+const PW=860,PH=1440,PX=110,PY=330;
+function drawMap(t,sx,sy,sw,sh){
+ const p=prog(t),m=at(p);const sc=1+0.55*eio((t-29)/6);
+ ctx.save();rr(sx,sy,sw,sh,56);ctx.clip();ctx.fillStyle='#EEF2F9';ctx.fillRect(sx,sy,sw,sh);
+ ctx.translate(sx+sw/2,sy+sh/2+120);ctx.scale(sc,sc);ctx.translate(-m.x,-m.y);
+ ctx.fillStyle='#CFE0FF';ctx.beginPath();ctx.moveTo(-400,-300);for(let y=-300;y<=3300;y+=100)ctx.lineTo(160+110*Math.sin(y/330),y);ctx.lineTo(-400,3300);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#E1E8F4';for(const b of blocks){if(b[0]<260+110*Math.sin(b[1]/330))continue;rr(b[0],b[1],b[2],b[3],18);ctx.fill()}
+ ctx.strokeStyle='#fff';ctx.lineWidth=12;ctx.lineCap='round';for(const d of diag){ctx.beginPath();ctx.moveTo(d[0],d[1]);ctx.lineTo(d[2],d[3]);ctx.stroke()}
+ // route casing and line
+ ctx.lineJoin='round';const path=()=>{ctx.beginPath();ctx.moveTo(R[0][0],R[0][1]);for(let i=1;i<R.length;i++)ctx.lineTo(R[i][0],R[i][1])};
+ path();ctx.strokeStyle='#fff';ctx.lineWidth=58;ctx.stroke();path();ctx.strokeStyle=BLUE;ctx.lineWidth=36;ctx.stroke();
+ ctx.beginPath();ctx.moveTo(R[0][0],R[0][1]);for(let i=1;i<=m.i;i++)ctx.lineTo(R[i-1][0]+(R[i][0]-R[i-1][0])*(i===m.i?m.f:1),R[i-1][1]+(R[i][1]-R[i-1][1])*(i===m.i?m.f:1));ctx.strokeStyle='#A9C8F7';ctx.lineWidth=36;ctx.stroke();
+ // labels
+ const lab=(s,x,y,sz,col,rot=0,bg)=>{ctx.save();ctx.translate(x,y);ctx.rotate(rot);if(bg){const w=tw(s,sz)+36;ctx.fillStyle=bg;rr(-w/2,-sz*.85,w,sz*1.7,sz*.85);ctx.fill()}txt(s,0,0,sz,col);ctx.restore()};
+ lab('جدة',250,980,64,'#5B6A96');lab('مطار جدة',420,150,44,NAVY,0,'#fff');lab('طريق مكة السريع',1010,1230,40,'#fff',1.0,NAVY);
+ // destination pin
+ const e=route0[route0.length-1];ctx.save();ctx.translate(e[0],e[1]);ctx.fillStyle=NAVY;ctx.beginPath();ctx.arc(0,-70,54,Math.PI*.82,Math.PI*2.18);ctx.lineTo(0,0);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-70,22,0,7);ctx.fill();ctx.restore();lab('مكة المكرمة',e[0]-20,e[1]-190,52,'#fff',0,NAVY);
+ // marker
+ const pulse=1+.25*Math.sin(t*5);ctx.fillStyle='rgba(40,132,255,.25)';ctx.beginPath();ctx.arc(m.x,m.y,62*pulse,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(m.x,m.y,40,0,7);ctx.fill();ctx.save();ctx.translate(m.x,m.y);ctx.rotate(m.ang+Math.PI/2);ctx.fillStyle=BLUE;ctx.beginPath();ctx.moveTo(0,-26);ctx.lineTo(20,18);ctx.lineTo(0,8);ctx.lineTo(-20,18);ctx.closePath();ctx.fill();ctx.restore();
+ ctx.restore();
+}
+function drawPhone(t,off){
+ ctx.save();ctx.translate(0,off);
+ ctx.fillStyle='rgba(0,0,0,.35)';rr(PX-8+10,PY-8+26,PW+16,PH+16,84);ctx.fill();
+ ctx.fillStyle='#2C3470';rr(PX-14,PY-14,PW+28,PH+28,78);ctx.fill();
+ drawMap(t,PX,PY,PW,PH);
+ // top banner
+ const arrived=t>=35;
+ const bannerNotif=t>=14.5&&t<35;
+ ctx.fillStyle=BLUE;rr(PX+24,PY+28,PW-48,170,36);ctx.fill();
+ const head=arrived?'وصلت':(bannerNotif?'حجزك جاهز':'اتجه نحو مكة المكرمة');
+ txt(head,PX+PW/2+34,PY+113,58,'#fff');
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(PX+86,PY+113,42,0,7);ctx.fill();
+ if(bannerNotif||arrived){ctx.strokeStyle=BLUE;ctx.lineWidth=10;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(PX+66,PY+113);ctx.lineTo(PX+82,PY+130);ctx.lineTo(PX+108,PY+94);ctx.stroke()}
+ else{ctx.fillStyle=BLUE;ctx.beginPath();ctx.moveTo(PX+86,PY+86);ctx.lineTo(PX+106,PY+132);ctx.lineTo(PX+86,PY+120);ctx.lineTo(PX+66,PY+132);ctx.closePath();ctx.fill()}
+ // eta bar
+ ctx.fillStyle='#fff';rr(PX+24,PY+PH-244,PW-48,210,40);ctx.fill();
+ const e=eta(t);
+ txt(arrived?'تم الوصول':'الوصول بعد',PX+PW-90,PY+PH-176,44,'#5B6A96',700,'right');
+ txt(arrived?'بكل راحة':(e<=0?'لحظات':e+' دقيقة'),PX+PW-90,PY+PH-96,96,e<=6||arrived?BLUE:NAVY,900,'right');
+ ctx.restore();
+}
+function bubble(s,x,y,t0,tEnd,t,rot){ if(t<t0||t>tEnd+.4)return;const a=t<tEnd?back((t-t0)/.45):1-eo((t-tEnd)/.35);const w=tw(s,58)+80,h=118;ctx.save();ctx.translate(x,y+Math.sin(t*2.4+x)*10);ctx.rotate(rot);ctx.scale(a,a);ctx.shadowColor='rgba(0,0,0,.3)';ctx.shadowBlur=30;ctx.fillStyle='#fff';rr(-w/2,-h/2,w,h,59);ctx.fill();ctx.shadowBlur=0;txt(s,0,4,58,NAVY);ctx.restore()}
+function bgNavy(t){const g=ctx.createLinearGradient(0,0,1080,1920);g.addColorStop(0,'#1F2449');g.addColorStop(.6,'#262E66');g.addColorStop(1,'#1F2449');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920);
+ ctx.fillStyle='rgba(40,132,255,.14)';ctx.save();ctx.translate(540,960);ctx.rotate(.35);ctx.fillRect(-90+Math.sin(t*.5)*60,-1400,180,2800);ctx.restore()}
+function photoScene(img,t0,t1,t,title,icon,idx){ if(t<t0-.01||t>t1+.5)return;const a=clamp((t-t0)/.45)*(t<t1?1:1-clamp((t-t1)/.4));if(a<=0)return;ctx.save();ctx.globalAlpha=a;const k=1.0+.07*clamp((t-t0)/(t1-t0));const iw=img.width,ih=img.height,s=Math.max(1080/iw,1920/ih)*k;ctx.drawImage(img,540-iw*s/2,960-ih*s/2,iw*s,ih*s);ctx.fillStyle='rgba(31,36,73,.7)';ctx.fillRect(0,0,1080,1920);
+ const u=back((t-t0-.2)/.6);ctx.translate(540,900);ctx.scale(u,u);
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-250,150,0,7);ctx.fill();ctx.strokeStyle=BLUE;ctx.lineWidth=14;ctx.lineCap='round';ctx.lineJoin='round';ctx.save();ctx.translate(0,-250);icon();ctx.restore();
+ const parts=title;pill(parts[0],0,10,84,BLUE,'#fff',56);if(parts[1])txt(parts[1],0,160,72,'#fff');
+ ctx.restore()}
+const icBed=()=>{ctx.beginPath();ctx.moveTo(-78,40);ctx.lineTo(-78,-30);ctx.lineTo(78,-30);ctx.lineTo(78,40);ctx.moveTo(-78,10);ctx.lineTo(78,10);ctx.moveTo(-78,40);ctx.lineTo(-78,58);ctx.moveTo(78,40);ctx.lineTo(78,58);ctx.stroke();ctx.beginPath();ctx.roundRect(-56,-16,40,24,8);ctx.stroke()};
+const icBus=()=>{ctx.beginPath();ctx.roundRect(-76,-66,152,120,22);ctx.moveTo(-76,-14);ctx.lineTo(76,-14);ctx.stroke();ctx.beginPath();ctx.arc(-40,70,13,0,7);ctx.arc(40,70,13,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(-40,-44);ctx.lineTo(-40,-30);ctx.moveTo(0,-44);ctx.lineTo(0,-30);ctx.moveTo(40,-44);ctx.lineTo(40,-30);ctx.stroke()};
+const icPhone=()=>{ctx.beginPath();ctx.roundRect(-46,-78,92,156,18);ctx.stroke();ctx.beginPath();ctx.moveTo(-20,0);ctx.lineTo(-4,18);ctx.lineTo(24,-18);ctx.stroke()};
+window.draw=function(t){
+ ctx.globalAlpha=1;bgNavy(t);
+ // phone visibility
+ let off=0;if(t>19.4&&t<32)off=1900*eio(Math.min((t-19.4)/.9,1)); if(t>=31.2&&t<32.2)off=1900*(1-eio((t-31.2)/1.0)); if(t>=32.2)off=0; if(t>=19.4&&t<31.2)off=1900*eio(Math.min((t-19.4)/.9,1));
+ if(t>=37.4)off=0;
+ let phoneA=1;if(t>=37.6)phoneA=1-eo((t-37.6)/.7);
+ if(phoneA>0&&off<1850){ctx.save();ctx.globalAlpha=phoneA;drawPhone(t,off);ctx.restore()}
+ // header (0-19.4)
+ if(t<19.6){const a=t<14.5?1:1-clamp((t-14.5)/.4);const a2=clamp((t-14.9)/.4)*(t<19?1:1-clamp((t-19)/.5));
+  ctx.save();ctx.globalAlpha=a*eo(t/.6);txt('باقي على مكة أقل من ساعة...',540,130+(1-eo(t/.6))*-40,64,'#fff');ctx.restore();
+  ctx.save();ctx.globalAlpha=a*clamp((t-1.6)/.3);const s=back((t-1.6)/.5);ctx.translate(540,235);ctx.scale(s,s);pill('وما حجزت؟',0,0,84,BLUE,'#fff',56);ctx.restore();
+  ctx.save();ctx.globalAlpha=a2;pill('خلّ الباقي علينا',540,185,92,BLUE,'#fff',60);ctx.restore()}
+ // bubbles
+ bubble('وين أسكن؟',330,560,5.6,14.4,t,-.06);bubble('كم السعر؟',760,860,7.6,14.4,t,.05);bubble('كيف أتنقل؟',380,1180,9.6,14.4,t,-.04);
+ // notification
+ if(t>=14.5&&t<19.4){const u=back((t-14.5)/.6),o=t>18.6?1-clamp((t-18.6)/.5):1;ctx.save();ctx.globalAlpha=o;ctx.translate(0,-300*(1-u));ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=36;ctx.fillStyle='#fff';rr(PX+30,PY+230,PW-60,200,44);ctx.fill();ctx.shadowBlur=0;const ic=imgs.icon;ctx.drawImage(ic,PX+PW-60-130,PY+250,130,115);txt('أسس المسافر',PX+PW-60-150,PY+292,56,NAVY,900,'right');txt('تم تأكيد حجزك',PX+PW-60-150,PY+372,44,'#5B6A96',700,'right');ctx.restore()}
+ // photo scenes 20-31.5
+ photoScene(imgs.p1,20,23.8,t,['سكن يناسبك','وحسب اختيارك'],icBed);
+ photoScene(imgs.p2,23.7,27.6,t,['تنقّلك مرتّب','متى وكيف'],icBus);
+ photoScene(imgs.p3,27.5,31.6,t,['تحجز','وأنت في الطريق'],icPhone);
+ // arrival text
+ if(t>=35&&t<37.6){const u=back((t-35)/.6);ctx.save();ctx.translate(540,150);ctx.scale(u,u);pill('وصلت وأنت مرتاح',0,0,92,BLUE,'#fff',60);ctx.restore()}
+ // end card
+ if(t>=37.5){const a=eo((t-37.5)/.7);ctx.save();ctx.globalAlpha=a;bgNavy(t);const lg=imgs.logo;const w=520,h=w*lg.height/lg.width;ctx.drawImage(lg,540-w/2,430,w,h);
+  txt('حجوزات فنادق مكة بأفضل الأسعار',540,430+h+90,62,'#fff');pill('الرابط في البايو',540,430+h+250,76,BLUE,'#fff',64);ctx.restore()}
+};
+</script></body></html>
