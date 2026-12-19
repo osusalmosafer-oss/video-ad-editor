@@ -13,7 +13,7 @@ const page=()=>`<html><head><meta charset=utf-8><style>${font(700)}${font(900)}*
 .st{position:absolute;inset:0;direction:rtl;font-family:C;color:#fff;background:#1F2449 url(${bg}) 50% 30%/cover no-repeat}
 .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,36,73,.82),rgba(31,36,73,.9))}
 .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.c img{width:820px}.t{font-weight:900;font-size:84px;margin-top:20px}.u{width:220px;height:12px;border-radius:6px;background:#2884FF;margin:18px 0 38px}
+.c img{width:900px}.t{font-weight:900;font-size:92px;margin-top:26px}.u{width:240px;height:13px;border-radius:7px;background:#2884FF;margin:26px 0 0}
 .r{display:flex;gap:90px}.i{display:flex;align-items:center;gap:20px}.i svg{width:92px;height:92px;padding:14px;border-radius:50%;background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.25)}.i span{font-weight:700;font-size:48px}
-</style></head><body><div class=st><div class=ov></div><div class=c><img src="${logo}"><div class=t>حجوزات فنادق مكة بأفضل الأسعار</div><div class=u></div><div class=r>${items.map(([k,t])=>`<div class=i><svg viewBox="0 0 280 280">${ic[k]}</svg><span>${t}</span></div>`).join('')}</div></div></div></body></html>`;
+</style></head><body><div class=st><div class=ov></div><div class=c><img src="${logo}"><div class=t>حجوزات فنادق مكة بأفضل الأسعار</div><div class=u></div></div></div></body></html>`;
 (async()=>{const br=await chromium.launch();const p=await br.newPage({viewport:{width:2400,height:900}});await p.setContent(page());await p.waitForTimeout(500);await p.screenshot({path:'tiktok-cover-2400x900.jpg',type:'jpeg',quality:93});await br.close();})();
