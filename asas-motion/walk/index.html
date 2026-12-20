@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:C;src:url(../assets/Cairo-900.ttf);font-weight:900}
+@font-face{font-family:C;src:url(../assets/Cairo-700.ttf);font-weight:700}
+@font-face{font-family:C;src:url(../assets/Cairo-500.ttf);font-weight:500}
+:root{--navy:#1F2449;--blue:#2884FF;--blue2:#1C6FE0;--mut:#A9B1D6;--w:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:C,sans-serif}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.dark{background:radial-gradient(900px 900px at 30% 85%,rgba(40,132,255,.45),transparent 70%),radial-gradient(700px 700px at 85% 10%,rgba(40,132,255,.22),transparent 70%),var(--navy);color:#fff}
+.light{background:#F4F7FF;color:var(--navy)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px)}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#cfe2ff 8%,var(--blue) 38%,var(--navy) 100%);box-shadow:inset -14px -18px 40px rgba(10,15,50,.55),0 30px 60px rgba(31,36,73,.35)}
+.orb.glass{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0,rgba(255,255,255,.12) 14%,rgba(40,132,255,.10) 60%,rgba(255,255,255,.25) 100%);border:3px solid rgba(255,255,255,.55);box-shadow:inset -10px -14px 30px rgba(40,132,255,.25),0 20px 50px rgba(0,0,0,.25)}
+.t{position:absolute;left:0;right:0;text-align:center;font-weight:900;line-height:1.15;white-space:nowrap}
+.t .w{display:inline-block;will-change:transform,opacity}
+.ab{position:absolute}
+.chip{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:60px;font-weight:900;white-space:nowrap}
+</style></head><body><div id="stage">
+<script>var HOTEL="اسم الفندق", MIN="X"; // غيّرهما: MIN رقم الدقائق الحقيقي بعد القياس</script>
+
+<div class="sc dark" id="s1">
+  <div class="orb glass" data-f="0" style="left:770px;top:360px;width:170px;height:170px"></div>
+  <div class="orb" data-f="1" style="left:100px;top:1400px;width:230px;height:230px"></div>
+  <div class="t" style="top:520px;font-size:120px;font-weight:700;color:var(--mut)" data-k="rise" data-d=".1">كلهم يقولون</div>
+  <div class="t" id="q1" style="top:720px;font-size:128px" data-k="rise" data-d=".5">قريب من الحرم</div>
+  <div class="t" id="q2" style="top:1010px;font-size:230px;color:var(--blue)" data-k="pop" data-d="1.6">قريب كم؟</div>
+</div>
+
+<div class="sc light" id="s2">
+  <div class="blob" style="left:-200px;top:-150px;width:800px;height:800px;background:rgba(40,132,255,.45)"></div>
+  <div class="blob" style="left:600px;top:1300px;width:700px;height:700px;background:rgba(40,132,255,.30)"></div>
+  <div id="badges"></div>
+  <div class="t" style="top:240px;font-size:112px" data-k="rise" data-d=".1">كلهم نفس الكلام</div>
+  <div class="t" style="top:1480px;font-size:96px;color:var(--blue)" data-k="pop" data-d="2.2">والمسافة؟ مجهولة</div>
+</div>
+
+<div class="sc dark" id="s3">
+  <div class="t" style="top:210px;font-size:96px;font-weight:700" data-k="rise" data-d=".05">عندنا ما نقول «قريب»</div>
+  <div class="t" style="top:350px;font-size:130px;color:var(--blue)" data-k="pop" data-d=".6">نقول كم دقيقة</div>
+  <svg class="ab" style="left:0;top:560px" width="1080" height="1000" viewBox="0 0 1080 1000">
+    <path id="route" d="M200 880 C 200 640, 640 760, 560 520 S 780 260, 830 150" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="16" stroke-linecap="round"/>
+    <path id="route2" d="M200 880 C 200 640, 640 760, 560 520 S 780 260, 830 150" fill="none" stroke="#2884FF" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="200" cy="880" r="34" fill="#fff"/><circle cx="200" cy="880" r="14" fill="#1F2449"/>
+    <circle id="walker" r="26" fill="#2884FF" stroke="#fff" stroke-width="8"/>
+  </svg>
+  <div class="t" style="top:1470px;font-size:60px;font-weight:700;color:var(--mut)" id="hotelname"></div>
+  <div class="chip" id="timer" style="left:340px;top:1560px;width:400px;height:150px;background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.4);font-size:84px;direction:ltr"></div>
+  <div class="ab" id="kaaba" style="left:690px;top:600px;width:280px;height:280px;perspective:900px"><div id="kc" style="position:relative;width:150px;height:150px;margin:60px 65px;transform-style:preserve-3d"></div></div>
+</div>
+
+<div class="sc light" id="s4">
+  <div class="blob" style="left:500px;top:-200px;width:800px;height:800px;background:rgba(40,132,255,.40)"></div>
+  <div class="blob" style="left:-250px;top:1250px;width:800px;height:800px;background:rgba(40,132,255,.28)"></div>
+  <div class="t" style="top:240px;font-size:100px;font-weight:700" data-k="rise" data-d=".05">من غرفتك لباب الحرم</div>
+  <div class="t" id="big" style="top:520px;font-size:420px;color:var(--blue);line-height:1" data-k="pop" data-d=".4"></div>
+  <div class="t" style="top:1000px;font-size:150px" data-k="pop" data-d=".9">دقيقة مشي</div>
+  <div class="t" style="top:1330px;font-size:70px;font-weight:700" data-k="rise" data-d="1.6">ونصوّرها لك بالفيديو</div>
+  <div class="orb glass" data-f="1" style="left:100px;top:1520px;width:130px;height:130px;border-color:rgba(40,132,255,.5)"></div>
+  <div class="orb" data-f="2" style="left:830px;top:1500px;width:170px;height:170px"></div>
+</div>
+
+<div class="sc dark" id="s5">
+  <img id="logo" src="../assets/logo-horizontal-on-dark.png" class="ab" style="left:190px;top:330px;width:700px">
+  <div class="t" style="top:640px;font-size:84px" data-k="rise" data-d=".5">ارسل لنا اسم الفندق</div>
+  <div class="t" style="top:800px;font-size:74px;color:var(--blue)" data-k="rise" data-d=".9">ونقولك المسافة الحقيقية</div>
+  <div class="chip" id="cta" style="left:190px;top:1100px;width:700px;height:150px;background:var(--blue);color:#fff;font-size:70px">الرابط في البيو</div>
+  <div class="t" id="handle" style="top:1320px;font-size:70px;font-weight:700;color:var(--mut);direction:ltr">@osusalmosafer</div>
+  <div class="orb glass" data-f="2" style="left:110px;top:1500px;width:130px;height:130px"></div>
+  <div class="orb" data-f="0" style="left:830px;top:1560px;width:180px;height:180px"></div>
+</div>
+</div>
+<style>
+.face{position:absolute;width:400px;height:400px;background:linear-gradient(180deg,#14172f,#0b0d1e);border:2px solid rgba(255,255,255,.08)}
+.face::before{content:"";position:absolute;left:0;right:0;top:62px;height:46px;background:linear-gradient(90deg,#2884FF,#9cc6ff,#2884FF)}
+.face.top{background:#0b0d1e}.face.top::before{display:none}
+.bub{position:absolute;max-width:330px;padding:20px 26px;border-radius:30px;font-weight:700;font-size:32px;line-height:1.3;box-shadow:0 8px 20px rgba(31,36,73,.12);opacity:0}
+.step{position:absolute;left:120px;right:120px;height:200px;border-radius:100px;background:rgba(255,255,255,.08);border:3px solid rgba(255,255,255,.35);display:flex;align-items:center;gap:36px;padding:0 36px;font-weight:900;font-size:76px;white-space:nowrap;opacity:0;direction:rtl}
+.step b{flex:none;width:130px;height:130px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:84px;box-shadow:inset -6px -10px 20px rgba(0,0,0,.25)}
+</style>
+<script>
+const DUR=20, SC=[[0,3.6,'s1'],[3.6,7.4,'s2'],[7.4,12.4,'s3'],[12.4,16.4,'s4'],[16.4,20,'s5']];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const oc=t=>1-Math.pow(1-t,3), ob=t=>{const c=1.70158,d=c+1;return 1+d*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+document.querySelectorAll('.t').forEach(e=>{if(e.dataset.k){const ws=e.textContent.trim().split(/\s+/);e.innerHTML=ws.map(w=>`<span class="w">${w}</span>`).join(' ')}});
+document.getElementById('hotelname').textContent=HOTEL;
+document.getElementById('big').innerHTML=`<span class="w">${MIN}</span>`;
+const bd=document.getElementById('badges');
+for(let i=0;i<6;i++){const d=document.createElement('div');d.className='chip bd';d.style.cssText=`left:${i%2?200:140}px;top:${520+i*140}px;width:740px;height:110px;background:#fff;color:#1F2449;font-size:54px;box-shadow:0 10px 30px rgba(31,36,73,.12)`;d.textContent='قريب من الحرم';bd.appendChild(d)}
+const kc=document.getElementById('kc');
+[['translateZ(75px)',1],['rotateY(90deg) translateZ(75px)',.78],['rotateY(180deg) translateZ(75px)',.9],['rotateY(-90deg) translateZ(75px)',.7]].forEach(([tr,b])=>{const d=document.createElement('div');d.className='face';d.style.cssText=`width:150px;height:150px;transform:${tr};filter:brightness(${b})`;d.innerHTML='<i style="position:absolute;left:0;right:0;top:24px;height:18px;background:linear-gradient(90deg,#2884FF,#9cc6ff,#2884FF)"></i>';kc.appendChild(d)});
+const ST={};SC.forEach(([a,b,id])=>ST[id]=[a,b]);
+const route=document.getElementById('route2'),L=route.getTotalLength();route.style.strokeDasharray=L;
+function setT(t){
+  SC.forEach(([a,b,id],i)=>{
+    const el=document.getElementById(id),lt=t-a,vis=t>=a&&t<b;
+    el.style.visibility=vis?'visible':'hidden';el.style.zIndex=i;if(!vis)return;
+    el.style.clipPath=i>0?`circle(${oc(clamp(lt/.7))*2300}px at 540px 1060px)`:'none';
+    el.querySelectorAll('.t[data-k]').forEach(e=>{const d=+e.dataset.d,k=e.dataset.k;
+      e.querySelectorAll('.w').forEach((w,j)=>{const p=clamp((lt-d-j*.09)/(k=='pop'?.55:.6));const e1=k=='pop'?ob(p):oc(p);
+        w.style.opacity=clamp(p*3);w.style.transform=`translateY(${(1-e1)*(k=='pop'?0:70)}px) scale(${k=='pop'?.55+.45*e1:1})`;w.style.filter=`blur(${(1-clamp(p*1.6))*14}px)`})});
+    el.querySelectorAll('.orb').forEach(o=>{const f=+o.dataset.f||0,p=ob(clamp((lt-.15-f*.12)/.8));
+      o.style.transform=`translate(${Math.sin(t*1.1+f*2)*14}px,${Math.sin(t*1.4+f)*34+(1-p)*160}px) scale(${.4+.6*p})`;o.style.opacity=clamp(p*2)});
+  });
+  // s1: "قريب" shake then strike
+  let lt=t; const q1=document.getElementById('q1');
+  const sh=clamp((lt-1.2)/.4); q1.style.opacity=1-.55*sh; q1.style.transform=`translateX(${Math.sin(lt*60)*8*(1-sh)*(lt>1?1:0)}px)`;
+  // s2 badges multiply
+  lt=t-ST.s2[0];
+  document.querySelectorAll('.bd').forEach((b,i)=>{const p=ob(clamp((lt-.5-i*.28)/.5));b.style.opacity=clamp(p*3);b.style.transform=`scale(${.6+.4*p}) translateY(${(1-p)*60}px)`});
+  // s3 walk
+  lt=t-ST.s3[0];
+  const wp=oc(clamp((lt-1.0)/3.4));
+  route.style.strokeDashoffset=L*(1-wp);
+  const pt=route.getPointAtLength(L*wp);const w=document.getElementById('walker');w.setAttribute('cx',pt.x);w.setAttribute('cy',pt.y);
+  const tm=document.getElementById('timer'),n=isNaN(+MIN)?null:Math.round(+MIN*wp);
+  tm.textContent=(n===null?(lt>4.4?'X':String(Math.floor(wp*9.99)).padStart(1,'0')+Math.floor((wp*99)%10)):String(n))+':00 ⏱'.replace(':00','')+' min'.replace(' min','')+'';
+  tm.textContent=(n===null?(wp>.97?'X':'؟'):String(n))+' د';
+  tm.style.opacity=clamp((lt-.8)/.4);tm.style.transform=`scale(${.7+.3*ob(clamp((lt-.8)/.5))})`;
+  document.getElementById('hotelname').style.opacity=clamp((lt-.8)/.4);
+  const kp=ob(clamp((lt-.6)/.8));document.getElementById('kaaba').style.transform=`scale(${.3+.7*kp})`;document.getElementById('kaaba').style.opacity=clamp(kp*2);
+  kc.style.transform=`rotateX(-12deg) rotateY(${20+lt*60}deg)`;
+  // s5
+  lt=t-ST.s5[0];
+  const lp=ob(clamp((lt-.1)/.7));const lg=document.getElementById('logo');lg.style.transform=`scale(${.6+.4*lp})`;lg.style.opacity=clamp(lp*2);
+  const cp=ob(clamp((lt-1.5)/.6)),c=document.getElementById('cta');c.style.opacity=clamp(cp*3);c.style.transform=`scale(${.6+.4*cp})`;
+  const hp=oc(clamp((lt-1.9)/.5)),h=document.getElementById('handle');h.style.opacity=hp;h.style.transform=`translateY(${(1-hp)*40}px)`;
+}
+window.setT=setT;setT(0);
+</script></body></html>
