@@ -1,0 +1,43 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:Cairo;src:url(fonts/Cairo.ttf);font-weight:200 1000}
+*{margin:0;box-sizing:border-box}body{background:#1F2449;font-family:Cairo}
+#s{width:1080px;height:1920px;position:relative;overflow:hidden;background:#1F2449;color:#fff;text-align:center}
+#photo{position:absolute;left:0;right:0;top:960px;height:810px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent 0,#000 30%,#000 85%,transparent 100%)}
+#photo div{position:absolute;inset:0;background:url(haram-bg.jpg) center/1080px 810px;transform-origin:50% 55%}
+#shade{position:absolute;left:0;right:0;top:960px;height:810px;background:linear-gradient(#1F244966,#1F244900 40%)}
+#glow{position:absolute;left:50%;top:560px;width:1200px;height:700px;margin:-350px 0 0 -600px;background:radial-gradient(closest-side,rgba(255,194,75,.28),transparent)}
+#logo{position:absolute;top:120px;left:50%;height:190px;transform:translateX(-50%)}
+#row{position:absolute;top:400px;left:0;right:0;display:flex;direction:rtl;justify-content:center;gap:36px}.w{display:inline-block;position:relative;font-weight:900;font-size:150px;line-height:1.5;white-space:nowrap}
+.ac{color:#FFC24B}
+#ul{position:absolute;bottom:0;right:0;height:8px;border-radius:4px;background:#FFC24B;width:0}
+.p{position:absolute;left:0;right:0;font-weight:700;font-size:50px;color:#E6E9F8;white-space:nowrap}
+#h{position:absolute;bottom:60px;left:0;right:0;font-weight:700;font-size:36px;color:#C9CEEA;direction:ltr}
+.st{position:absolute;border-radius:50%;background:#fff}
+</style></head><body><div id="s">
+<div id="glow"></div><div id="photo"><div id="pi"></div></div><div id="shade"></div><div id="stars"></div>
+<img id="logo" src="logo-v-crop.png">
+<div id="row"><span class="w" id="w1">جمعة</span><span class="w ac" id="w2">مباركة<i id="ul"></i></span></div>
+<div class="p" id="l1" style="top:670px">أسأل الله أن يجعلها جمعة خير وبركة</div>
+<div class="p" id="l2" style="top:765px">وأن يتقبل منا ومنكم صالح الأعمال</div>
+<div class="p ac" id="l3" style="top:865px;font-size:44px;color:#FFC24B">لا تنسوا الصلاة على النبي صلى الله عليه وسلم</div>
+<div id="h">@osusalmosafer</div></div>
+<script>
+const cl=(x)=>Math.max(0,Math.min(1,x)),eo=(x)=>1-Math.pow(1-x,3),eb=(x)=>{const c=1.70158+1;return 1+c*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2)};
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const S=document.getElementById('stars');let seed=5;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const stars=[];for(let i=0;i<60;i++){const e=document.createElement('div');e.className='st';const z=1.5+r()*2.5;e.style.cssText=`left:${r()*1080}px;top:${r()*1000}px;width:${z}px;height:${z}px`;S.appendChild(e);stars.push([e,r()*6.28,.3+r()*.6])}
+function setT(t){
+ const g=id=>document.getElementById(id);
+ const pi=g('pi');const ph=eo(seg(t,0,1.4));g('photo').style.opacity=ph;g('photo').style.transform=`translateY(${(1-ph)*60}px)`;
+ pi.style.transform=`scale(${1+0.14*seg(t,0,8)})`;
+ g('glow').style.opacity=.6+.4*Math.sin(t*1.6);
+ stars.forEach(([e,p,m])=>e.style.opacity=m*(.5+.5*Math.sin(t*2+p))*eo(seg(t,0,1)));
+ const lg=g('logo'),a=eo(seg(t,.3,1.1));lg.style.opacity=a;lg.style.transform=`translateX(-50%) scale(${.8+.2*a})`;
+ const w1=g('w1'),b1=eo(seg(t,1,1.7));w1.style.opacity=b1;w1.style.transform=`translateY(${(1-b1)*70}px)`;
+ const w2=g('w2'),b2=seg(t,1.5,2.3);w2.style.opacity=cl(b2*3);w2.style.transform=`scale(${.4+.6*eb(b2)})`;
+ const u=g('ul');u.style.width=(eo(seg(t,2.3,3))*100)+'%';
+ [['l1',3,3.8],['l2',3.6,4.4],['l3',4.9,5.7]].forEach(([id,a,b])=>{const e=g(id),k=eo(seg(t,a,b));e.style.opacity=k;e.style.transform=`translateY(${(1-k)*40}px)`});
+ g('h').style.opacity=eo(seg(t,6.4,7.2));
+}
+window.setT=setT;setT(0);
+</script></body></html>
