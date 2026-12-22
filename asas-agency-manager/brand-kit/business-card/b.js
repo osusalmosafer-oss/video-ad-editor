@@ -3,23 +3,22 @@ const B='/home/user/video-ad-editor/asas-agency-manager/brand-kit';
 const b64=f=>fs.readFileSync(f).toString('base64');
 const font=w=>`@font-face{font-family:C;font-weight:${w};src:url(data:font/ttf;base64,${b64(B+'/fonts/Cairo-'+w+'.ttf')})}`;
 const lv='data:image/png;base64,'+b64(B+'/logos/logo-vertical-on-dark.png');
-const ph='data:image/jpeg;base64,'+b64(__dirname+'/photo.jpg');
 const phone='<path fill="#2884FF" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>';
 const globe='<g fill="none" stroke="#2884FF" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></g>';
 const pin='<g fill="none" stroke="#2884FF" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></g>';
 const card=`<div class="card" id=card><div class=sh></div><div class=lg><img src="${lv}"></div><div class=dv></div><div class=tx><div class=nm>عبدالرحمن الحربي</div><div class=ne>Abdulrahman Alharbi</div><div class=tg>أسس المسافر للسفر والسياحة</div>
 <div class=row><svg viewBox="0 0 24 24">${phone}</svg><span class=ltr>+966 56 000 8831</span></div><div class=row><svg viewBox="0 0 24 24">${globe}</svg><span class=ltr>osusalmosafer.com.sa</span></div><div class=row><svg viewBox="0 0 24 24">${pin}</svg><span>مكة المكرمة</span></div></div></div>`;
 const css=`${font(700)}${font(900)}*{margin:0;padding:0;box-sizing:border-box}
-.card{width:1063px;height:591px;position:relative;overflow:hidden;direction:rtl;font-family:C;color:#fff;background:#1F2449 url(${ph}) 50% 14%/cover no-repeat}
-.card:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(31,36,73,.94) 0%,rgba(31,36,73,.8) 40%,rgba(40,132,255,.5) 100%)}
+.card{width:1063px;height:591px;position:relative;overflow:hidden;direction:rtl;font-family:C;color:#fff;background:radial-gradient(ellipse 80% 120% at 25% 50%,#2B3478 0%,#1F2449 55%,#161A38 100%)}
+.card:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.028) 0 1px,transparent 1px 7px)}
 .card:after{content:"";position:absolute;inset:24px;border:2px solid rgba(255,255,255,.16);border-radius:6px}
-.sh{display:none}
+.sh{position:absolute;left:-150px;top:-100px;width:230px;height:900px;background:rgba(40,132,255,.12);transform:rotate(18deg)}
 .lg{position:absolute;left:0;top:0;bottom:0;width:410px;display:flex;align-items:center;justify-content:center}.lg img{width:280px;filter:drop-shadow(0 0 40px rgba(40,132,255,.45))}
 .dv{position:absolute;left:410px;top:100px;bottom:100px;width:3px;background:linear-gradient(180deg,transparent,#2884FF 20%,#2884FF 80%,transparent)}
 .tx{position:absolute;left:460px;right:72px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
 .nm{font-weight:900;font-size:68px;line-height:1.2;white-space:nowrap}.ne{direction:ltr;text-align:right;font-weight:700;font-size:30px;letter-spacing:2px;color:#8DBBFF}
 .tg{font-weight:700;font-size:25px;margin:16px 0 14px;color:rgba(255,255,255,.72);padding-bottom:16px;border-bottom:2px solid rgba(255,255,255,.18)}
-.row{display:flex;align-items:center;gap:18px;margin-top:14px;font-weight:700;font-size:33px}.row svg{width:46px;height:46px;flex:none;padding:9px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:#1F2449}.ltr{direction:ltr;unicode-bidi:isolate;letter-spacing:1.5px}`;
+.row{display:flex;align-items:center;gap:18px;margin-top:14px;font-weight:700;font-size:33px}.row svg{width:46px;height:46px;flex:none;padding:9px;border-radius:50%;border:2px solid rgba(40,132,255,.55);background:rgba(40,132,255,.12)}.ltr{direction:ltr;unicode-bidi:isolate;letter-spacing:1.5px}`;
 (async()=>{const br=await chromium.launch();let p=await br.newPage({viewport:{width:1063,height:591},deviceScaleFactor:2});
 await p.setContent(`<html><head><meta charset=utf-8><style>${css}</style></head><body>${card}</body></html>`);await p.waitForTimeout(500);
 await p.locator('#card').screenshot({path:'card-flat.png'});
