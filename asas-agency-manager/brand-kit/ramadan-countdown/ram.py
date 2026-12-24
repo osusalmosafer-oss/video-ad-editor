@@ -6,8 +6,9 @@ S=[('a',0,3.2,'35019531',2,1,None,1.0,1.07,.9),('b',3.2,4.6,'20324052',3,1,None,
 ('f',11.8,13.2,'30187693',0.3,1.3,None,1.02,1.07,.95),('g',13.2,14.5,'36973156',.3,1.5,None,1.0,1.06,.95),('h',14.5,16.1,'35189268',4,1.6,None,1.0,1.06,.95),('j',16.1,17.8,'30187693',7.6,1.3,None,1.0,1.05,.95),
 ('k',17.8,21.6,'35073303',.2,1,None,1.0,1.10,1),('l',21.6,26.2,'198046',1,1,'crop=608:1080:600:0',1.0,1.09,.5)]
 PART=sys.argv[1];NUM=int(sys.argv[2]) if len(sys.argv)>2 else 46
-T={'a':(0,3.2,470),'b':(0,1.4,310),'c':(0,1.4,1380),'d':(.1,3.2,400),'i':(.1,2.6,1440),'f':(0,1.4,1300),'g':(0,1.3,1330),'h':(0,1.6,1330),'j':(0,1.7,1330),'k':(.35,3.8,1490),'m':(.3,4.6,830)}
+T={'a':(0,3.2,640),'b':(0,1.4,1500),'c':(0,1.4,1380),'d':(.1,3.2,400),'i':(.1,2.6,1440),'f':(0,1.4,1300),'g':(0,1.3,1330),'h':(0,1.6,1330),'j':(0,1.7,1330),'k':(.35,3.8,1490),'m':(.3,4.6,830)}
 cap={k:cv2.imread(f'capr/{k}.png',-1).astype(np.float32) for k in T if k!='a'};num={n:cv2.imread(f'capr/n{n}.png',-1).astype(np.float32) for n in range(44,75)} if PART=='a' else {}
+BD=cv2.imread('capr/badge.png',-1).astype(np.float32)
 def load(s):
     n=round((s[2]-s[1])*FPS)+12;src=s[3] if '/' in s[3] else f'px/{s[3]}.mp4'
     vf=(s[6]+',' if s[6] else '')+f'setpts=(PTS-STARTPTS)/{s[5]},fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}'
@@ -28,6 +29,9 @@ def frame(s,F,i):
         inn=min(1,t/.28) if not(kk=='a') else min(1,.6+t/.3);inn=1-(1-inn)**3;out=min(1,(d-t)/.14) if kk in 'l' else 1
         al=inn*out if kk in 'akmdi' else min(1,.35+inn);dy=int(round((1-inn)*46));c=cap[kk] if kk!='a' else num[NUM+int(round((1-min(1,(i/FPS)/1.15))**2.2*(74-NUM)))];y0=y-350+dy;p=c[max(0,-y0):min(700,H-y0)];y0=max(0,y0)
         A=p[:,:,3:]/255*al;f[y0:y0+len(p)]=f[y0:y0+len(p)]*(1-A)+p[:,:,:3]*A
+    t=s[1]+i/FPS;a=min(1,max(0,(t-.4)/1.2))*min(1,max(0,(21.5-t)/.5))  # الشعار المثبت: دخول متدرج، ويختفي قبل شعار النهاية
+    a=a*a*(3-2*a)
+    if a>0 and s[0]!='l': f[122:380,822:1080]=f[122:380,822:1080]*(1-BD[:,:,3:]/255*a)+BD[:,:,:3]*(BD[:,:,3:]/255*a)
     return f
 S=S[:1] if PART=='a' else S[1:]
 with ThreadPoolExecutor(4) as x: Fs=list(x.map(load,S))
