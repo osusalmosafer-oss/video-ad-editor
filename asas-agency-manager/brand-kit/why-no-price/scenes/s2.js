@@ -38,5 +38,5 @@ draw(t,lt,ctx){const{X,E,prog}=ctx;let y=0;for(let i=1;i<=5;i++)y+=E.cubicInOut(
  // رقم الدور
  if(f<5||mv>.02){const k=E.expoOut(prog(lt,.15,.55))*(1-prog(lt,19.0,19.2));if(k>0){X.save();X.globalAlpha=k;X.translate(540,205);X.fillStyle=NAVY;X.beginPath();X.roundRect(-150,-50,300,100,50);X.fill();X.fillStyle='#fff';X.beginPath();X.arc(-96,0,38,0,6.3);X.fill();ctx.text(X,'الدور',45,17,{family:'Cairo',weight:900,size:48,color:'#fff',align:'center'});X.save();X.beginPath();X.arc(-96,0,38,0,6.3);X.clip();for(let i=0;i<5;i++)ctx.text(X,String(i+1),-96,19+(i-y)*-76,{family:'Cairo',weight:900,size:54,color:BLUE,align:'center'});X.restore();X.restore()}}
  TX.forEach(([a,b],i)=>{const lite=i%2===0&&i<4,o=ST[i+1]-.4,s=ST[i]+.22;line(ctx,a,420,132,s,lt,{color:lite?NAVY:'#fff',out:o});pill(ctx,b,560,64,s+.45,lt,{bg:lite?BLUE:'#fff',fg:lite?'#fff':NAVY,out:o})});
- line(ctx,'أرسل لنا 3 أشياء',330,118,19.6,lt,{color:'#fff',accent:[2,3],acol:SKY});pill(ctx,'ويوصلك السعر',1560,96,22.05,lt,{bg:NAVY});
+ line(ctx,'أرسل لنا 3 أشياء',330,118,19.6,lt,{color:'#fff',accent:[2,3],acol:SKY});pill(ctx,'يصلك السعر',1560,96,22.05,lt,{bg:NAVY});
  doors(ctx,1-E.cubicInOut(prog(lt,.02,.5)))}});
