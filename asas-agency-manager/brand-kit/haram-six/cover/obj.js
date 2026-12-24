@@ -1,0 +1,8 @@
+import {mat,box,cyl,put,BLUE,NAVY} from './lib.js';
+export function cart(ctx){const T=ctx.THREE,g=new T.Group(),w=mat(ctx,'#FFFFFF'),b=mat(ctx,BLUE),n=mat(ctx,NAVY),s=mat(ctx,'#CBD9EE',{m:.6});put(g,box(ctx,3.1,.42,1.35,.16,w),0,-.55,0);put(g,box(ctx,.75,.72,1.3,.2,b),-1.25,-.2,0);put(g,box(ctx,3.2,.12,1.4,.05,b),0,-.72,0);
+ put(g,box(ctx,.72,.2,1.15,.08,n),.15,-.12,0);put(g,box(ctx,.18,.75,1.15,.08,n),.52,.22,0);put(g,box(ctx,.72,.2,1.15,.08,n),1.15,-.12,0);put(g,box(ctx,.18,.75,1.15,.08,n),1.5,.22,0);
+ [[-.95,.58],[-.95,-.58],[1.45,.58],[1.45,-.58]].forEach(([x,z])=>put(g,cyl(ctx,.04,1.75,s),x,.5,z));put(g,box(ctx,2.95,.14,1.5,.06,b),.25,1.4,0);
+ const st2=new T.Mesh(new T.TorusGeometry(.2,.035,10,24),n);st2.rotation.y=Math.PI/2;st2.rotation.x=.4;put(g,st2,-.62,.32,.25);put(g,box(ctx,.06,.16,.26,.03,mat(ctx,'#BFE6FF')),-1.64,-.12,.4);
+ [[-1.05,.62],[1.1,.62],[-1.05,-.62],[1.1,-.62]].map(([x,z])=>{const q=new T.Group(),a=cyl(ctx,.36,.24,n,32),h=cyl(ctx,.16,.26,w,6);q.add(a,h);q.rotation.x=Math.PI/2;return put(g,q,x,-.85,z)});return g}
+export function bus(ctx){const T=ctx.THREE,g=new T.Group(),w=mat(ctx,'#FFFFFF'),n=mat(ctx,NAVY,{r:.12,c:1}),b=mat(ctx,'#1B62C9');put(g,box(ctx,3.9,1.55,1.35,.2,w),0,0,0);put(g,box(ctx,3.95,.24,1.38,.08,b),0,-.5,0);for(let i=0;i<5;i++)put(g,box(ctx,.6,.62,1.39,.08,n),-1.2+i*.69,.25,0);put(g,box(ctx,.1,.95,1.15,.06,n),-1.93,.15,0);put(g,box(ctx,2.4,.16,.9,.07,b),.2,.82,0);
+ [.42,-.42].forEach(z=>put(g,box(ctx,.06,.14,.26,.03,mat(ctx,'#CFEFFF')),-1.97,-.5,z));[[-1.2,.62],[1.2,.62],[-1.2,-.62],[1.2,-.62]].map(([x,z])=>{const q=new T.Group();q.add(cyl(ctx,.34,.24,n,32),cyl(ctx,.15,.26,w,6));q.rotation.x=Math.PI/2;return put(g,q,x,-.8,z)});return g}
