@@ -1,5 +1,5 @@
 {
- "name": "haramain",
+ "name": "har2",
  "fps": 60,
  "width": 1080,
  "height": 1920,
@@ -20,7 +20,17 @@
   "num": "Cairo"
  },
  "images": {
-  "logo": "assets/logo.png"
+  "logo": "assets/logo.png",
+  "qr": "assets/qr.png",
+  "home": "assets/home.jpg",
+  "tilawat": "assets/tilawat.jpg",
+  "speeches": "assets/speeches.jpg",
+  "azan": "assets/azan.jpg",
+  "live": "assets/live.jpg",
+  "hajj": "assets/hajj.jpg",
+  "memory": "assets/memory.jpg",
+  "search": "assets/search.jpg",
+  "lessons": "assets/lessons.jpg"
  },
  "post": {
   "grain": 0,
@@ -42,6 +52,10 @@
   {
    "id": "s4",
    "file": "scenes/s4.js"
+  },
+  {
+   "id": "s5",
+   "file": "scenes/s5.js"
   }
  ]
 }
