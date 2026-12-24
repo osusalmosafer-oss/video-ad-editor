@@ -1,0 +1,8 @@
+import {callout,stage,minar,BLUE,NAVY,SKY} from './lib.js';
+import {phone} from './phone.js';
+MOTION.scene({id:'s1',start:0,end:1,setup(ctx){const s=this.st=stage(ctx,{samples:8});this.p=phone(ctx);this.p.screen({img:'azan',y:900});this.p.scale.setScalar(2.75);this.p.position.set(0,-1.3,.4);this.p.rotation.set(-.05,-.3,.05);s.add(this.p);[[-1.45,2.75],[1.45,2.75]].forEach(([x,h])=>{const g=minar(ctx,h);g.position.set(x,-2.9,-.8);g.rotation.y=.4;s.add(g)})},
+draw(t,lt,ctx){const{X}=ctx,g=X.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#3D97FF');g.addColorStop(.55,BLUE);g.addColorStop(1,'#0F5AD0');X.fillStyle=g;X.fillRect(0,0,1080,1920);X.beginPath();X.moveTo(0,1000);X.lineTo(1080,1300);X.lineTo(1080,1920);X.lineTo(0,1920);X.fillStyle=NAVY;X.fill();const r=X.createRadialGradient(540,1080,40,540,1080,640);r.addColorStop(0,'rgba(111,208,255,.6)');r.addColorStop(1,'rgba(111,208,255,0)');X.fillStyle=r;X.fillRect(0,300,1080,1400);
+ const T=(s,y,z,c)=>ctx.text(X,s,540,y,{family:'Cairo',weight:900,size:z,color:c,align:'center'});this.st.draw(X);const f=X.createLinearGradient(0,1380,0,1700);f.addColorStop(0,'rgba(31,36,73,0)');f.addColorStop(1,NAVY);X.fillStyle=f;X.fillRect(0,1380,1080,540);
+ callout(ctx,'azan',[35,2375,775,262],1150,-5,99,lt);
+ X.save();X.shadowColor='rgba(14,20,54,.35)';X.shadowBlur=30;X.shadowOffsetY=12;T('مين إمام',415,186,'#fff');T('الحرم اليوم؟',620,178,NAVY);X.restore();
+ X.save();X.shadowColor='rgba(0,0,0,.35)';X.shadowBlur=30;X.shadowOffsetY=12;X.fillStyle='#fff';X.beginPath();X.roundRect(110,1478,860,156,78);X.fill();X.restore();T('كلها في منصة حرمين',1583,80,NAVY);const im=ctx.img('logo'),h=92,w=h*im.width/im.height;X.drawImage(im,540-w/2,1722,w,h)}});
