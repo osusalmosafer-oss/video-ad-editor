@@ -1,0 +1,47 @@
+{
+ "name": "game",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "bpm": 120,
+ "beatsPerBar": 4,
+ "beatOffset": 0,
+ "palette": {
+  "bg": "#FFFFFF",
+  "ink": "#1F2449",
+  "acc": "#2884FF",
+  "clay": "#1B62C9",
+  "hi": "#6FD0FF",
+  "mut": "#6B78A8"
+ },
+ "fonts": {
+  "display": "Cairo",
+  "body": "Cairo",
+  "num": "Cairo"
+ },
+ "images": {
+  "logo": "assets/logo.png"
+ },
+ "post": {
+  "grain": 0,
+  "vignette": 0
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "file": "scenes/s1.js"
+  },
+  {
+   "id": "s2",
+   "file": "scenes/s2.js"
+  },
+  {
+   "id": "s3",
+   "file": "scenes/s3.js"
+  },
+  {
+   "id": "s4",
+   "file": "scenes/s4.js"
+  }
+ ]
+}
