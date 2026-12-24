@@ -1,4 +1,5 @@
 import {bg,line,pill,small,stage,mat,box,cyl,put,tp,minar,suitcase,fall,doors,tag,BLUE,NAVY,SKY,DEEP} from './lib.js';
+import {phone} from './phone.js';
 const H=10,N=5,D=17,ST=[0,3.9,7.9,11.8,15.5,19.3],WALL=['#E6F0FF',BLUE,'#E6F0FF',NAVY,BLUE];
 const TX=[['التاريخ','وسط الأسبوع غير نهايته'],['موقع الفندق','القرب من الحرم يفرق'],['عدد الأشخاص','والسرير الإضافي له سعر'],['نوع الغرفة','الجناح غير الغرفة'],['الإطلالة','مدينة أو حرم حسب الفندق']];
 MOTION.scene({id:'s2',start:3.6,end:28,setup(ctx){const T=ctx.THREE,st=this.st=stage(ctx,{far:80}),F=this.F=[];
@@ -21,8 +22,7 @@ MOTION.scene({id:'s2',start:3.6,end:28,setup(ctx){const T=ctx.THREE,st=this.st=s
  this.har=new T.Group();[[-1.7,3],[-.6,3.9],[.6,3.9],[1.7,3]].forEach(([x,h])=>{const q=minar(ctx,h);q.position.set(x*1.15,0,0);this.har.add(q)});put(this.har,box(ctx,7,1.15,.4,.03,wh),0,.55,.1);for(let i=0;i<11;i++){const a=new T.Mesh(new T.PlaneGeometry(.32,.6),new T.MeshBasicMaterial({color:BLUE}));put(this.har,a,-2.75+i*.55,.42,.32)}this.har.scale.setScalar(.8);this.har.position.set(0,1.3,-7);v.add(this.har);
  this.cur=[-1,1].map(s=>{const g=new T.Group();for(let i=0;i<6;i++)put(g,cyl(ctx,.24,4.9,mat(ctx,i%2?'#D5E8FF':'#FFFFFF',{c:0,r:.8}),16),s*(.2+i*.42),3.5,0);g.position.z=-3.3;v.add(g);return g});
  // السطح والجوال
- const r=F[5];put(r,box(ctx,12,.9,.3,.05,mat(ctx,BLUE)),0,.45,-3.5);const ph=this.ph=new T.Group();put(ph,box(ctx,3.1,5.4,.32,.15,mat(ctx,'#FFFFFF')),0,0,0);put(ph,box(ctx,2.84,5.12,.06,.03,new T.MeshBasicMaterial({color:'#141B4D'})),0,0,.15);put(ph,box(ctx,2.84,.62,.05,.02,mat(ctx,BLUE)),0,2.2,.18);const nm=tp(ctx,'أسس المسافر',.42,'#FFFFFF');put(ph,nm,0,2.2,.23);
- this.msg=[['تاريخ الوصول',1.25],['عدد الأشخاص',.15],['الإطلالة',-.95]].map(([s,y],i)=>{const g=new T.Group();put(g,box(ctx,2.45,.86,.12,.05,mat(ctx,i%2?'#FFFFFF':BLUE)),0,0,0);const a=tp(ctx,s,.52,i%2?NAVY:'#FFFFFF');put(g,a,0,0,.09);g.position.set(0,y,.3);ph.add(g);return g});ph.position.set(0,3,0);r.add(ph);
+ const r=F[5];put(r,box(ctx,12,.9,.3,.05,mat(ctx,BLUE)),0,.45,-3.5);const ph=this.ph=phone(ctx);ph.position.set(0,3.45,0);r.add(ph);
  this.tag=tag(ctx);st.add(this.tag)},
 draw(t,lt,ctx){const{X,E,prog}=ctx;let y=0;for(let i=1;i<=5;i++)y+=E.cubicInOut(prog(lt,ST[i]-.35,ST[i]+.3));const f=Math.min(5,Math.round(y)),mv=Math.abs(y-Math.round(y));bg(ctx,'navy',t);
  this.F.forEach((g,i)=>g.visible=Math.abs(i-y)<1.05);const OF=[3.3,3.2,3.2,3.5,4.75,3.9],i0=Math.min(4,Math.floor(y)),cy=y*H+ctx.lerp(OF[i0],OF[i0+1],y-i0),sw=Math.sin(lt*.8)*.55;const cam=this.st.camera;cam.position.set(sw,cy+.25,D-.5-Math.sin(mv*Math.PI)*-1.2);cam.lookAt(sw*.25,cy,-1);
@@ -32,11 +32,11 @@ draw(t,lt,ctx){const{X,E,prog}=ctx;let y=0;for(let i=1;i<=5;i++)y+=E.cubicInOut(
  u=L(2);this.sc.forEach((g,i)=>{fall(ctx,g.q,0,0,.25+i*.28,u);g.q.scale.multiplyScalar(1.5);const k=E.cubicInOut(prog(u,1.35,1.85));g.position.set((i-1)*1.12,0,ctx.lerp(.3,-.75,k))});{const k=E.expoOut(prog(u,1.6,2.1));this.bed.visible=k>0;this.bed.position.set((1-k)*5,.02,.75);this.bed.rotation.y=(1-k)*2}this.pp.rotation.y=-.2+.12*Math.sin(u);
  u=L(3);this.cards.forEach((g,i)=>{const k=E.expoOut(prog(u,.1+i*.3,.9+i*.3)),fl=E.cubicInOut(prog(u,1.7+i*.25,2.4+i*.25));g.position.set((i?-1:1)*1.0,2.6+(1-k)*4+Math.sin(u*2+i*2)*.1,i?.5:-.1);g.rotation.set(0,(i?.22:-.22)+(1-k)*5+fl*6.283,(i?.06:-.06));g.scale.setScalar(1.08+(i?.18*prog(u,1.9,2.3):0))});
  u=L(4);{const o=E.cubicInOut(prog(u,.15,.8)),c2=u>1.55&&u<2.15?Math.sin(prog(u,1.55,2.15)*Math.PI):0,sh=Math.max(1-o,c2);this.cur.forEach((g,i)=>{const s=i?1:-1;g.scale.x=.3+.7*sh;g.position.x=s*(1-sh)*1.75});const hv=u>1.85;this.city.visible=!hv;this.har.visible=hv;this.har.position.y=1.3-(1-E.expoOut(prog(u,1.85,2.6)))*1.5}
- u=L(5);this.ph.rotation.set(-.05,-.3+.2*Math.sin(u*1.1)+(1-E.expoOut(prog(u,-.2,.8)))*3.5,.02);this.ph.scale.setScalar(.86);this.msg.forEach((g,i)=>{const s=.75+i*.6,k=E.expoOut(prog(u,s,s+.35));g.visible=k>0;g.scale.setScalar(k*(1+.25*Math.sin(prog(u,s,s+.35)*Math.PI)))});
+ u=L(5);this.ph.rotation.set(-.04,-.34+.13*u+(1-E.expoOut(prog(u,-.2,.8)))*3.5,.02);this.ph.scale.setScalar(4);if(u>-1)this.ph.screen(u);
  {const loc=Math.max(0,lt-ST[f]);this.tag.visible=f<5;this.tag.scale.setScalar(.5);const lag=(y-f)*2;this.tag.position.set(-1.72,cy+.95-lag+Math.sin(lt*2.2)*.12,1.6);this.tag.rotation.set(0,.35+(1-E.expoOut(prog(loc,.9,2)))*-9.42+.2*Math.sin(lt*2),.12*Math.sin(lt*2.6))}
  this.st.draw(X);
  // رقم الدور
  if(f<5||mv>.02){const k=E.expoOut(prog(lt,.15,.55))*(1-prog(lt,19.0,19.2));if(k>0){X.save();X.globalAlpha=k;X.translate(540,205);X.fillStyle=NAVY;X.beginPath();X.roundRect(-150,-50,300,100,50);X.fill();X.fillStyle='#fff';X.beginPath();X.arc(-96,0,38,0,6.3);X.fill();ctx.text(X,'الدور',45,17,{family:'Cairo',weight:900,size:48,color:'#fff',align:'center'});X.save();X.beginPath();X.arc(-96,0,38,0,6.3);X.clip();for(let i=0;i<5;i++)ctx.text(X,String(i+1),-96,19+(i-y)*-76,{family:'Cairo',weight:900,size:54,color:BLUE,align:'center'});X.restore();X.restore()}}
  TX.forEach(([a,b],i)=>{const lite=i%2===0&&i<4,o=ST[i+1]-.4,s=ST[i]+.22;line(ctx,a,420,132,s,lt,{color:lite?NAVY:'#fff',out:o});pill(ctx,b,560,64,s+.45,lt,{bg:lite?BLUE:'#fff',fg:lite?'#fff':NAVY,out:o})});
- line(ctx,'أرسل لنا 3 أشياء',330,118,19.6,lt,{color:'#fff',accent:[2,3],acol:SKY});pill(ctx,'ويوصلك السعر',1500,96,22,lt);
+ line(ctx,'أرسل لنا 3 أشياء',330,118,19.6,lt,{color:'#fff',accent:[2,3],acol:SKY});pill(ctx,'ويوصلك السعر',1560,96,22.05,lt,{bg:NAVY});
  doors(ctx,1-E.cubicInOut(prog(lt,.02,.5)))}});

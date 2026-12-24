@@ -20,7 +20,8 @@
   "num": "Cairo"
  },
  "images": {
-  "logo": "assets/logo.png"
+  "logo": "assets/logo.png",
+  "icon": "assets/icon.png"
  },
  "post": {
   "grain": 0,
