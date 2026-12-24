@@ -43,4 +43,4 @@ draw(t,lt,ctx){const{X,E,prog}=ctx,L=ctx.lerp,H=hero(E,prog,L,lt),{i,u}=H,nk=Mat
  for(let n=0;n<5;n++)check(X,540+(2-n)*92,212,33,0,prog(lt,n*D+3.0,n*D+3.35));
  TX.forEach(([a,b],n)=>{const s=n*D+.45,o=n*D+D-.28;pill(ctx,'المرحلة '+(n+1),318,48,s-.15,lt,{bg:'#fff',fg:NAVY,out:o});line(ctx,a,475,136,s,lt,{color:'#fff',out:o});pill(ctx,b,620,66,s+1.0,lt,{bg:n%2?BLUE:NAVY,out:o})});
  if(u>.95&&u<1.35&&i<5&&i!==2){const k=prog(u,.95,1.35),x=600,y=1230;X.save();X.translate(x,y);X.globalAlpha=1-k;X.strokeStyle='#fff';X.lineWidth=12;X.lineCap='round';for(let n=0;n<9;n++){const a=n*.698,r=60+k*150;X.beginPath();X.moveTo(Math.cos(a)*r,Math.sin(a)*r);X.lineTo(Math.cos(a)*(r+50*(1-k)),Math.sin(a)*(r+50*(1-k)));X.stroke()}X.restore()}
- line(ctx,'وصلت فندقك',400,150,5*D+1.2,lt,{color:'#fff'});pill(ctx,'بدون ولا غلطة',560,92,5*D+1.75,lt,{bg:'#fff',fg:NAVY})}});
+ line(ctx,'وصّلت فندقك',400,150,5*D+1.2,lt,{color:'#fff'});pill(ctx,'بدون ولا غلطة',560,92,5*D+1.75,lt,{bg:'#fff',fg:NAVY})}});
