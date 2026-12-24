@@ -1,0 +1,11 @@
+import {bg,head,line,pill,stage,mat,NAVY,SKY,BLUE,shadow} from './lib.js';
+MOTION.scene({id:'s4',start:15.5,end:19.5,setup(ctx){const T=ctx.THREE,st=this.st=stage(ctx),r=ctx.rng('q'),A=[],B=[];const N=13,s=.235;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(r()<.62)A.push([(x-6)*s,(y-6)*s]);
+ for(let y=-9;y<=9;y++)for(let x=-7;x<=7;x++){const px=x*.2,py=y*.2;const d=Math.hypot(px,py-.62),inC=d<1.12&&d>.45,tail=py<=.2&&py>-1.65&&Math.abs(px)<(py+1.65)*.56&&d>.45;if(inC||tail)B.push([px,py])}
+ this.n=Math.max(A.length,B.length);this.A=A;this.B=B;this.m=new T.InstancedMesh(new ctx.RoundedBoxGeometry(.2,.2,.34,2,.045),new T.MeshPhysicalMaterial({color:'#ffffff',roughness:.3,clearcoat:.5}),this.n);const c=new T.Color();for(let i=0;i<this.n;i++)this.m.setColorAt(i,c.set(i%7===0?SKY:'#FFFFFF'));st.add(this.m);this.d=new T.Object3D();this.r=[...Array(this.n)].map(()=>[r.gauss(),r.gauss(),r.range(.5,3.5),r()])},
+draw(t,lt,ctx){const{X,E,prog,at}=ctx;bg(ctx,'blue',t);head(ctx,lt,3,false);shadow(ctx,540,1480,330,.32);const d=this.d;
+ for(let i=0;i<this.n;i++){const a=this.A[i%this.A.length],b=this.B[i%this.B.length],q=this.r[i],kin=E.expoOut(prog(lt,-.1+q[3]*.35,.45+q[3]*.35)),k=E.cubicInOut(prog(lt,1.45+q[3]*.35,2.15+q[3]*.4)),m=Math.sin(k*Math.PI);
+  d.position.set(ctx.lerp(a[0],b[0],k)+q[0]*m*1.1,ctx.lerp(a[1],b[1],k)+q[1]*m*1.1,(1-kin)*7+m*q[2]);d.rotation.set(m*q[0]*3,m*q[1]*3,(1-kin)*2);d.scale.setScalar(Math.max(.001,kin*(i>=this.A.length?k:1)*(i>=this.B.length?1-k:1)));d.updateMatrix();this.m.setMatrixAt(i,d.matrix)}
+ this.m.instanceMatrix.needsUpdate=true;const spin=E.cubicInOut(prog(lt,1.5,2.5));this.m.rotation.set(.12,-.42+.22*Math.sin(lt*1.6)+spin*6.283,0);this.m.position.y=-.28-.4*spin;this.m.scale.setScalar(1.08-.06*spin);this.st.draw(X);
+ if(lt<1.6){const y=1040+Math.sin(lt*4.6-1.2)*400,a=1-prog(lt,1.35,1.6);X.save();X.globalAlpha=a;const g=X.createLinearGradient(0,y-90,0,y);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(255,255,255,.45)');X.fillStyle=g;X.fillRect(110,y-90,860,90);X.fillStyle='#fff';X.fillRect(110,y-4,860,8);X.restore()}
+ line(ctx,'باركود واحد',400,150,.15,lt,{color:'#fff',out:1.75});line(ctx,'يفتح لك',340,96,1.95,lt,{color:'#fff'});pill(ctx,'خريطة الحرم التفاعلية',500,82,2.15,lt,{bg:NAVY})}});

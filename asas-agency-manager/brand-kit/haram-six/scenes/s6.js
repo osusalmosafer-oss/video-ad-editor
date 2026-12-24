@@ -1,0 +1,6 @@
+import {bg,head,line,small,stage,mat,box,put,BLUE,NAVY,SKY} from './lib.js';
+MOTION.scene({id:'s6',start:24,end:26.5,setup(ctx){const st=this.st=stage(ctx),T=ctx.THREE,g=this.g=new T.Group();const pts=[];const c=new T.EllipseCurve(0,0,1.55,1.3,0,Math.PI*2);const sh=new T.Shape();sh.absellipse(0,0,1.55,1.3,0,Math.PI*2);const h=new T.Path();h.absellipse(0,0,1.44,1.19,0,Math.PI*2);sh.holes.push(h);const m=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.72,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:2,curveSegments:64}),mat(ctx,BLUE));m.position.z=-.36;g.add(m);
+ const p=box(ctx,1.15,.12,.8,.05,mat(ctx,'#ffffff'));put(g,p,0,-1.33,0);const q=box(ctx,.3,.14,.3,.05,mat(ctx,NAVY));put(g,q,0,-1.37,0);g.rotation.order='YXZ';const o=new T.Group();o.add(g);this.o=o;st.add(o)},
+draw(t,lt,ctx){const{X,at}=ctx;bg(ctx,'navy',t);const k=at(lt,-.1,.7,'expoOut');X.save();X.lineWidth=5;for(let i=0;i<4;i++){const f=((lt*.55+i/4)%1);X.strokeStyle=`rgba(111,208,255,${.4*(1-f)})`;X.beginPath();X.arc(540,1030,230+f*430,0,6.3);X.stroke()}X.restore();
+ this.o.position.y=-.3;this.o.scale.setScalar(.6+.5*k);this.g.rotation.set(-1.02+.12*Math.sin(lt*2),.5+(1-k)*4+lt*.75,.1);this.st.draw(X);head(ctx,lt,5,false);
+ line(ctx,'ولازم الأسورة',420,150,.15,lt,{color:'#fff',accent:[1],acol:SKY});small(ctx,'شرط قبل ما تركب العربة',1500,58,.7,lt,'#fff')}});

@@ -1,0 +1,8 @@
+import {bg,head,line,pill,stage,mat,box,cyl,put,shadow,BLUE,NAVY} from './lib.js';
+MOTION.scene({id:'s7',start:26.5,end:31,setup(ctx){const st=this.st=stage(ctx),T=ctx.THREE,g=this.g=new T.Group(),w=mat(ctx,'#FFFFFF'),n=mat(ctx,NAVY,{r:.12,c:1}),b=mat(ctx,'#1B62C9');
+ put(g,box(ctx,3.9,1.55,1.35,.2,w),0,0,0);put(g,box(ctx,3.95,.24,1.38,.08,b),0,-.5,0);for(let i=0;i<5;i++)put(g,box(ctx,.6,.62,1.39,.08,n),-1.2+i*.69,.25,0);put(g,box(ctx,.1,.95,1.15,.06,n),-1.93,.15,0);put(g,box(ctx,2.4,.16,.9,.07,b),.2,.82,0);
+ [.42,-.42].forEach(z=>put(g,box(ctx,.06,.14,.26,.03,mat(ctx,'#CFEFFF')),-1.97,-.5,z));this.w=[[-1.2,.62],[1.2,.62],[-1.2,-.62],[1.2,-.62]].map(([x,z])=>{const q=new T.Group();q.add(cyl(ctx,.34,.24,n,32),cyl(ctx,.15,.26,w,6));q.rotation.x=Math.PI/2;return put(g,q,x,-.8,z)});st.add(g)},
+draw(t,lt,ctx){const{X,at}=ctx;bg(ctx,'blue',t);head(ctx,lt,6,false);const k=at(lt,-.1,1.0,'expoOut'),br=lt>.55?Math.exp(-(lt-.55)*4)*Math.sin((lt-.55)*12)*.05:0;
+ X.fillStyle='rgba(31,36,73,.9)';X.fillRect(0,985,1080,10);shadow(ctx,540+(1-k)*1200,1002,480,.45);this.g.position.set((1-k)*8,.72,0);this.g.rotation.set(.1,-.5+.08*Math.sin(lt),br);this.g.scale.setScalar(.83);this.w.forEach(m=>m.rotation.y=(1-k)*-14);this.st.draw(X);
+ line(ctx,'باص فندقك؟',390,140,.15,lt,{color:'#fff'});small2(ctx,lt);['وين ينزلك عند الحرم؟','كم دقيقة الرحلة؟','متى آخر رحلة؟'].forEach((s,i)=>pill(ctx,s,1140+i*150,68,1.15+i*.6,lt,{bg:i===1?NAVY:'#fff',fg:i===1?'#fff':NAVY,x:500}))}});
+function small2(ctx,lt){const k=ctx.at(lt,.75,1.1,'cubicOut');ctx.text(ctx.X,'اسأل قبل ما تحجز',540,500,{family:'Cairo',weight:700,size:62,color:'#fff',align:'center',alpha:k})}
