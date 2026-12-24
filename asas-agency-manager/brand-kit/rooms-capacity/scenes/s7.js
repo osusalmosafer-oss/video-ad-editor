@@ -7,7 +7,7 @@ function haram(X,ctx,p){const g=X.createLinearGradient(0,T,0,T+H);g.addColorStop
  const o=-p*26;minaret(X,L+150+o,T+H-150,.62);minaret(X,L+W-110+o,T+H-150,.62);minaret(X,L+300+o*1.6,T+H-120,.86);minaret(X,L+490+o*1.6,T+H-120,.86);
  const y=T+H-250;X.fillStyle='#F1F6FF';X.fillRect(L-40,y+o*0,W+80,150);X.fillStyle=BLUE;X.fillRect(L-40,y,W+80,10);for(let i=0;i<13;i++){const x=L-30+i*66+o*1.4;X.fillStyle=NAVY;X.beginPath();X.moveTo(x,y+150);X.lineTo(x,y+78);X.quadraticCurveTo(x,y+44,x+21,y+30);X.quadraticCurveTo(x+42,y+44,x+42,y+78);X.lineTo(x+42,y+150);X.fill();X.fillStyle='rgba(111,208,255,.55)';X.fillRect(x+12,y+92,18,58)}
  X.fillStyle='#DCEAFF';X.fillRect(L,T+H-100,W,100);X.strokeStyle='rgba(40,132,255,.35)';X.lineWidth=4;for(let i=-6;i<=6;i++){X.beginPath();X.moveTo(540+i*50,T+H-100);X.lineTo(540+i*130,T+H);X.stroke()}[T+H-72,T+H-36].forEach(v=>{X.beginPath();X.moveTo(L,v);X.lineTo(L+W,v);X.stroke()})}
-MOTION.scene({id:'s7',start:24,end:29,draw(t,lt,ctx){const{X,E,prog,at}=ctx;bg(ctx,'navy',t);const op=E.expoInOut(prog(lt,.15,.9)),sw=E.expoInOut(prog(lt,2.25,2.85));
+MOTION.scene({id:'s7',start:17.4,end:22.2,draw(t,lt,ctx){const{X,E,prog,at}=ctx;bg(ctx,'navy',t);const op=E.expoInOut(prog(lt,.15,.9)),sw=E.expoInOut(prog(lt,2.25,2.85));
  const z=1+.02*lt+.05*Math.sin(sw*Math.PI);X.save();X.translate(540,990);X.scale(z,z);X.translate(-540,-990);
  X.fillStyle='#fff';X.shadowColor='rgba(0,0,0,.45)';X.shadowBlur=60;X.shadowOffsetY=24;X.beginPath();X.roundRect(L-30,T-30,W+60,H+60,30);X.fill();X.shadowColor='transparent';
  X.save();X.beginPath();X.rect(L,T,W,H);X.clip();city(X,ctx,lt/2);if(sw>0){X.save();X.beginPath();X.rect(L,T,W*sw,H);X.clip();haram(X,ctx,(lt-2.4)/2);X.restore();if(sw<1){X.fillStyle='#fff';X.fillRect(L+W*sw-8,T,16,H)}}

@@ -1,5 +1,5 @@
 {
- "name": "rooms",
+ "name": "rooms2",
  "fps": 60,
  "width": 1080,
  "height": 1920,
@@ -34,14 +34,6 @@
   {
    "id": "s2",
    "file": "scenes/s2.js"
-  },
-  {
-   "id": "s3",
-   "file": "scenes/s3.js"
-  },
-  {
-   "id": "s4",
-   "file": "scenes/s4.js"
   },
   {
    "id": "s5",
