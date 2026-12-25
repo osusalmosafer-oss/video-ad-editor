@@ -19,7 +19,7 @@ MOTION.scene({id:'r',start:0,end:43,draw(t,lt,ctx){const{X,E,prog}=ctx;
  L('من تطبيق نسك، مجاناً',1320,56,'#fff',14.6,17.35,{w:700});
  // 5 المسار الفوري
  L('المسار الفوري',560,132,SKY,17.65,24.35);
- [['لمن كان قرب المسجد النبوي',18.1],['تكرّر الزيارة إذا توفّر موعد',19.6]].forEach(([s,a],i)=>C(a,24.35,540,790+i*170,860,140,k=>{X.fillStyle='rgba(40,132,255,.95)';X.beginPath();X.arc(355,0,40,0,6.3);X.fill();X.strokeStyle='#fff';X.lineWidth=9;X.lineCap='round';X.lineJoin='round';const q=E.cubicOut(prog(lt,a+.25,a+.55));X.beginPath();X.moveTo(337,2);X.lineTo(350,15);if(q>.2)X.lineTo(350+24*q,15-30*q);X.stroke();tx(ctx,s,285,19,53,{w:800,a:'right'})},{dx:(i%2?-1:1)*180,dy:0}));
+ [['لمن كان قرب المسجد النبوي',18.1],['تكرّر الزيارة خلال السنة',19.6]].forEach(([s,a],i)=>C(a,24.35,540,790+i*170,860,140,k=>{X.fillStyle='rgba(40,132,255,.95)';X.beginPath();X.arc(355,0,40,0,6.3);X.fill();X.strokeStyle='#fff';X.lineWidth=9;X.lineCap='round';X.lineJoin='round';const q=E.cubicOut(prog(lt,a+.25,a+.55));X.beginPath();X.moveTo(337,2);X.lineTo(350,15);if(q>.2)X.lineTo(350+24*q,15-30*q);X.stroke();tx(ctx,s,285,19,53,{w:800,a:'right'})},{dx:(i%2?-1:1)*180,dy:0}));
  C(21.2,24.35,540,1210,860,300,k=>{const n=Math.round(20*E.cubicOut(prog(lt,21.4,22.2)));const a=P(21.4,23.9)*6.283;X.lineWidth=16;X.strokeStyle='rgba(255,255,255,.14)';X.beginPath();X.arc(270,0,100,0,6.3);X.stroke();X.strokeStyle=SKY;X.lineCap='round';X.beginPath();X.arc(270,0,100,-1.571,-1.571+Math.max(.01,a));X.stroke();tx(ctx,String(n),270,38,110,{w:900,d:'ltr'});tx(ctx,'كل 20 دقيقة',125,-14,66,{w:900,a:'right'});tx(ctx,'تتجدد المواعيد',125,66,54,{w:700,a:'right',c:SKY})});
  // 6 الخطوات
  L('خطوات المسار الفوري',560,92,'#fff',24.65,29.85);
