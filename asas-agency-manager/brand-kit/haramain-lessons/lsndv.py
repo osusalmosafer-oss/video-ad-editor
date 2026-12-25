@@ -34,7 +34,7 @@ add(one,25.6,.5)
 add(wh,29.95,.55);add(full(2.02,4.4,1.3),30.25,.5);add(wh,34.75,.45);add(full(2.02,5,1.6),35.0,.45)
 for t in(35.4,35.9,36.3):add(one,t,.26)
 V=np.zeros(N,np.float32);last=0
-for i,a,b,at,tp in [(0,0,1.86,.3,1.03),(0,1.95,3.63,2.1,1.03),(1,0,1.3,3.85,1),(1,1.45,2.65,5.05,1),(11,0,1.48,6.35,1.08),(11,1.73,3.21,7.75,1.08),(2,3.36,5.03,9.2,1),(3,0,2.47,11.4,1),(4,0,.98,14.02,1),(4,1.25,4.28,14.96,1.12),(5,0,.84,17.68,1),(5,1.06,2.45,18.53,1),(5,2.62,4.47,19.95,1),(6,0,2.98,21.86,1.05),(7,0,2.28,24.85,1),(8,0,2.15,27.75,1),(9,0,3.39,30.5,1),(10,0,1.76,35.15,1),(10,2.11,4.25,36.97,1)]:
+for i,a,b,at,tp in [(0,0,1.86,.3,1.03),(0,1.95,3.63,2.1,1.03),(1,0,1.3,3.85,1),(1,1.45,2.65,5.05,1),(11,0,1.48,6.35,1.08),(11,1.73,3.21,7.75,1.08),(2,3.36,5.03,9.2,1),(3,0,2.47,11.4,1),(4,0,.98,14.02,1),(4,1.25,4.28,14.96,1.12),(5,0,.84,17.68,1),(5,1.06,2.45,18.53,1),(5,2.62,4.47,19.95,1),(6,0,2.98,21.86,1.05),(7,0,2.28,24.85,1),(8,0,2.15,27.75,1),(9,0,3.39,30.5,1),(10,0,1.76,35.15,1),(12,2.13,4.76,36.9,1.12)]:
     v=rd(f'vl/{i}.mp3').mean(1)[int(a*SR):int(b*SR)]
     if tp!=1: v=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'atempo={tp}','-f','f32le','-'],input=v.tobytes(),capture_output=True).stdout,np.float32)
     v=v.copy();f=int(.012*SR);v[:f]*=np.linspace(0,1,f);v[-f:]*=np.linspace(1,0,f);q=np.abs(v)>.01;v*=10**(-16/20)/np.sqrt((v[q]**2).mean());p=int(at*SR);v=v[:N-p];V[p:p+len(v)]+=v;print(at,round(at+len(v)/SR,2),'OVERLAP' if at<last-.01 else '');last=at+len(v)/SR
@@ -43,4 +43,4 @@ def env(w,sm): e=np.convolve(act[::480].astype(float),np.ones(w)/w,'same');e=np.
 E,Q=env(80,40),env(16,10);AMB*=(.6*(1-E)+.22*E)[:,None];A*=(1.15*(1-Q)+.95*Q)[:,None]
 db=lambda x:round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1);sp=Q>.95;print('voice',db(V[act]),'amb',db(AMB[sp]),'fx',db(A[sp]))
 A=A+AMB;A[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR))[:,None];A=A+np.tanh(V)[:,None]
-subprocess.run(['ffmpeg','-v','error','-y','-i','h/les.mp4','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-map','0:v','-map','1:a','-af','volume=0.3dB,alimiter=limit=0.8:level=0:attack=3:release=80','-c:v','copy','-c:a','aac','-b:a','256k','-movflags','+faststart','lessons-mazen-v2.mp4'],input=A.astype(np.float32).tobytes(),check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i','h/les.mp4','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-map','0:v','-map','1:a','-af','volume=0.3dB,alimiter=limit=0.8:level=0:attack=3:release=80','-c:v','copy','-c:a','aac','-b:a','256k','-movflags','+faststart','lessons-mazen-v3.mp4'],input=A.astype(np.float32).tobytes(),check=True)
