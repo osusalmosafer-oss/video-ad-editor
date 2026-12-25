@@ -13,6 +13,8 @@ def tr(t,i): # حركة الشريحة i عند الزمن t: إزاحة ومق�
     q=p if p<=1 else p-1;q=min(1,max(0,q));e=4*q**3 if q<.5 else 1-(-2*q+2)**3/2
     return ((e-1) if p<=1 else e)*1130,1-.13*np.sin(np.pi*q)
 def pre(i):
+    if S[i][0].endswith('.mp4') and S[i][0].startswith('cl/'):
+        import shutil;shutil.copy(S[i][0],f'seg/{i:02d}.mp4');return
     f,a,b,*_=S[i]
     if a==b:
         d=T[i+1]-T[i]+2*TR;subprocess.run(['ffmpeg','-v','error','-y','-ss',str(a),'-i',f,'-frames:v','1','-vf','scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,unsharp=5:5:0.7',f'seg/{i:02d}.png'],check=True);subprocess.run(['ffmpeg','-v','error','-y','-loop','1','-framerate','60','-t',str(d+.2),'-i',f'seg/{i:02d}.png','-c:v','libx264','-crf','12','-preset','veryfast','-pix_fmt','yuv420p',f'seg/{i:02d}.mp4'],check=True);return

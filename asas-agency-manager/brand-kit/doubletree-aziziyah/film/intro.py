@@ -9,10 +9,10 @@ def radial(im,s): # تمويه تقريب
     o=np.zeros_like(im,np.float32)
     for k in range(9):o+=zoom(im,1+s*k/8)
     return o/9
-FC=cv2.imread('../dt/hi/1.png');h,w=FC.shape[:2]
+FC=cv2.imread('cl/fac.png');h,w=1332,1120;Q=2726/1332
 def facade(t): # 0..3 ثوان
     z=1.0+.26*io(t/3.2);ch=1332/z;cw=ch*9/16;cx=495-20*io(t/3);cy=min(1332-ch/2,max(ch/2,760+90*io(t/3)));x=np.clip(cx-cw/2,0,w-cw);y=cy-ch/2
-    M=np.float32([[W/cw,0,-x*W/cw],[0,H/ch,-y*H/ch]]);g=cv2.warpAffine(FC,M,(W,H),flags=cv2.INTER_CUBIC).astype(np.float32);m=g.mean(2,keepdims=True);return np.clip((m+(g-m)*1.12)*1.06,0,255)
+    M=np.float32([[W/cw/Q,0,-x*W/cw],[0,H/ch/Q,-y*H/ch]]);g=cv2.warpAffine(FC,M,(W,H),flags=cv2.INTER_CUBIC).astype(np.float32);m=g.mean(2,keepdims=True);return np.clip((m+(g-m)*1.12)*1.06,0,255)
 import json,math
 from scipy.interpolate import CubicHermiteSpline
 P=json.load(open('../dt/pyr.json'));IM={int(z):cv2.imread(f'../dt/pyr{z}.jpg') for z in P};KA=(21.4225,39.8262);HO=(21.40075,39.872796)
@@ -28,7 +28,7 @@ def pyr(t):
     if n==1:return pyr1(t)
     return sum(pyr1(min(4.35,max(1.95,t+(k/(n-1)-.5)*.6/60))) for k in range(n))/n
 rd=lambda d,f,n:cv2.imread(f'../dt/{d}/{min(n,max(0,f)):05d}.jpg').astype(np.float32)
-T1,T2,T3,D=1.95,4.35,5.75,8.8;N=int(D*60);AL=[]
+T1,T2,T3,D=1.95,4.35,5.75,8.8;N=int((D+.6)*60);AL=[]
 def gr(g):m=g.mean(2,keepdims=True);return np.clip((m+(g-m)*1.12)*1.04,0,255)
 def mix(a,b,k):return a*(1-k)+b*k
 for f in range(N):
