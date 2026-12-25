@@ -59,6 +59,7 @@ class V:
 def shot(v,i,t):
     n=round((t-T[i]+TR)*FPS) if i else round(t*FPS)
     f=v.get(i,n);u=(t-T[i])/(T[i+1]-T[i]);z=S[i][4]+(S[i][5]-S[i][4])*u
+    if i==1:z=1.3+1.1*io((t-3.25)/.6)
     if i in STB:
         z*=1+.09*np.exp(-max(0,t-T[i]-.1)*7)*(t>T[i]+.1);TK=TKS[i];c=TK[min(n,len(TK)-1)];X,Y=TGT[i]
         tx=min(0,max(W-z*W,X-z*c[0]));ty=min(0,max(H-z*H,Y-z*c[1]));M=np.float32([[z,0,tx],[0,z,ty]])
