@@ -11,9 +11,9 @@ add(full(1.93,4.8,1.3),0,.45);add(wh,0,.7,.6);add(wh,.1,.7,-.6);add(SB,.12,.9);a
 add(SB,.72,.95);add(CR,.72,.5);add(full(2.02,5,1.4),.7,.5);add(SB,1.3,.55)
 for x in(3.1,6.1,9.1,12.1):add(wh,x-.28,.75,.5);add(wh,x-.22,.6,-.5);add(RS,x-.46,.34);add(SB,x+.02,.85);add(CR,x+.02,.45);add(full(2.02,5.2,1.2),x-.02,.45)
 for x in(3.65,6.65,9.65):add(one,x,.8,.4);add(SB,x,.55);add(full(2.05,4,.6),x,.28)
-for x in(4.35,7.35,10.35):add(one,x,.8,-.4);add(SB,x,.7);add(CR,x,.25);add(full(2.05,4,.6),x,.32)
-for x in(15.6,18.15):add(SB,x,.95);add(CR,x,.5);add(full(2.02,5,1.4),x-.02,.5)
+for x in(4.98,7.35,10.35):add(one,x,.8,-.4);add(SB,x,.7);add(CR,x,.25);add(full(2.05,4,.6),x,.32)
+for x in(15.93,18.36):add(SB,x,.95);add(CR,x,.5);add(full(2.02,5,1.4),x-.02,.5)
 for q,x in enumerate(C['cuts'][1:-1]):add(wh,x-.2,.62,.4*(-1)**q);add(full(2.05,3.2,.8),x-.02,.36);add(RS,x-.42,.26);add(SB,x-.02,.64);add(CR,x-.02,.3)
-for x in(3.3,6.3,9.3,12.3,13.0,14.85,16.0,17.45,18.65,19.95,21.7):add(one,x,.45);add(full(2.08,2.6,.4),x+.02,.24);add(TH,x,.32)
+for x in(3.3,6.3,9.3,12.3,13.0,14.85,16.35,17.45,18.95,19.95,21.7):add(one,x,.45);add(full(2.08,2.6,.4),x+.02,.24);add(TH,x,.32)
 A=A*1.9+AMB*.5+W*.6;A[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR))[:,None]
 subprocess.run(['ffmpeg','-v','error','-y','-i','v.mp4','-f','f32le','-ar','48000','-ac','2','-i','-','-map','0:v','-map','1:a','-af','alimiter=limit=0.77:level=0:attack=3:release=80','-c:v','copy','-c:a','aac','-b:a','256k','-movflags','+faststart','voco-vs-doubletree.mp4'],input=A.astype(np.float32).tobytes(),check=True)
