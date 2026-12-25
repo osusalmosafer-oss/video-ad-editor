@@ -1,0 +1,75 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Cairo;src:url(FONT);font-weight:200 1000}
+*{box-sizing:border-box}body{margin:0;background:transparent;width:1080px;height:1920px;font-family:Cairo;color:#fff}#R{position:fixed;left:0;top:0;width:1080px;height:1920px;overflow:clip;direction:rtl}
+.s{position:absolute;inset:0;transform-origin:540px 960px;visibility:hidden}
+.a{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;font-weight:900}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em;margin:0 .03em}.w>i{display:inline-block;font-style:normal}
+.g{position:absolute;border-radius:54px;border:2px solid rgba(190,225,255,.42);background:linear-gradient(155deg,rgba(160,205,255,.2),rgba(40,132,255,.05) 45%,rgba(255,255,255,.03))}
+.sky{color:#6FD0FF}.t{position:absolute}
+.tk{position:absolute;border-radius:9px;background:#6FD0FF}
+.num{position:absolute;width:120px;height:120px;border-radius:60px;background:#2884FF;font-weight:900;font-size:78px;line-height:116px;text-align:center}
+.pill{position:absolute;border-radius:60px;background:#2884FF;font-weight:800;text-align:center;white-space:nowrap}
+</style><body><div id=R></div><script>
+const C=CONF,T=C.cuts,N=T.length-1,TR=.24,$=[];const cl=x=>Math.min(1,Math.max(0,x)),eo=x=>1-Math.pow(1-cl(x),4),io=x=>{x=cl(x);return x*x*(3-2*x)},bk=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const S=[];for(let i=0;i<N;i++){const d=document.createElement('div');d.className='s';document.getElementById('R').append(d);S.push(d)}
+const el=(p,c,st,h='')=>{const d=document.createElement('div');d.className=c;d.style.cssText=st;d.innerHTML=h;p.append(d);return d};
+const an=[];// كل عنصر: دالة زمن
+// كتابة كلمة كلمة: [النص، وقت الظهور، لون]
+function words(p,y,z,ws,o={}){const d=el(p,'a',`top:${y}px;font-size:${z}px;line-height:1.5;${o.st||''}`);
+ ws.forEach(([t,at,c],i)=>{const w=document.createElement('span');w.className='w';const n=document.createElement('i');n.textContent=t;if(c)n.style.color=c;w.append(n);d.append(w);if(i<ws.length-1)d.append(' ');
+ an.push(t=>{const k=eo((t-at)/.32);n.style.transform=`translateY(${(1-k)*105}%)`;w.style.opacity=t<at?0:1})});return d}
+function glass(p,x,y,w,h,at,o={}){const d=el(p,'g',`left:${x}px;top:${y}px;width:${w}px;height:${h}px;${o.st||''}`);d.dataset.g=1;an.push(t=>{const k=bk((t-at)/.42);const u=t<at?0:cl((t-at)/.16);d.style.transform=`translateY(${(1-k)*90}px) scale(${.9+.1*k})`;d.style.opacity=u;d._o=u});return d}
+const pop=(d,at,f=1.5)=>{an.push(t=>{const k=bk((t-at)/.3);d.style.opacity=t<at?0:cl((t-at)/.08);d.style.transform=`scale(${f+(1-f)*k})`});return d};
+const fade=(d,at,y=24)=>{an.push(t=>{const k=eo((t-at)/.4);d.style.opacity=k;d.style.transform=`translateY(${(1-k)*y}px)`});return d};
+const B='#6FD0FF';let s;
+
+const hl=(s,x,y,w,h,r,at)=>{const d=el(s,'t',`left:${x-w/2}px;top:${y-h/2}px;width:${w}px;height:${h}px;border-radius:${r}px;border:9px solid #6FD0FF;box-shadow:0 0 34px rgba(40,132,255,.9),inset 0 0 22px rgba(40,132,255,.5)`);an.push(t=>{const k=bk((t-at)/.36);d.style.opacity=t<at?0:cl((t-at)/.1);d.style.transform=`scale(${1.9-.9*k+(t>at+.4?.025*Math.sin((t-at)*9):0)})`});return d};
+const cam=(s,x,y,w,h,at)=>{const d=el(s,'t',`left:${x-w/2}px;top:${y-h/2}px;width:${w}px;height:${h}px`,[['top:0;left:0','border-top:9px solid #fff;border-left:9px solid #fff;border-radius:26px 0 0 0'],['top:0;right:0','border-top:9px solid #fff;border-right:9px solid #fff;border-radius:0 26px 0 0'],['bottom:0;left:0','border-bottom:9px solid #fff;border-left:9px solid #fff;border-radius:0 0 0 26px'],['bottom:0;right:0','border-bottom:9px solid #fff;border-right:9px solid #fff;border-radius:0 0 26px 0']].map(q=>`<div style="position:absolute;width:84px;height:84px;${q[0]};${q[1]}"></div>`).join(''));an.push(t=>{const k=bk((t-at)/.4);d.style.opacity=t<at?0:cl((t-at)/.1);d.style.transform=`scale(${1.5-.5*k})`});return d};
+
+// طبقة ثابتة فوق الجوال
+const FX=document.createElement('div');FX.style.cssText='position:absolute;inset:0;z-index:5';document.getElementById('R').append(FX);
+const life=(d,a,b)=>{const w=el(FX,'t','inset:0');w.append(d);an.push(t=>{w.style.visibility=t>=a-.02&&t<b?'visible':'hidden';w.style.opacity=1-cl((t-b+.1)/.1)});return d};
+const ring=(u,v,w,h,r,at,out)=>life(hl(FX,240+u*.971,200+v*.971,w*.971,h*.971,r,at),at,out);
+const cap=(ws,out,z=96,y=1425)=>life(words(FX,y,z,ws),ws[0][1],out);
+const qr=(s,t0,y,l1,l2)=>{const q=el(s,'t',`left:190px;top:${y}px;width:700px;height:700px;border-radius:56px;background:#fff;box-shadow:0 30px 90px rgba(5,10,40,.55)`,'<img src="QRIMG" style="position:absolute;left:50px;top:50px;width:600px;height:600px;image-rendering:pixelated">');pop(q,t0,1.3);words(s,y+735,92,l1);if(l2)words(s,y+870,78,l2)};
+const end=(s,t0,l1,l2)=>{pop(el(s,'t','left:240px;top:330px;width:600px','<img style="width:600px" src="LOGO">'),t0+.08,1.25);words(s,770,104,l1);words(s,915,112,l2);
+fade(el(s,'a','top:1120px;font-weight:700;font-size:50px;color:#D5E6FF','ولحجز فندقك في مكة راسلنا'),t0+1.4);
+pop(el(s,'t','left:150px;top:1240px;width:780px;height:140px;border-radius:70px;background:#fff;color:#1F2449;font-weight:900;font-size:78px;line-height:132px;text-align:center;direction:ltr','+966 56 640 3938'),t0+1.9,1.2);
+fade(el(s,'a','top:1415px;font-weight:700;font-size:50px;color:#6FD0FF','الرابط في البايو'),t0+2.4)};
+
+
+const scrim=(s,a,b)=>{const d=el(s,'t','left:0;top:1080px;width:1080px;height:840px;background:linear-gradient(rgba(10,18,48,0),rgba(10,18,48,.78) 55%,rgba(10,18,48,.85))');an.push(t=>d.style.opacity=io((t-a)/.3)*(1-io((t-b)/.25)))};
+const hide=(d,b)=>{an.push(t=>{d.style.opacity=t<b?1:1-cl((t-b)/.2)});return d};
+
+
+const off=(d,b)=>{an.push(t=>{if(t>b){const o=1-cl((t-b)/.15);d.style.opacity=o;d._o=o}});return d};
+
+const sc2=(s,a,b,y)=>{const d=el(s,'t',`left:0;top:${y-170}px;width:1080px;height:${1920-y+170}px;background:linear-gradient(rgba(10,18,48,0),rgba(10,18,48,.74) 45%,rgba(10,18,48,.88))`);an.push(t=>d.style.opacity=io((t-a)/.3)*(1-io((t-b)/.2)))};
+// عنوان شريحة: رقم داخل دائرة واسم
+const lab=(s,y,n,w,a,b,z=140,sub)=>{const g=el(s,'t',`left:0;top:${y-130}px;width:1080px;height:260px;display:flex;align-items:center;justify-content:center;gap:36px;direction:rtl;text-shadow:0 6px 30px rgba(5,10,35,.95),0 2px 8px rgba(5,10,35,.9)`);
+const c=el(g,'t','position:static;flex:none;width:168px;height:168px;border-radius:50%;background:#2884FF;border:9px solid #fff;font-size:106px;line-height:142px;font-weight:1000;text-align:center;text-shadow:none;box-shadow:0 14px 40px rgba(5,12,40,.6)',n),x=el(g,'t',`position:static;font-size:${z}px;line-height:1.35;font-weight:1000;white-space:nowrap`,w);
+an.push(t=>{const k=bk((t-a)/.32),o=t<a?0:cl((t-a)/.08)*(1-cl((t-b)/.16)),e=eo((t-a-.08)/.32);c.style.transform=`scale(${2-k})`;c.style.opacity=o;x.style.opacity=e*o;x.style.transform=`translateX(${(1-e)*80}px)`})};
+const pl=(s,y,w,z,tx,a,b)=>{const d=el(s,'pill',`left:${540-w/2}px;top:${y}px;width:${w}px;height:${Math.round(z*1.95)}px;line-height:${Math.round(z*1.72)}px;font-size:${z}px;box-shadow:0 16px 44px rgba(5,12,40,.5)`,tx);an.push(t=>{const k=bk((t-a)/.3);d.style.opacity=t<a?0:cl((t-a)/.08)*(1-cl((t-b)/.15));d.style.transform=`scale(${1.4-.4*k})`})};
+
+s=S[0];{const d=el(s,'t','left:0;top:820px;width:1080px;height:1100px;background:linear-gradient(rgba(10,18,48,0),rgba(10,18,48,.8) 42%,rgba(10,18,48,.92))');an.push(t=>d.style.opacity=io((t+.25)/.3))}
+const RX=815,LX=265,TXS='text-shadow:0 6px 26px rgba(5,10,35,.95)';
+// كلمة في نصف: تطلع من الجهة
+const sd=(x,y,z,tx,a,b,c='#fff')=>{const d=el(s,'t',`left:${x-265}px;top:${y}px;width:530px;text-align:center;font-weight:1000;font-size:${z}px;line-height:1.4;white-space:nowrap;color:${c};direction:rtl;${TXS}`,tx),q=x>540?1:-1;an.push(t=>{const k=eo((t-a)/.34);d.style.opacity=t<a?0:k*(1-cl((t-b)/.14));d.style.transform=`translateX(${(1-k)*170*q}px)`});return d};
+// أسماء ثابتة بعد الهوك
+const tag=(x,tx,bg,c)=>{const d=el(s,'t',`left:${x-190}px;top:1690px;width:380px;height:112px;border-radius:56px;background:${bg};color:${c};font-weight:900;font-size:60px;line-height:102px;text-align:center;direction:rtl;box-shadow:0 14px 40px rgba(5,12,40,.5)`,tx);an.push(t=>{const k=bk((t-3.0)/.34);d.style.opacity=t<3.0?0:cl((t-3)/.1);d.style.transform=`translateY(${(1-k)*140}px)`})};
+tag(RX,'فوكو','#2884FF','#fff');tag(LX,'دبل تري','#fff','#1F2449');
+sd(RX,1140,155,'فوكو',.15,2.85);sd(LX,1150,122,'دبل تري',.42,2.85);
+{const d=pop(el(s,'t','left:450px;top:1390px;width:180px;height:180px;border-radius:50%;background:#2884FF;border:10px solid #fff;font-weight:1000;font-size:84px;line-height:146px;text-align:center;direction:rtl;box-shadow:0 14px 44px rgba(5,12,40,.6)','ولا'),.72,2);an.push(t=>{if(t>2.85)d.style.opacity=1-cl((t-2.85)/.14)})}
+sd(RX,1385,74,'المسفلة',.3,2.85,B);sd(LX,1385,74,'العزيزية',.55,2.85,B);
+pl(s,1640,860,84,'أي واحد يناسبك؟',1.3,2.82);
+const cat=(tx,a,b)=>pl(s,985,620,82,tx,a,b);
+cat('الباص المجاني',3.3,5.95);sd(RX,1190,230,'24',3.65,5.95,B);sd(RX,1475,92,'ساعة',3.75,5.95);sd(LX,1190,230,'34',4.35,5.95,B);sd(LX,1475,78,'رحلة باليوم',4.45,5.95);
+cat('للعوائل',6.3,8.95);sd(RX,1190,230,'7',6.65,8.95,B);sd(RX,1475,92,'أسرّة',6.75,8.95);sd(LX,1190,230,'2',7.35,8.95,B);sd(LX,1475,76,'غرفتين نوم',7.45,8.95);
+cat('مواقف السيارة',9.3,11.95);sd(RX,1300,112,'مدفوعة',9.65,11.95);sd(LX,1300,112,'مجانية',10.35,11.95,B);sd(LX,1470,60,'حسب التوفر',10.6,11.95);
+cat('اللوبي',12.3,14.5);{const w=words(s,1310,130,[['أي',12.7],['واحد',12.85],['عجبك؟',13.0,B]]);w.style.textShadow='0 6px 26px rgba(5,10,35,.95)'}
+s=S[1];sc2(s,14.3,40,1330);words(s,1330,130,[['عائلتك',14.85],['كبيرة؟',15.05]]);words(s,1490,170,[['فوكو',15.6,B]]);pl(s,1735,820,62,'7 أسرّة في جناح بباب واحد',16.0,40);
+s=S[2];sc2(s,16.9,40,1330);words(s,1330,130,[['معك',17.45],['سيارة؟',17.65]]);words(s,1490,170,[['دبل',18.15,B],['تري',18.35,B]]);pl(s,1735,820,62,'مواقف مجانية حسب التوفر',18.65,40);
+end(S[3],19.8,[['أرسل',19.95,B],['لنا',20.25]],[['تاريخ',20.5],['وصولك',20.8]]);
+function tr(t,i){const a=T[i],b=T[i+1];let p;if(i>0&&t<a+TR)p=(t-a+TR)/(2*TR);else if(i<N-1&&t>b-TR)p=1+(t-b+TR)/(2*TR);else return[0,1];let q=Math.min(1,Math.max(0,p<=1?p:p-1));const e=q<.5?4*q**3:1-(-2*q+2)**3/2;return[(p<=1?e-1:e)*1130,1-.13*Math.sin(Math.PI*q)]}
+window.seek=t=>{an.forEach(f=>f(t));const P=[];S.forEach((d,i)=>{const v=t>=T[i]-(i?TR:0)&&t<T[i+1]+(i<N-1?TR:0);d.style.visibility=v?'visible':'hidden';if(!v)return;const[x,k]=tr(t,i);d.style.transform=`translateX(${x}px) scale(${k})`;d.querySelectorAll('[data-g]').forEach(g=>{if(g._o>0){const r=g.getBoundingClientRect();P.push([r.x,r.y,r.width,r.height,parseFloat(getComputedStyle(g).borderRadius)*r.width/g.offsetWidth,g._o])}})});return P};
+</script>
