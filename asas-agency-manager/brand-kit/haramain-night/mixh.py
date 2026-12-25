@@ -21,7 +21,8 @@ def loop(x,n):
     return y[:n]
 A=loop(np.concatenate([amb('20710425'),amb('3309006')]),N)*(10**(-31/20)*(1-E)+10**(-39/20)*E)[:,None];A[-SR:]*=np.linspace(1,0,SR)[:,None]
 # 2) ضربات الموشن الأصلية، تنخفض قليلاً فقط وقت الكلام
-fx=rd('../mj/har2/renders/final-nobed.mp4',2)[:N];fx=np.pad(fx,((0,N-len(fx)),(0,0)))*(.78*(1-Q)+.36*Q)[:,None]
+fx=rd('../mj/har2/renders/final-nobed.mp4',2)[:N];fx=np.pad(fx,((0,N-len(fx)),(0,0)));fx[:int(2.9*SR)]=0 # البداية لها ضربة نظيفة خاصة
+fx=fx*(.78*(1-Q)+.36*Q)[:,None]
 # 3) طبقة حماس: لفة، عدّاد، ضربة وصول
 L=np.zeros((N,2),np.float32);pk=lambda x:x/np.abs(x).max();wh,tk,im=[pk(rd(f'sfx/{i}.mp3',2)) for i in(1461,1059,788)]
 one=tk[max(0,int(np.argmax(np.abs(tk[:SR,0]))-.004*SR)):][:int(.07*SR)].copy();one*=np.linspace(1,0,len(one))[:,None];one=pk(one)
@@ -29,7 +30,7 @@ k=int(np.argmax(np.abs(im[:,0]))-.01*SR);hit=im[k:k+int(1.1*SR)].copy();hit*=(np
 def add(x,t,g,pan=0): p=max(0,int(t*SR));x=x[:N-p]*np.float32([1-max(0,pan),1+min(0,pan)]);L[p:p+len(x)]+=x*g
 TT=[3.6,6.8,9.4,14.4,18.4,21.4,25.8,28.8,32.4,35.8]
 for i,t in enumerate(TT): add(wh,t-.26,.42,.35*(-1)**i);add(hit,t+.2,.26)
-add(hit,.02,.42);add(wh,39.4,.4);add(hit,39.65,.34);add(hit,44.65,.26)
+k0=int(2.02*SR);op=im[k0:k0+int(3.2*SR)].copy();r=int(.03*SR);op[:r]*=(np.linspace(0,1,r)**2)[:,None];r=int(1.2*SR);op[-r:]*=(np.linspace(1,0,r)**2)[:,None];add(op,0,.36);add(wh,39.4,.4);add(hit,39.65,.34);add(hit,44.65,.26)
 for t0,d,n in[(6.95,.9,15),(14.55,.9,13),(16.45,.9,13),(22.8,.9,12),(29.4,1.4,20),(32.55,.9,13),(34.25,.3,4),(36.5,.75,6),(37.6,.9,15)]: # عدّاد يبطئ ثم يضرب
     for q in np.linspace(0,1,n): add(one,t0+d*q**1.35,.21+.09*q,.3*(q-.5))
     if n>6: add(hit,t0+d+.02,.3)
@@ -37,4 +38,4 @@ L*=1.75*(1-.2*Q)[:,None]
 bg=A+fx+L;sp=Q>.95;db=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);act=np.abs(V)>.01
 print('voice',round(db(V[act]),1),'amb',round(db(A[sp]),1),'fx',round(db(fx[sp]),1),'layer',round(db(L[sp]),1),'all',round(db(bg[sp]),1))
 y=bg+np.tanh(V*1.12)[:,None]
-subprocess.run(['ffmpeg','-v','error','-y','-i','haramain-night-v2.mp4','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-map','0:v','-map','1:a','-af','volume=0.5dB,alimiter=limit=0.8:level=0:attack=3:release=80','-c:v','copy','-c:a','aac','-b:a','256k','-movflags','+faststart','haramain-night-mazen-v4.mp4'],input=y.astype(np.float32).tobytes(),check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i','haramain-night-v2.mp4','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-map','0:v','-map','1:a','-af','volume=0.5dB,alimiter=limit=0.8:level=0:attack=3:release=80','-c:v','copy','-c:a','aac','-b:a','256k','-movflags','+faststart','haramain-night-mazen-v5.mp4'],input=y.astype(np.float32).tobytes(),check=True)
