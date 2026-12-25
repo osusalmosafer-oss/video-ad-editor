@@ -48,7 +48,7 @@ const V=(x,y,z)=>new T.Vector3(x,z,-y);const [KX,KY,KZ]=M.kaaba;const io=x=>{x=M
 const near=(d,h,s=0)=>V(HX+nrm[0]*d+fx*s,HY+nrm[1]*d+fy*s,HZ+h);
 const MODE=new URLSearchParams(location.search).get('m')||'a';
 const PK=MODE=='a'?[[0,V(KX-330,KY+420,KZ+900),V(KX+10,KY-10,KZ)],[1.1,V(KX-420,KY+620,KZ+1150),V(KX+260,KY-190,KZ)],[2.7,V(KX+700,KY+650,KZ+1250),V(KX+2200,KY-900,KZ)],[4.2,V(HX-1350,HY+900,HZ+820),V(HX,HY,HZ+10)],[5.6,near(430,300,130),V(HX,HY,HZ+20)]]
-:[[0,V(HX+420,HY-330,HZ+420),V(HX-700,HY+330,HZ)],[1.8,V(HX-300,HY-150,HZ+900),V(HX-2200,HY+900,HZ)],[4.0,V(KX+1500,KY-250,KZ+900),V(KX+60,KY+10,KZ)]];
+:MODE=='c'?[[0,V(HX,HY,HZ+4000),V(HX,HY,HZ)],[1,V(HX,HY,HZ+3000),V(HX,HY,HZ)]]:[[0,V(HX+420,HY-330,HZ+420),V(HX-700,HY+330,HZ)],[1.8,V(HX-300,HY-150,HZ+900),V(HX-2200,HY+900,HZ)],[4.0,V(KX+1500,KY-250,KZ+900),V(KX+60,KY+10,KZ)]];
 const pc=new T.CatmullRomCurve3(PK.map(k=>k[1]),false,'centripetal'),lc=new T.CatmullRomCurve3(PK.map(k=>k[2]),false,'centripetal');
 // زمن ناعم: استيفاء رتيب بين المفاتيح
 const TT=PK.map(k=>k[0]);const nK=TT.length-1;const U=t=>{t=Math.min(TT[nK],Math.max(0,t));let i=0;while(i<nK-1&&t>TT[i+1])i++;const h=TT[i+1]-TT[i],s=(t-TT[i])/h;const sl=j=>j<=0?.0:j>=nK?1/(TT[nK]-TT[nK-1])*1.4:2/((TT[j]-TT[j-1])+(TT[j+1]-TT[j]));const a=sl(i),b=sl(i+1),s2=s*s,s3=s2*s;return (i*(2*s3-3*s2+1)+a*h*(s3-2*s2+s)+(i+1)*(-2*s3+3*s2)+b*h*(s3-s2))/nK};
@@ -56,7 +56,11 @@ const O=document.getElementById('o').getContext('2d');O.direction='rtl';const bd
 const pj=v=>{const p=v.clone().project(C);return[(p.x+1)*540,(1-p.y)*960,p.z<1&&p.z>-1]};
 const pin=(v,txt,o,up)=>{if(o<=0)return;const [x,y,ok]=pj(v);if(!ok)return;O.globalAlpha=o;O.font='900 64px Cairo';const w=O.measureText(txt).width+80,Y=y-up;O.strokeStyle='#fff';O.lineWidth=6;O.beginPath();O.moveTo(x,y);O.lineTo(x,Y);O.stroke();O.fillStyle='#2884FF';O.beginPath();O.arc(x,y,16,0,7);O.fill();O.strokeStyle='#fff';O.stroke();O.shadowColor='rgba(8,14,40,.5)';O.shadowBlur=30;O.fillStyle='#1F2449';O.beginPath();O.roundRect(x-w/2,Y-108,w,108,54);O.fill();O.shadowBlur=0;O.fillStyle='#fff';O.textAlign='center';O.textBaseline='middle';O.fillText(txt,x,Y-50);O.globalAlpha=1};
 const ttl=(a,b,t,s,e,y)=>{const o=io((t-s)/.35)*(1-io((t-e)/.3));if(o<=0)return;O.globalAlpha=o;O.textAlign='center';O.textBaseline='middle';O.shadowColor='rgba(6,12,40,.75)';O.shadowBlur=34;const d=(1-io((t-s)/.35))*50;{const sb=O.shadowBlur;O.shadowBlur=0;const q=O.createLinearGradient(0,y-420,0,1920);q.addColorStop(0,'rgba(12,20,50,0)');q.addColorStop(.45,'rgba(12,20,50,.62)');q.addColorStop(1,'rgba(12,20,50,.7)');O.fillStyle=q;O.fillRect(0,y-420,1080,2340-y);O.shadowBlur=sb}O.font='900 112px Cairo';O.fillStyle='#fff';O.fillText(a,540,y+d);if(b){O.font='900 92px Cairo';O.fillStyle='#6FD0FF';O.fillText(b,540,y+142+d)}O.shadowBlur=0;O.globalAlpha=1};
-window.draw=t=>{const u=U(t);const p=pc.getPoint(u),l=lc.getPoint(u);const g=H(p.x,-p.z)+60;if(p.y<g)p.y=g;C.position.copy(p);C.lookAt(l);C.updateMatrixWorld();
+// النزول الحلزوني على الفندق
+const lg=(a,b,k)=>Math.exp(Math.log(a)*(1-k)+Math.log(b)*k);
+const orb=t=>{const u=Math.min(1,t/2.3),k=1-Math.pow(1-u,2.0);const d=lg(4000,215,k);const az=(180+116*io5(u))*Math.PI/180;const el=(89.2-(89.2-17)*io5((u-.08)/.92))*Math.PI/180;C.position.copy(V(HX+Math.sin(az)*Math.cos(el)*d,HY+Math.cos(az)*Math.cos(el)*d,HZ+22+Math.sin(el)*d));C.up.set(0,1,0);C.lookAt(V(HX,HY,HZ+22*u));C.updateMatrixWorld()};
+window.draw=t=>{if(MODE=='c'){orb(t);t1.visible=t2.visible=false;R.render(S,C);O.clearRect(0,0,1080,1920);return 1}
+const u=U(t);const p=pc.getPoint(u),l=lc.getPoint(u);const g=H(p.x,-p.z)+60;if(p.y<g)p.y=g;C.position.copy(p);C.lookAt(l);C.updateMatrixWorld();
  if(MODE=='a'){const k=io5((t-.9)/3.6);for(const m of [t1,t2]){m.geometry.setDrawRange(0,Math.floor(NSEG*k)*48);m.visible=k>0;m.material.opacity=1-io((t-4.6)/.6)}}
  else{const k=io5((t-.15)/3.0),n0=Math.floor(NSEG*(1-k))*48;for(const m of [t1,t2]){m.geometry.setDrawRange(n0,NSEG*48-n0);m.visible=k>0}}
  R.render(S,C);O.clearRect(0,0,1080,1920);
