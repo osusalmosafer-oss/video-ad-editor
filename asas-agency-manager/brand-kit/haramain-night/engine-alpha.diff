@@ -1,0 +1,16 @@
+561c561
+<     X.drawImage(A, 0, 0); X.save(); X.beginPath(); X.arc(c[0], c[1], R, 0, 6.2832); X.clip(); X.drawImage(B, 0, 0); X.restore();
+---
+>     X.drawImage(A, 0, 0); X.save(); X.beginPath(); X.arc(c[0], c[1], R, 0, 6.2832); X.clip(); X.clearRect(0, 0, A.width, A.height); X.drawImage(B, 0, 0); X.restore();
+697c697
+<   OX.fillStyle = S.P.bg; OX.fillRect(0, 0, OUT.width, OUT.height);
+---
+>   OX.clearRect(0, 0, OUT.width, OUT.height);
+710c710
+<       if (last) { OX.fillStyle = S.P.bg; OX.fillRect(0, 0, OUT.width, OUT.height); }
+---
+>       if (last) { OX.clearRect(0, 0, OUT.width, OUT.height); }
+724c724
+< M.frameJPEG = (t, q = 0.95) => M.frameData(t, 'image/jpeg', q);
+---
+> M.frameJPEG = (t, q = 0.95) => M.frameData(t, 'image/webp', .97);
