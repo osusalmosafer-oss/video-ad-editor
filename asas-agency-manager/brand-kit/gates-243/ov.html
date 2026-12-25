@@ -27,35 +27,35 @@ const hl=(s,x,y,w,h,r,at)=>{const d=el(s,'t',`left:${x-w/2}px;top:${y-h/2}px;wid
 const cam=(s,x,y,w,h,at)=>{const d=el(s,'t',`left:${x-w/2}px;top:${y-h/2}px;width:${w}px;height:${h}px`,[['top:0;left:0','border-top:9px solid #fff;border-left:9px solid #fff;border-radius:26px 0 0 0'],['top:0;right:0','border-top:9px solid #fff;border-right:9px solid #fff;border-radius:0 26px 0 0'],['bottom:0;left:0','border-bottom:9px solid #fff;border-left:9px solid #fff;border-radius:0 0 0 26px'],['bottom:0;right:0','border-bottom:9px solid #fff;border-right:9px solid #fff;border-radius:0 0 26px 0']].map(q=>`<div style="position:absolute;width:84px;height:84px;${q[0]};${q[1]}"></div>`).join(''));an.push(t=>{const k=bk((t-at)/.4);d.style.opacity=t<at?0:cl((t-at)/.1);d.style.transform=`scale(${1.5-.5*k})`});return d};
 // 0 الهوك
 s=S[0];words(s,300,104,[['الحرم',.12],['فيه',.12]]);
-{const n=el(s,'a','top:420px;font-size:360px;line-height:400px;transform-origin:540px 50%','0');an.push(t=>{const u=cl((t-.2)/1.15),v=Math.round(243*(1-Math.pow(1-u,2.2)));n.textContent=v;const k=u<1?1:1+.2*Math.exp(-(t-1.35)*8);n.style.transform=`scale(${k})`;n.style.color=u<1?'#fff':B});
-words(s,790,170,[['باب!',1.4]]);
+{const n=el(s,'a','top:420px;font-size:360px;line-height:400px;transform-origin:540px 50%','0');an.push(t=>{const u=cl((t-1.05)/1.5),v=Math.round(243*(1-Math.pow(1-u,2.2)));n.textContent=v;const k=u<1?1:1+.2*Math.exp(-(t-2.55)*8);n.style.transform=`scale(${k})`;n.style.color=u<1?'#fff':B});
+words(s,790,170,[['باب!',2.68]]);
 fade(el(s,'a','top:1500px;font-weight:700;font-size:42px','المصدر: هيئة العناية بالحرمين'),.4)}
 // 1
-s=S[1];words(s,1180,112,[['تتذكر',3.1]]);words(s,1330,136,[['من',3.45],['وين',3.6,B],['دخلت؟',3.8,B]]);
+s=S[1];words(s,1180,112,[['تتذكر',3.35]]);words(s,1330,136,[['من',3.72],['وين',3.9,B],['دخلت؟',4.08,B]]);
 // 2
-s=S[2];cam(s,560,840,560,560,5.3);glass(s,60,1240,960,300,4.98);words(s,1262,78,[['أول',5.05],['ما',5.2],['توصل',5.35]]);words(s,1370,112,[['دوّر',5.75],['رقم',5.95,B],['بابك',6.15,B]]);
+s=S[2];cam(s,560,840,560,560,5.1);glass(s,60,1240,960,300,4.78);words(s,1262,78,[['أول',4.86],['ما',5.05],['توصل',5.23]]);words(s,1370,112,[['دوّر',5.9],['رقم',6.22,B],['بابك',6.52,B]]);
 // 3 4 5 وين تلقى الرقم
-const loc=(s,n,t0,l1,l2)=>{glass(s,60,1190,960,340,t0);pop(el(s,'num','left:480px;top:1128px',n),t0+.05,.3);words(s,1246,80,l1);words(s,1352,112,l2)};
-s=S[3];hl(s,540-114*2.32,700+20*2.32,165,165,83,7.15);hl(s,540+114*2.32,700-20*2.32,165,165,83,7.27);loc(s,'1',6.8,[['تلقاه',6.8]],[['دايرة',7.1,B],['على',7.45],['الجدار',7.6]]);
-s=S[4];hl(s,540,700,600,280,40,8.95);loc(s,'2',8.6,[['أو',8.6]],[['شاشة',8.85,B],['فوق',9.25],['الباب',9.45]]);
-s=S[5];hl(s,540,720,790,380,40,10.75);loc(s,'3',10.4,[['أو',10.4]],[['لوحة',10.65,B],['زرقاء',10.95,B]]);
+const loc=(s,n,t0,l1,l2)=>{glass(s,60,1190,960,340,t0);pop(el(s,'num','left:480px;top:1128px',n),t0+.05,.3);words(s,1246,80,l1);words(s,1356,102,l2)};
+s=S[3];hl(s,540-114*2.32,700+20*2.32,165,165,83,7.45);hl(s,540+114*2.32,700-20*2.32,165,165,83,7.57);loc(s,'1',7.06,[['تلقاه',7.12]],[['دايرة',7.44,B],['على',7.7],['الجدار',7.88]]);
+s=S[4];hl(s,540,700,600,280,40,8.85);loc(s,'2',8.6,[['أو',8.67]],[['شاشة',8.82,B],['فوق',9.17],['الباب',9.37]]);
+s=S[5];hl(s,540,720,790,380,40,10.3);loc(s,'3',10.05,[['أو',10.12]],[['لوحة',10.28,B],['زرقاء',10.55,B]]);
 // 6 التصوير والإرسال
-s=S[6];{cam(s,540,860,760,1000,12.2);const f=el(s,'t','inset:0;background:#fff');an.push(t=>f.style.opacity=t<12.62?0:cl(1-(t-12.62)/.3)*.95);
-const p=el(s,'t','left:160px;top:360px;width:760px;height:1000px;border-radius:40px;border:12px solid #fff;overflow:hidden;box-shadow:0 30px 80px rgba(6,12,40,.6)','<img src="PHOTO" style="width:736px;height:976px;display:block">');an.push(t=>{const k=bk((t-12.66)/.35),m=io((t-13.45)/.5);p.style.opacity=t<12.64?0:1-cl((t-13.85)/.12);p.style.transform=`translateY(${-m*1150}px) scale(${(1.12-.12*k)*(1-.7*m)}) rotate(${-3*k*(1-m)+8*m}deg)`});
-glass(s,60,1400,960,170,12.2,{st:'border-radius:85px'});words(s,1412,92,[['صوّره',12.2,B],['وأرسله',12.95],['لأهلك',13.3]])}
+s=S[6];{cam(s,540,860,760,1000,11.2);const f=el(s,'t','inset:0;background:#fff');an.push(t=>f.style.opacity=t<11.72?0:cl(1-(t-11.72)/.3)*.95);
+const p=el(s,'t','left:160px;top:360px;width:760px;height:1000px;border-radius:40px;border:12px solid #fff;overflow:hidden;box-shadow:0 30px 80px rgba(6,12,40,.6)','<img src="PHOTO" style="width:736px;height:976px;display:block">');an.push(t=>{const k=bk((t-11.76)/.35),m=io((t-12.3)/.5);p.style.opacity=t<11.74?0:1-cl((t-12.7)/.12);p.style.transform=`translateY(${-m*1150}px) scale(${(1.12-.12*k)*(1-.7*m)}) rotate(${-3*k*(1-m)+8*m}deg)`});
+glass(s,60,1400,960,170,11.16,{st:'border-radius:85px'});words(s,1412,92,[['صوّره',11.22,B],['وأرسله',11.9],['لأهلك',12.4]])}
 // 7 المحادثة
 s=S[7];{const bub=(y,w,h,me,at,html)=>{const d=glass(s,me?90:1080-90-w,y,w,h,at,{st:`border-radius:52px ${me?'52px 52px 12px':'52px 12px 52px'};${me?'background:linear-gradient(155deg,rgba(40,132,255,.92),rgba(40,132,255,.75));border-color:rgba(160,215,255,.7)':''}`});d.innerHTML=html;return d};
 const tx=(z,s2)=>`<div style="font-weight:800;font-size:${z}px;text-align:center;line-height:1.5;white-space:nowrap">${s2}</div>`;
-bub(390,360,150,0,14.45,tx(78,'وينك؟'));
-const w=bub(580,720,160,1,15.1,tx(78,'<span id=big style="position:relative">عند الباب الكبير</span>'));const ln=el(w,'t','top:78px;right:50px;height:11px;border-radius:6px;background:#fff','');an.push(t=>{ln.style.width=620*eo((t-16.35)/.3)+'px'});
-bub(780,560,150,0,16.75,tx(70,'أي باب كبير؟'));
-bub(970,640,560,1,17.35,`<div style="margin:22px;height:360px;border-radius:34px;overflow:hidden"><img src="PHOTO" style="width:100%;margin-top:-150px"></div>`+tx(84,'عند باب 72'))}
+bub(390,360,150,0,13.25,tx(78,'وينك؟'));
+const w=bub(580,720,160,1,13.95,tx(78,'<span id=big style="position:relative">عند الباب الكبير</span>'));const ln=el(w,'t','top:78px;right:50px;height:11px;border-radius:6px;background:#fff','');an.push(t=>{ln.style.width=620*eo((t-15.3)/.3)+'px'});
+bub(780,560,150,0,15.5,tx(70,'أي باب كبير؟'));
+bub(970,640,560,1,16.3,`<div style="margin:22px;height:360px;border-radius:34px;overflow:hidden"><img src="PHOTO" style="width:100%;margin-top:-150px"></div>`+tx(84,'عند باب 72'))}
 // 8 الختام
-s=S[8];{const L=el(s,'t','left:240px;top:330px;width:600px','<img style="width:600px" src="LOGO">');pop(L,19.05,1.25);
-words(s,770,108,[['أرسلها',19.15,B],['لمن',19.6]]);words(s,915,124,[['بيعتمر',19.8],['معك',20.25]]);
-fade(el(s,'a','top:1120px;font-weight:700;font-size:50px;color:#D5E6FF','ولحجز فندقك في مكة راسلنا'),21.2);
-pop(el(s,'t','left:150px;top:1240px;width:780px;height:140px;border-radius:70px;background:#fff;color:#1F2449;font-weight:900;font-size:78px;line-height:132px;text-align:center;direction:ltr','+966 56 640 3938'),21.7,1.2);
-fade(el(s,'a','top:1415px;font-weight:700;font-size:50px;color:#6FD0FF','الرابط في البايو'),22.2)}
+s=S[8];{const L=el(s,'t','left:240px;top:330px;width:600px','<img style="width:600px" src="LOGO">');pop(L,17.72,1.25);
+words(s,770,108,[['أرسلها',17.77,B],['لمن',18.19]]);words(s,915,124,[['بيعتمر',18.43],['معك',18.85]]);
+fade(el(s,'a','top:1120px;font-weight:700;font-size:50px;color:#D5E6FF','ولحجز فندقك في مكة راسلنا'),19.35);
+pop(el(s,'t','left:150px;top:1240px;width:780px;height:140px;border-radius:70px;background:#fff;color:#1F2449;font-weight:900;font-size:78px;line-height:132px;text-align:center;direction:ltr','+966 56 640 3938'),20.3,1.2);
+fade(el(s,'a','top:1415px;font-weight:700;font-size:50px;color:#6FD0FF','الرابط في البايو'),20.9)}
 function tr(t,i){const a=T[i],b=T[i+1];let p;if(i>0&&t<a+TR)p=(t-a+TR)/(2*TR);else if(i<N-1&&t>b-TR)p=1+(t-b+TR)/(2*TR);else return[0,1];let q=Math.min(1,Math.max(0,p<=1?p:p-1));const e=q<.5?4*q**3:1-(-2*q+2)**3/2;return[(p<=1?e-1:e)*1130,1-.13*Math.sin(Math.PI*q)]}
 window.seek=t=>{an.forEach(f=>f(t));const P=[];S.forEach((d,i)=>{const v=t>=T[i]-(i?TR:0)&&t<T[i+1]+(i<N-1?TR:0);d.style.visibility=v?'visible':'hidden';if(!v)return;const[x,k]=tr(t,i);d.style.transform=`translateX(${x}px) scale(${k})`;d.querySelectorAll('[data-g]').forEach(g=>{if(g._o>0){const r=g.getBoundingClientRect();P.push([r.x,r.y,r.width,r.height,parseFloat(getComputedStyle(g).borderRadius)*r.width/g.offsetWidth,g._o])}})});return P};
 </script>

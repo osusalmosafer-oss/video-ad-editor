@@ -101,7 +101,7 @@ def frame(v,f,ov,panels):
         sh=cv2.resize(cv2.GaussianBlur(cv2.resize(a[:,:,0],(270,480),interpolation=cv2.INTER_AREA),(0,0),5),(W,H))[:,:,None]*.55
         g=g*(1-sh*(1-a))*(1-a)+ov[:,:,:3].astype(np.float32)*a
     if vel>8:g=cv2.blur(g,(int(vel*.45)|1,1),borderType=cv2.BORDER_REPLICATE)
-    o=io(t/1.2)*(1-io((t-18.6)/.3))
+    o=io(t/1.2)*(1-io((t-17.25)/.3))
     if o>0:h,w=BD.shape[:2];A=BD[:,:,3:]/255*o;q=g[122:122+h,822:822+w];q[:]=q*(1-A)+BD[:,:,:3]*A
     return np.clip(g,0,255).astype(np.uint8)
 if __name__=='__main__':
