@@ -7,4 +7,4 @@ def loop(x,n):
     while len(y)<n: w=np.linspace(0,1,f)[:,None];y=np.concatenate([y[:-f],y[-f:]*(1-w)+x[:f]*w,x[f:]])
     return y[:n]
 a=loop(np.concatenate([amb('20710425',-29),amb('3309006',-29)]),N);a[:SR//10]*=np.linspace(0,1,SR//10)[:,None];a[-SR:]*=np.linspace(1,0,SR)[:,None]
-subprocess.run(['ffmpeg','-v','error','-y','-i','h/night.mp4','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-map','0:v','-map','1:a','-af','alimiter=limit=0.75:level=0','-c:v','copy','-c:a','aac','-b:a','256k','-movflags','+faststart','haramain-night.mp4'],input=(fx*.95+a).astype(np.float32).tobytes(),check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i','h/nightp.mp4','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-map','0:v','-map','1:a','-af','alimiter=limit=0.75:level=0','-c:v','copy','-c:a','aac','-b:a','256k','-movflags','+faststart','haramain-night-v2.mp4'],input=(fx*.95+a).astype(np.float32).tobytes(),check=True)
