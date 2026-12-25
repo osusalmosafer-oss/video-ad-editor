@@ -64,12 +64,12 @@ sd(RX,1385,74,'المسفلة',.32,2.85,B);sd(LX,1385,74,'العزيزية',1.12
 pl(s,1640,860,84,'أي واحد يناسبك؟',1.3,2.82);
 const cat=(tx,a,b)=>pl(s,985,620,82,tx,a,b);
 cat('الباص المجاني',3.12,5.95);sd(RX,1190,230,'24',3.65,5.95,B);sd(RX,1475,92,'ساعة',3.75,5.95);sd(LX,1190,230,'34',4.98,5.98,B);sd(LX,1475,78,'رحلة باليوم',5.3,5.98);
-cat('للعوائل',6.3,8.95);sd(RX,1190,230,'7',6.65,8.95,B);sd(RX,1475,92,'أسرّة',6.75,8.95);sd(LX,1190,230,'2',7.35,8.95,B);sd(LX,1475,76,'غرفتين نوم',7.45,8.95);
-cat('مواقف السيارة',9.3,11.95);sd(RX,1300,112,'مدفوعة',9.65,11.95);sd(LX,1300,112,'مجانية',10.35,11.95,B);sd(LX,1470,60,'حسب التوفر',10.6,11.95);
-cat('اللوبي',12.3,14.5);{const w=words(s,1310,130,[['أي',12.7],['واحد',12.85],['عجبك؟',13.0,B]]);w.style.textShadow='0 6px 26px rgba(5,10,35,.95)'}
+cat('للعوائل',6.3,9.4);sd(RX,1190,230,'7',6.65,9.4,B);sd(RX,1475,92,'أسرّة',6.75,9.4);sd(LX,1190,230,'2',7.35,9.4,B);sd(LX,1475,76,'غرفتين نوم',7.45,9.4);
+const _z=an.length;
 s=S[1];sc2(s,14.3,40,1330);words(s,1330,130,[['عائلتك',14.85],['كبيرة؟',15.05]]);words(s,1490,170,[['فوكو',15.93,B]]);pl(s,1735,820,62,'7 أسرّة في جناح بباب واحد',16.35,40);
 s=S[2];sc2(s,16.9,40,1330);words(s,1330,130,[['معك',17.45],['سيارة؟',17.65]]);words(s,1490,170,[['دبل',18.36,B],['تري',18.58,B]]);pl(s,1735,820,62,'مواقف مجانية حسب التوفر',18.95,40);
 end(S[3],19.8,[['أرسل',19.95,B],['لنا',20.25]],[['تاريخ',20.5],['وصولك',20.8]]);
+for(let i=_z;i<an.length;i++){const f=an[i];an[i]=t=>f(t+5.5)}
 function tr(t,i){const a=T[i],b=T[i+1];let p;if(i>0&&t<a+TR)p=(t-a+TR)/(2*TR);else if(i<N-1&&t>b-TR)p=1+(t-b+TR)/(2*TR);else return[0,1];let q=Math.min(1,Math.max(0,p<=1?p:p-1));const e=q<.5?4*q**3:1-(-2*q+2)**3/2;return[(p<=1?e-1:e)*1130,1-.13*Math.sin(Math.PI*q)]}
 window.seek=t=>{an.forEach(f=>f(t));const P=[];S.forEach((d,i)=>{const v=t>=T[i]-(i?TR:0)&&t<T[i+1]+(i<N-1?TR:0);d.style.visibility=v?'visible':'hidden';if(!v)return;const[x,k]=tr(t,i);d.style.transform=`translateX(${x}px) scale(${k})`;d.querySelectorAll('[data-g]').forEach(g=>{if(g._o>0){const r=g.getBoundingClientRect();P.push([r.x,r.y,r.width,r.height,parseFloat(getComputedStyle(g).borderRadius)*r.width/g.offsetWidth,g._o])}})});return P};
 </script>

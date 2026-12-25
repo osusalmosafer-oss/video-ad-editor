@@ -1,6 +1,6 @@
 # مواجهة: نصفين بخط مائل، ولقطة كل نصف تتبدل بعكس الثاني
 import cv2,numpy as np,subprocess,sys
-W,H=1080,1920;CT=[0,3.1,6.1,9.1,12.1,14.8];TR=.42
+W,H=1080,1920;CT=[0,3.1,6.1,50,60,70];TR=.42
 e=lambda x:4*x**3 if x<.5 else 1-(-2*x+2)**3/2
 yy=np.arange(H,dtype=np.float32)[:,None];xx=np.arange(W,dtype=np.float32)[None,:];DV=600-120*yy/H
 MR=np.clip(xx-DV+.5,0,1)[:,:,None];LN=np.clip(7.5-np.abs(xx-DV),0,1)[:,:,None]

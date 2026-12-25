@@ -12,8 +12,8 @@ for q,x in enumerate((.05,.54,1.42)):add(one,x,.85);add(SB,x,.5+.1*q);add(TH,x,.
 add(SB,1.95,.7);add(CR,1.95,.35)
 for x in(3.15,6.55,10.25,17.45):add(wh,x-.32,.8,.3);add(RS,x-.5,.4);add(SB,x+.05,.9);add(CR,x+.05,.5);add(full(2.02,5.2,1.4),x,.5)
 add(rise(.7),14.6,.34);add(SB,15.45,1.0);add(CR,15.45,.6);add(full(2.02,5,1.5),15.43,.6)
-for q,x in enumerate((17.75,18.0,18.25)):add(one,x,.8);add(SB,x,.45+.1*q);add(full(2.05,4,.6),x,.3)
-add(SB,18.8,.6)
+for q,x in enumerate((17.38,17.75,18.42)):add(one,x,.8);add(SB,x,.45+.1*q);add(full(2.05,4,.6),x,.3)
+add(SB,19.4,.6)
 for q,x in enumerate(C['cuts'][1:-1]):add(wh,x-.2,.62,.4*(-1)**q);add(full(2.05,3.2,.8),x-.02,.36);add(RS,x-.42,.26);add(SB,x-.02,.64);add(CR,x-.02,.3)
 for x in(3.97,5.35,7.53,8.95,11.45,12.52,13.16,15.9,20.85,21.25,21.85,23.35,25.1):add(one,x,.45);add(full(2.08,2.6,.4),x+.02,.24);add(TH,x,.32)
 A=A*1.9+AMB*.5+W*.6;A[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR))[:,None]
