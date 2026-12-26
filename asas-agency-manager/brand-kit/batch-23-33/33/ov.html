@@ -56,7 +56,7 @@ two(S[1],3.2,40,[['صالة',4.1,B],['كاملة',4.4]],[['وطاولة',4.9],['
 two(S[2],6.2,40,[['ومطبخ',7.0,B],['صغير',7.3]],0,{y:1450,z1:160});
 two(S[3],8.7,40,[['وغرفة',9.5],['نوم',9.75,B]],[['بسرير',10.3],['كينغ',10.6]],{z1:160,z2:140});
 two(S[4],11.5,40,[['وحمّام',12.4],['ببانيو',12.7,B]],0,{y:1450,z1:160});
-two(S[5],14.1,16.0,[['والشباك؟',14.9]],0,{y:1450,z1:170});sc2(S[5],16.0,40,1330);words(S[5],1330,190,[['الحرم',16.1,B]]);words(S[5],1590,110,[['قدامك',16.5]]);
+two(S[5],14.1,16.0,[['والشباك؟',14.9]],0,{y:1450,z1:170});{const d=el(S[5],'t','left:0;top:0;width:1080px;height:980px;background:linear-gradient(rgba(10,18,48,.82) 45%,rgba(10,18,48,0))');an.push(t=>d.style.opacity=io((t-15.95)/.25));words(S[5],380,190,[['الحرم',16.1,B]]);words(S[5],650,120,[['من',16.5],['بين',16.7],['الأبراج',16.9]])}
 end(S[6],18.6,[['كونراد',18.75,B]],[['جبل',19.05],['عمر',19.25]]);
 function tr(t,i){const a=T[i],b=T[i+1];let p;if(i>0&&t<a+TR)p=(t-a+TR)/(2*TR);else if(i<N-1&&t>b-TR)p=1+(t-b+TR)/(2*TR);else return[0,1];let q=Math.min(1,Math.max(0,p<=1?p:p-1));const e=q<.5?4*q**3:1-(-2*q+2)**3/2;return[(p<=1?e-1:e)*1130,1-.13*Math.sin(Math.PI*q)]}
 window.seek=t=>{an.forEach(f=>f(t));const P=[];S.forEach((d,i)=>{const v=t>=T[i]-(i?TR:0)&&t<T[i+1]+(i<N-1?TR:0);d.style.visibility=v?'visible':'hidden';if(!v)return;const[x,k]=tr(t,i);d.style.transform=`translateX(${x}px) scale(${k})`;d.querySelectorAll('[data-g]').forEach(g=>{if(g._o>0){const r=g.getBoundingClientRect();P.push([r.x,r.y,r.width,r.height,parseFloat(getComputedStyle(g).borderRadius)*r.width/g.offsetWidth,g._o])}})});return P};
