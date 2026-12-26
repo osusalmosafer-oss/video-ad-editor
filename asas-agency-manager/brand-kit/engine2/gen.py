@@ -11,7 +11,7 @@ def V_(vo,**k):
     "مشهد بلقطة المالك نفسها متزامنة مع كلامه ويده ظاهرة"
     return S(None,(vo[0],vo[1],1),vo=vo,sync=True,**k)
 # ختام المالك بدل بطاقة الختام
-BKG=('vo/raw/47.mp4',3.2,8.75);PCS[BKG]=[(3.2,5.0),(6.38,8.75)]      # وللحجز في فنادق مكة، الرابط في البايو
+BKG=('vo/raw/47.mp4',3.2,8.75);PCS[BKG]=[(3.2,4.98),(6.45,8.75)]      # وللحجز في فنادق مكة، الرابط في البايو
 BKV=('vo/raw/47.mp4',3.21,8.75);PCS[BKV]=[(3.21,8.75)]                 # وللحجز في فندق فوكو أو غيره من فنادق مكة...
 def BOOK(vo=None):
     return dict(V_(vo or BKG,room='crowd',tr='h',js='book(s,R(0))',hits=[.12,.7],gap=.45),bk=True)
@@ -47,7 +47,7 @@ def mp(M,t):
         if t<q:return max(o,o+t-p)
     return M[-1][2]+t-M[-1][0]
 def capw(vo,at,fix):
-    f,a,b=vo;M,Lt=tight(vo);R=VX.get(f,[]);ws=[[w[0],a+mp(M,w[1]),a+mp(M,w[2])] for q in R for w in q['w'] if w[1]>=a-.15 and w[2]<=b+.2 and (tuple(vo) not in PCS or any(p-.12<=(w[1]+w[2])/2<=q+.12 for p,q in PCS[tuple(vo)]))];b=a+Lt;out=[];cur=[]
+    f,a,b=vo;M,Lt=tight(vo);R=VX.get(f,[]);ws=[[w[0],a+mp(M,w[1]),a+mp(M,w[2])] for q in R for w in q['w'] if w[1]>=a-.15 and w[2]<=b+.2 and (tuple(vo) not in PCS or any(p-.05<=(w[1]+w[2])/2<=q+.05 for p,q in PCS[tuple(vo)]))];b=a+Lt;out=[];cur=[]
     BIND={'الله','التجاري','الملابس','المطاعم','السياحة','عنه','نجوم','بارك','الساعة','الحرام','الحرام؟','عمر','المؤتمرات','ريجنسي','تري','هيلتون','الأول','الأرضي','الخليل'}
     for q,w in enumerate(ws):
         cur.append(w);nx=re.sub('[،.]','',ws[q+1][0]) if q+1<len(ws) else ''
