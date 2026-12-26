@@ -1,0 +1,2 @@
+# rev.sh NN : لوحة 60 إطار + الغلاف
+cd /tmp/claude-0/-home-user-video-ad-editor/b83edbaa-5c4f-52bb-9e3a-37a0f403f8a9/scratchpad; D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 f$1/$1.mp4); r=$(python3 -c "print(min(1.4,44/$D))"); ffmpeg -v error -y -i f$1/$1.mp4 -vf "fps=$r,scale=132:-1,tile=15x3" -frames:v 1 kit/z3.png; ffmpeg -v error -y -i f$1/$1.mp4 -frames:v 1 -vf scale=300:-1 kit/z1.png; tr '\n' ' ' < f$1/chk.txt; ffmpeg -hide_banner -nostats -i f$1/$1.mp4 -vn -af silencedetect=n=-34dB:d=0.6 -f null - 2>&1 | grep -a silence_st
