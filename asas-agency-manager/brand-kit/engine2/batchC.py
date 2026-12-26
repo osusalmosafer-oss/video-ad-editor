@@ -1,9 +1,19 @@
-import sys;sys.path.insert(0,'kit');from gen import *
+import sys;sys.path.insert(0,'kit');from gen import *;import json
 def duel(name,title,a,b,room,tr='v',d=3.4):
     return S(d,(f'spl/{name}.mp4',0,d+.45),js=f"chip(s,60,'{a}',R(.1),99,{{w:560,h:104,z:56,dx:-190}});chip(s,1745,'{b}',R(.1),99,{{w:560,h:104,z:56,dx:0}});chip(s,885,'{title}',R(.35),99,{{w:560,h:156,z:92,blue:1}})",hits=[.35],room=room,tr=tr,z=(1,1.0))
 A,B2='هيلتون المؤتمرات','دبل تري جبل عمر'
+def loc58():
+    F=json.dumps(json.load(open('lib/m58.mp4.json')),separators=(',',':'))
+    js="const F="+F+""",NS='http://www.w3.org/2000/svg';chip(s,300,'الموقع',R(.3),99,{w:560,h:156,z:92,blue:1});
+const sv=el(s,'t','left:0;top:0;width:1080px;height:1920px','<svg width="1080" height="1920" viewBox="0 0 1080 1920">'+['#fff','#2884FF'].map(c=>'<path pathLength="1" fill="none" stroke="rgba(10,18,48,.55)" stroke-width="26" stroke-linecap="round"/><path pathLength="1" fill="none" stroke="'+c+'" stroke-width="14" stroke-linecap="round"/>').join('')+'</svg>');const pa=[...sv.querySelectorAll('path')];
+const mk=(x,c,w)=>el(s,'t','left:0;top:0;width:'+w+'px;height:84px;border-radius:42px;background:'+c+';color:'+(c=='#fff'?'#1F2449':'#fff')+';font-size:46px;font-weight:900;line-height:84px;text-align:center;box-shadow:0 8px 26px rgba(5,10,35,.5)',x),dt=c=>el(s,'t','left:-23px;top:-23px;width:46px;height:46px;border-radius:50%;background:'+c+';border:7px solid #fff;box-shadow:0 4px 18px rgba(5,10,35,.7)');
+const L=[mk('هيلتون المؤتمرات','#2884FF',430),mk('دبل تري','#fff',240),mk('ساحات الحرم','#1F2449',330)],Dn=[dt('#2884FF'),dt('#1F2449'),dt('#6FD0FF')],OF=[[-150,110],[-120,-150],[-70,-150]],T0=[1.3,1.65,2.05];
+an.push(t=>{const f=F[Math.min(F.length-1,Math.max(0,Math.round((t-R(0)+.24)*60)))];for(let i=0;i<3;i++){const k=eo((t-R(T0[i]))/.35),on=t>=R(T0[i])?1:0;Dn[i].style.opacity=on;Dn[i].style.transform='translate('+f[i][0]+'px,'+f[i][1]+'px) scale('+(.4+.6*k)+')';L[i].style.opacity=k*on;L[i].style.transform='translate('+(f[i][0]+OF[i][0])+'px,'+(f[i][1]+OF[i][1]+(1-k)*24)+'px)'}
+[[1,-150],[0,40]].forEach(([i,b],q)=>{const a=f[i],e=f[2],g=eo((t-R(2.5+q*.35))/.8),d='M'+a[0]+' '+a[1]+' Q'+(a[0]+e[0])/2+' '+((a[1]+e[1])/2+b)+' '+e[0]+' '+e[1];for(const h of[pa[q*2],pa[q*2+1]]){h.setAttribute('d',d);h.style.strokeDasharray='1';h.style.strokeDashoffset=1-g;h.style.opacity=t>=R(2.5+q*.35)?1:0}})});
+sc2(s,R(3.3),99,1290);words(s,1300,130,[['هيلتون',R(3.6)],['أقرب',R(3.85),B]]);words(s,1490,96,[['لساحات',R(4.1)],['الحرم',R(4.25)]])"""
+    return S(5.2,('lib/m58.mp4',0,5.73),js=js,hits=[.3,1.3,1.65,2.05,3.6],room='hc_win',tr='z',z=(1,1.0))
 film('58',[S(3.2,('spl/58view.mp4',0,3.6),js="bigN(s,780,'مين يفوز؟',R(.4),99,190)",hits=[.4],room='hc_win'),
- duel('58bed','السرير',A,B2,'hc_room'),duel('58bath','الحمام',A,B2,'cn_bath'),duel('58sit','الجلسة',A,B2,'hc_suite'),duel('58view','الإطلالة',A,B2,'hc_win','z')],
+ duel('58bed','السرير',A,B2,'hc_room'),duel('58bath','الحمام',A,B2,'cn_bath'),duel('58sit','الجلسة',A,B2,'hc_suite'),duel('58view','الإطلالة',A,B2,'hc_win','z'),loc58()],
  ('فوق *ولا *تحت؟','صوّت بالتعليقات'),cover=(4,1.5,'مين يفوز؟','المؤتمرات ولا دبل تري',180,100,775))
 film('61',[S(3.6,('hc/raw/09.mp4',38.0,2.4),'«إطلالة حرم»','يعني تشوف *الكعبة؟',z1=150,z2=126,room='hc_win'),
  S(2.4,('n4/raw/07.mp4',8.6,3.2),'مو *شرط!',z1=230,room='cn_suite',tr='z'),
