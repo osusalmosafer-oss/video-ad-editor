@@ -61,4 +61,4 @@ e=np.sqrt(np.convolve((S**2).mean(1),np.ones(2400)/2400,'same'));dk=np.convolve(
 ev=np.sqrt(np.convolve(VO**2,np.ones(4800)/4800,'same'));dv=np.convolve(np.clip(ev/.05,0,1),np.ones(9600)/9600,'same')[:,None];bg*=1-.62*dv;S=S*(1-.6*dv)+np.tanh(VO*1.15)[:,None]*.95
 A=S*1.3+bg*1.2;k=int(.5*SR);A[-k:]*=np.linspace(1,0,k)[:,None];A[:240]*=np.linspace(0,1,240)[:,None]
 A.astype(np.float32).tofile('mix.f32')
-subprocess.run(['ffmpeg','-v','error','-y','-i','v.mp4','-f','f32le','-ar','48000','-ac','2','-i','mix.f32','-map','0:v','-map','1:a','-af','acompressor=threshold=-14dB:ratio=2:attack=12:release=160,alimiter=limit=0.8:level=0:attack=2:release=70','-c:v','copy','-c:a','aac','-b:a','256k','-movflags','+faststart','raw.mp4'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i','v.mp4','-f','f32le','-ar','48000','-ac','2','-i','mix.f32','-map','0:v','-map','1:a','-af','acompressor=threshold=-14dB:ratio=2:attack=12:release=160:makeup=1.55,alimiter=limit=0.8:level=0:attack=2:release=70','-c:v','copy','-c:a','aac','-b:a','256k','-movflags','+faststart','raw.mp4'],check=True)
