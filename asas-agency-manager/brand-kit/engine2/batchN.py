@@ -3,9 +3,9 @@ import sys;sys.path.insert(0,'kit');from gen import *;import json
 def CNT(lbl,to,unit,note,y=470):
     "عداد يصعد حتى الرقم. to بالثواني (mm:ss) أو دقايق"
     f="(v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0'))" if to>60 else "(v=>String(Math.round(v)))"
-    return f"""topS(s,R(-.2),99);{{const d=el(s,'t','left:0;top:0;width:1080px;height:1000px;background:linear-gradient(rgba(10,18,48,.86),rgba(10,18,48,.6) 65%,rgba(10,18,48,0))');s.prepend(d);an.push(t=>d.style.opacity=io((t-R(-.1))/.3))}}chip(s,320,'{lbl}',R(.12),99,{{w:560,h:132,z:78,blue:1}});
+    return f"""topS(s,R(-.2),99);{{const d=el(s,'t','left:0;top:0;width:1080px;height:1180px;background:linear-gradient(rgba(10,18,48,.88),rgba(10,18,48,.78) 72%,rgba(10,18,48,0))');s.prepend(d);an.push(t=>d.style.opacity=io((t-R(-.1))/.3))}}chip(s,320,'{lbl}',R(.12),99,{{w:560,h:132,z:78,blue:1}});
 {{const n=el(s,'t','left:0;top:{y}px;width:1080px;text-align:center;font-size:300px;font-weight:900;line-height:1.05;color:#fff;direction:ltr;text-shadow:0 10px 40px rgba(5,10,35,.7)','0'),f={f};an.push(t=>{{const u=cl((t-R(.4))/1.1),e=1-Math.pow(1-u,3);n.textContent=f({to}*e);n.style.opacity=t<R(.4)?0:1;const p=t>R(1.5)?1+.09*Math.exp(-(t-R(1.5))*9):1;n.style.transform='scale('+p+')'}})}}
-words(s,{y+310},100,[['{unit}',R(1.5),B]]);sc2(s,R(-.2),99,1440);words(s,1500,76,{json.dumps([[w,0] for w in note.split()],ensure_ascii=False)}.map((w,i)=>[w[0],R(1.7)+i*.12]))"""
+words(s,{y+310},100,[['{unit}',R(1.5)]]);sc2(s,R(-.2),99,1440);words(s,1500,76,{json.dumps([[w,0] for w in note.split()],ensure_ascii=False)}.map((w,i)=>[w[0],R(1.7)+i*.12]))"""
 def PINJS(file,names,TS,END,hook=''):
     F=json.dumps(json.load(open(file)),separators=(',',':'))
     return f"""const FL={F},NM={json.dumps(names,ensure_ascii=False)},TS={json.dumps(TS)},EN={END};{hook}
