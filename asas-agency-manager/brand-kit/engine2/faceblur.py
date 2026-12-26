@@ -28,7 +28,7 @@ for i in K:
                 if d<max(50,1.6*max(b[3],q[3])) and .45<b[3]/q[3]<2.2 and d<bd:bd,best=d,t
         if best is None:best={};T.append(best)
         best[i]=np.array(b[:4]);SC[id(best)]=max(SC.get(id(best),0),float(b[4]))
-T=[t for t in T if len(t)>=3 and SC[id(t)]>=.62 and not (np.median([b[3] for b in t.values()])>H*.04 and SC[id(t)]<.86)];print(os.path.basename(inp),len(F),'faces',len(T),[len(t) for t in T],flush=True)
+T=[t for t in T if len(t)>=3 and SC[id(t)]>=.72 and (max(b[3] for b in t.values())<=H*.065 or SC[id(t)]>=.93)];print(os.path.basename(inp),len(F),'faces',len(T),[len(t) for t in T],flush=True)
 p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r {fps} -i - -c:v libx264 -crf 13 -preset veryfast -pix_fmt yuv420p {out}'.split(),stdin=subprocess.PIPE)
 pad=step*3
 for i,f in enumerate(F):
