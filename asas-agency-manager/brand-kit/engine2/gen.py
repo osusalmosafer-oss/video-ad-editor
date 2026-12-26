@@ -1,5 +1,5 @@
 import json,os,re
-PCS={};GP=.22 # السكتة الباقية: تُمرَّر فيها الصورة بسرعة بدل القص
+PCS={};GP=.38 # السكتة الباقية: تُمرَّر فيها الصورة بسرعة بدل القص
 B=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';J=lambda x:json.dumps(x,ensure_ascii=False)
 def W(txt,at,step=.2):
     o=[];t=at
@@ -43,7 +43,7 @@ def _t(vo):
     x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(a),'-t',str(b-a),'-i',B+f,'-vn','-ac','1','-ar','16000','-af','highpass=f=120','-f','f32le','-'],capture_output=True).stdout,np.float32)
     g=[(q['start']/16000+a,q['end']/16000+a) for q in get_speech_timestamps(x,VadOptions(threshold=.5,min_silence_duration_ms=260,min_speech_duration_ms=120,speech_pad_ms=70))];P=[];st=a if not g or g[0][0]-a<.3 else g[0][0]-.05
     for u,v in zip(g,g[1:]):
-        if v[0]-u[1]>.14:P.append([st,u[1]+.05]);st=v[0]-.05
+        if v[0]-u[1]>.42:P.append([st,u[1]+.05]);st=v[0]-.05
     if g:b=min(b,g[-1][1]+.12)
     P.append([st,b]);o=0;M=[]
     for p,q in P:M.append((p,q,round(o,3)));o+=q-p
@@ -114,7 +114,7 @@ def film(f,sc,end=('أرسل *لنا','تاريخ وصولك'),big=(),foley=(),c
     if BK:hits+=[]
     else:T.append(round(e+endd,2));js+=f"end(S[{n}],{e},{J(W(end[0],e+.15))},{J(W(end[1],e+.65))});\n";hits+=[] if BK else [round(e+.2,2),round(e+1.9,2)]
     H,two,F=json.load(open(B+'kit/ov2.json'));open(d+'ov.html','w').write(H+two+js+F)
-    json.dump(dict(D=T[-1],cuts=T,hits=sorted(hits),big=list(big),foley=[list(x) for x in foley],vo=vo,amb=[],rooms=[s['room'] for s in sc]+([] if BK else ['dl_room']),tr=['h']+[s['tr'] for s in sc[1:]]+['h'],bk=bool(BK),ambg=ambg),open(d+'conf.json','w'),ensure_ascii=False)
+    json.dump(dict(D=T[-1],cuts=T,hits=sorted(hits),big=list(big),foley=[list(x) for x in foley],vo=vo,amb=[],rooms=[s['room'] for s in sc]+([] if BK else ['dl_room']),tr=['h']+[s['tr'] for s in sc[1:]]+['h'],bk=bool(BK),hq=1,ambg=ambg),open(d+'conf.json','w'),ensure_ascii=False)
     names=[f'c{i}' for i in range(n)];open(d+'cfg.py','w').write('S='+repr([(f'cl/c{i}.mp4',0,1,s['g'],*s['z']) for i,s in enumerate(sc)]+([] if BK else [('cl/end.png',0,0,'e',1.0,1.08)]))+'\nSTB={};TGT={};BLUR=();PH=[];PHT=(99,99)\n')
     SY=[]
     with open(d+'cuts.txt','w') as o:

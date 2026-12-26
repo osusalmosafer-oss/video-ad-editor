@@ -3,7 +3,9 @@ import json,subprocess,numpy as np,os
 _S='/tmp/claude-0/-home-user-video-ad-editor/b83edbaa-5c4f-52bb-9e3a-37a0f403f8a9/scratchpad/';_B=json.load(open(_S+'kit/bank.json'));SR=48000
 def wind(n,db=-35):
     r=np.random.default_rng(3).normal(0,1,(n,2));k=np.fft.rfftfreq(n,1/SR);F=np.fft.rfft(r,axis=0)*((k>70)/(1+(k/330)**2))[:,None];w=np.fft.irfft(F,n,axis=0);t=np.arange(n)/SR;w*=(1+.35*np.sin(t*1.3)+.2*np.sin(t*2.9+1))[:,None];return (w/np.sqrt(np.mean(w**2))*10**(db/20)).astype(np.float32)
+OUT={'wind','haram','sq2','crowd','vo_street','vo_sign','vo_sign2','vo_bus','cn_street','cn_yard'} # هواء وشارع: إزعاج بأمر المالك، يُشال
 def room(key,n):
+    if key in OUT:return np.zeros((n,2),np.float32)
     if key=='wind':return wind(n)
     if key=='haram':return room('sq2',n)*.75+room('crowd',n)*.6
     if key=='-':return np.zeros((n,2),np.float32)
