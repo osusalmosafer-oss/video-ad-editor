@@ -32,7 +32,7 @@ def track():
         for j in(0,1):o[:,j]=np.convolve(np.pad(o[:,j],3,'edge'),k,'valid')
         print(i,o[0].round(1),o[-1].round(1),o[:,2].min().round(2));np.save(f'trk{i}.npy',o)
 yy=np.linspace(0,1,H,dtype=np.float32)[:,None,None];xx=np.linspace(-1,1,W,dtype=np.float32)[None,:,None]
-VG=1-.22*np.clip((xx**2+((yy-.5)*2)**2)*.5,0,1)
+VG=1-(.06 if C.get('bk') else .22)*np.clip((xx**2+((yy-.5)*2)**2)*.5,0,1)
 def grade(g,k):
     m=g.mean(2,keepdims=True)
     if k=='r':g=255*(np.clip(g,0,255)/255)**.9;m=g.mean(2,keepdims=True);return (m+(g-m)*1.12)*np.float32([1.0,1,1.02])
@@ -40,6 +40,8 @@ def grade(g,k):
     if k=='l':g=255*(np.clip(g,0,255)/255)**.62*1.05;m=g.mean(2,keepdims=True);return (m+(g-m)*1.15)*np.float32([1.03,1,.98])
     if k=='w':return (m+(g-m)*1.25)*np.float32([.97,1,1.03])
     if k in('e','k'):return g
+    if k in('s','q'):
+        x=np.clip(g,0,255)/255;x=x**(.90 if k=='s' else .74);x=x+.07*(x-.5)*4*x*(1-x);g=255*x;m=g.mean(2,keepdims=True);return m+(g-m)*(1.10 if k=='s' else 1.16)
     if k=='h':g=255*(np.clip(g,0,255)/255)**.72*1.03;m=g.mean(2,keepdims=True);return m+(g-m)*1.12
     if k=='v':return (m+(g-m)*1.22)*np.float32([1.03,1,.99])*1.02
     if k=='b':g=m+(g-m)*1.3;return g*(np.float32([.86,.7,.58])*(.72+.28*np.clip((yy-.3)/.25,0,1)))
@@ -171,6 +173,6 @@ if __name__=='__main__':
             for f in map(int,sys.argv[2:]):cv2.imwrite(f'st/{f:05d}.png',frame(v if False else V(),f,cv2.imread(f'ov/{f:05d}.png',-1),PJ.get(f,[])))
         else:
             a,b,out=int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
-            pr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','60','-i','-','-c:v','libx264','-crf','16','-preset','medium','-threads','2','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv',out],stdin=subprocess.PIPE)
+            pr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','60','-i','-','-c:v','libx264','-crf','14' if C.get('bk') else '16','-preset','medium','-threads','2','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv',out],stdin=subprocess.PIPE)
             for f in range(a,b):pr.stdin.write(frame(v,f,cv2.imread(f'ov/{f:05d}.png',-1),PJ.get(f,[])).tobytes())
             pr.stdin.close();pr.wait()

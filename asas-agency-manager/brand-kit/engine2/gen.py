@@ -9,7 +9,7 @@ def W(txt,at,step=.2):
 def S(d=None,src=None,l1=None,l2=None,at=.45,z1=150,z2=128,js='',room='dl_room',tr='h',g='n',vo=None,cap=True,z=(1,1.05),y=None,hits=(),gap=.12,sync=False):return dict(locals())
 def V_(vo,**k):
     "مشهد بلقطة المالك نفسها متزامنة مع كلامه ويده ظاهرة"
-    return S(None,(vo[0],vo[1],1),vo=vo,sync=True,**k)
+    k.setdefault('z',(1,1.0));k.setdefault('g','q' if k.get('room')=='vo_room' else 's');return S(None,(vo[0],vo[1],1),vo=vo,sync=True,**k)
 # ختام المالك بدل بطاقة الختام
 BKG=('vo/raw/47.mp4',3.2,8.75);PCS[BKG]=[(3.2,4.98),(6.45,8.75)]      # وللحجز في فنادق مكة، الرابط في البايو
 BKV=('vo/raw/47.mp4',3.21,8.75);PCS[BKV]=[(3.21,8.75)]                 # وللحجز في فندق فوكو أو غيره من فنادق مكة...
