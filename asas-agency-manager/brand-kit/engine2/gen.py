@@ -1,5 +1,5 @@
 import json,os,re
-PCS={}
+PCS={};GP=.22 # السكتة الباقية: تُمرَّر فيها الصورة بسرعة بدل القص
 B=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';J=lambda x:json.dumps(x,ensure_ascii=False)
 def W(txt,at,step=.2):
     o=[];t=at
@@ -14,16 +14,19 @@ def V_(vo,**k):
 BKG=('vo/raw/47.mp4',3.2,8.75);PCS[BKG]=[(3.2,5.0),(6.38,8.75)]      # وللحجز في فنادق مكة، الرابط في البايو
 BKV=('vo/raw/47.mp4',3.21,8.75);PCS[BKV]=[(3.21,8.75)]                 # وللحجز في فندق فوكو أو غيره من فنادق مكة...
 def BOOK(vo=None):
-    return dict(V_(vo or BKG,room='crowd',tr='z',js='book(s,R(0))',hits=[.12,.7],gap=.45),bk=True)
+    return dict(V_(vo or BKG,room='crowd',tr='h',js='book(s,R(0))',hits=[.12,.7],gap=.45),bk=True)
 VX=None
 import functools
 def tight(vo):
     k=tuple(vo)
     if k in PCS:
-        o=0;M=[]
-        for p,q in PCS[k]:M.append((p,q,round(o,3)));o+=q-p
-        return M,round(o,3)
-    return _t(k)
+        P=PCS[k]
+    else:P=[(p,q) for p,q,_ in _t(k)[0]]
+    o=0;M=[]
+    for i,(p,q) in enumerate(P):
+        if i and p-P[i-1][1]>.35:o+=GP
+        M.append((p,q,round(o,3)));o+=q-p
+    return M,round(o,3)
 @functools.lru_cache(None)
 def _t(vo):
     global VX
@@ -112,7 +115,7 @@ def film(f,sc,end=('أرسل *لنا','تاريخ وصولك'),big=(),foley=(),c
         for i,s in enumerate(sc):
             L_=T[i+1]-T[i]+(.24 if i==0 else .48)+.05
             if s['sync']:
-                lead=.06 if i==0 else .30;SY.append(dict(c=i,file=s['vo'][0],P=[[p,q] for p,q,o in tight(s['vo'])[0]],lead=lead,L=round(L_,3)));o.write(f'{f} f{f}/cl/s{i}.mp4 0 {L_:.2f} 1.000 c{i}\n');continue
+                lead=.06 if i==0 else .30;SY.append(dict(c=i,file=s['vo'][0],P=[[p,q,o] for p,q,o in tight(s['vo'])[0]],lead=lead,L=round(L_,3)));o.write(f'{f} f{f}/cl/s{i}.mp4 0 {L_:.2f} 1.000 c{i}\n');continue
             p,a,dd=s['src'];L=T[i+1]-T[i]+(.24 if i==0 else .48)+.05;o.write(f'{f} {p} {a:.2f} {dd:.2f} {dd/L:.3f} c{i}\n')
     json.dump(SY,open(d+'sync.json','w'))
     open(d+'blur.txt','w').write('\n'.join(f'c{i}' for i in blur));cv=cover or (0,.5,'','',150,120,1120);json.dump(cv,open(d+'cover.json','w'),ensure_ascii=False);os.system(f'cp {B}kit/r2.py {d}r.py;cp {B}vo/g/ov.js {d};cp {B}kit/snd3.py {d}snd.py');print(f,'مدة',T[-1],'كابشن',len(caps))
