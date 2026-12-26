@@ -1,6 +1,6 @@
 import sys;sys.path.insert(0,'kit');from gen import *
 DL='dl/raw/';VO='vo/raw/';HC='hc/raw/';CN='cn/raw/';L='lib/out/'
-film('39',[S(3.7,('dl/raw/01.mp4',0,3.4),'دبل تري *مكة','فندقين بنفس الاسم!',z1=170,z2=136,room='vo_sign'),
+film('39',[S(3.7,('dl/raw/01.mp4',0,1.78),'دبل تري *مكة','فندقين بنفس الاسم!',z1=170,z2=136,room='vo_sign'),
  S(3.2,(L+'dt-lobby-chandelier.mp4',.2,3.6),'دبل تري *العزيزية','تروح للحرم بالباص',z1=130,z2=124,room='dl_lobby'),
  S(2.6,('dl/raw/26.mp4',.2,3.0),js="chip(s,1500,'Aziziyah',R(.4),99,{ltr:1,z:96,h:170,w:760})",hits=[.4],room='dl_room',tr='c'),
  S(3.4,('n8/raw/10.mp4',47,5.0),'دبل تري *جبل *عمر','قدامه ساحات الحرم',z1=130,z2=124,room='dj_room',tr='z'),

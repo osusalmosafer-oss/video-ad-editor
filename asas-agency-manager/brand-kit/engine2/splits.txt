@@ -1,0 +1,8 @@
+58bed hc/raw/11.mp4 16.7 3.9 n9/raw/07.mp4 0.6 4.0 3.9
+58bath hc/raw/12.mp4 0.0 4.0 n9/raw/10.mp4 0.2 3.4 3.7
+58view hc/raw/09.mp4 38.3 2.1 n8/raw/10.mp4 47.5 5.0 3.9 420 500
+58sit hc/raw/15.mp4 3.6 4.3 na/raw/13.mp4 14.5 6.5 3.9
+63out vo/raw/32.mp4 4.75 3.2 n3/raw/02.mp4 0.0 2.4 3.9 330 420
+63lob vo/raw/06.mp4 0.3 3.6 cn/raw/09.mp4 4.0 4.5 3.9
+63bed vo/raw/25.mp4 0.0 2.2 n3/raw/12.mp4 24.6 3.8 3.9
+63bath vo/raw/16.mp4 21.2 2.2 n3/raw/18.mp4 0.2 3.2 3.9

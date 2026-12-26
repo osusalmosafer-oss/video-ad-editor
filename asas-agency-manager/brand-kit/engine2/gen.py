@@ -9,12 +9,19 @@ def S(d=None,src=None,l1=None,l2=None,at=.45,z1=150,z2=128,js='',room='dl_room',
 FIX={}
 def capw(vo,at,fix):
     f,a,b=vo;R=json.load(open(B+'voice/all.json')).get(f,[]);ws=[w for q in R for w in q['w'] if w[1]>=a-.15 and w[2]<=b+.2];out=[];cur=[]
-    for w in ws:
-        cur.append(w);T=' '.join(x[0] for x in cur)
+    BIND={'الله','التجاري','الملابس','المطاعم','السياحة','عنه','نجوم','بارك','الساعة','الحرام','الحرام؟','عمر','المؤتمرات','ريجنسي','تري','هيلتون','الأول','الأرضي','الخليل'}
+    for q,w in enumerate(ws):
+        cur.append(w);nx=re.sub('[،.]','',ws[q+1][0]) if q+1<len(ws) else ''
+        if nx in BIND and not w[0].endswith('،'):continue
+        T=' '.join(x[0] for x in cur)
         if len(T)>=15 or len(cur)>=4 or re.search('[،؟.!,]$',w[0]):out.append(cur);cur=[]
     if cur:
         if out and len(cur)==1 and len(' '.join(x[0] for x in out[-1]))<14:out[-1]+=cur
         else:out.append(cur)
+    i=1
+    while i<len(out):
+        if len(out[i])==1 and len(' '.join(x[0] for x in out[i-1]))+len(out[i][0][0])<=27 and not out[i-1][-1][0].endswith('،'):out[i-1]+=out.pop(i)
+        else:i+=1
     r=[]
     for i,c in enumerate(out):
         e=out[i+1][0][1] if i+1<len(out) else b+.12;L=[]
