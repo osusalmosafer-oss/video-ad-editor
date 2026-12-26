@@ -5,7 +5,10 @@ def W(txt,at,step=.2):
     for w in txt.split():
         c=w.startswith('*');o.append([w.strip('*'),round(t,2)]+(['#6FD0FF'] if c else []));t+=step+.012*len(w)
     return o
-def S(d=None,src=None,l1=None,l2=None,at=.45,z1=150,z2=128,js='',room='dl_room',tr='h',g='n',vo=None,cap=True,z=(1,1.05),y=None,hits=(),gap=.12):return dict(locals())
+def S(d=None,src=None,l1=None,l2=None,at=.45,z1=150,z2=128,js='',room='dl_room',tr='h',g='n',vo=None,cap=True,z=(1,1.05),y=None,hits=(),gap=.12,sync=False):return dict(locals())
+def V_(vo,**k):
+    "مشهد بلقطة المالك نفسها متزامنة مع كلامه ويده ظاهرة"
+    return S(None,(vo[0],vo[1],1),vo=vo,sync=True,**k)
 VX=None
 import functools
 def tight(vo):return _t(tuple(vo))
@@ -90,7 +93,12 @@ def film(f,sc,end=('أرسل *لنا','تاريخ وصولك'),big=(),foley=(),c
     H,two,F=json.load(open(B+'kit/ov2.json'));open(d+'ov.html','w').write(H+two+js+F)
     json.dump(dict(D=T[-1],cuts=T,hits=sorted(hits),big=list(big),foley=[list(x) for x in foley],vo=vo,amb=[],rooms=[s['room'] for s in sc]+['dl_room'],tr=['h']+[s['tr'] for s in sc[1:]]+['h'],ambg=ambg),open(d+'conf.json','w'),ensure_ascii=False)
     names=[f'c{i}' for i in range(n)];open(d+'cfg.py','w').write('S='+repr([(f'cl/c{i}.mp4',0,1,s['g'],*s['z']) for i,s in enumerate(sc)]+[('cl/end.png',0,0,'e',1.0,1.08)])+'\nSTB={};TGT={};BLUR=();PH=[];PHT=(99,99)\n')
+    SY=[]
     with open(d+'cuts.txt','w') as o:
         for i,s in enumerate(sc):
+            L_=T[i+1]-T[i]+(.24 if i==0 else .48)+.05
+            if s['sync']:
+                lead=.06 if i==0 else .30;SY.append(dict(c=i,file=s['vo'][0],P=[[p,q] for p,q,o in tight(s['vo'])[0]],lead=lead,L=round(L_,3)));o.write(f'{f} f{f}/cl/s{i}.mp4 0 {L_:.2f} 1.000 c{i}\n');continue
             p,a,dd=s['src'];L=T[i+1]-T[i]+(.24 if i==0 else .48)+.05;o.write(f'{f} {p} {a:.2f} {dd:.2f} {dd/L:.3f} c{i}\n')
+    json.dump(SY,open(d+'sync.json','w'))
     open(d+'blur.txt','w').write('\n'.join(f'c{i}' for i in blur));cv=cover or (0,.5,'','',150,120,1120);json.dump(cv,open(d+'cover.json','w'),ensure_ascii=False);os.system(f'cp {B}kit/r2.py {d}r.py;cp {B}vo/g/ov.js {d};cp {B}kit/snd3.py {d}snd.py');print(f,'مدة',T[-1],'كابشن',len(caps))

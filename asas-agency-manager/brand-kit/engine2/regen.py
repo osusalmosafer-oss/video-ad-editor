@@ -6,6 +6,6 @@ def film(f,*a,**k):
     if f not in want:return
     b=open(f'f{f}/blur.txt').read();O(f,*a,**k);open(f'f{f}/blur.txt','w').write(b)
 gen.film=film
-for p in glob.glob('kit/batch*.py'):
+for p in sorted(glob.glob('kit/batch*.py')):
     s=open(p).read()
     if any(f"film('{w}'" in s for w in want):exec(compile(s,p,'exec'),{})
