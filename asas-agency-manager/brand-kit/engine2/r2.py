@@ -73,7 +73,7 @@ def shot(v,i,t):
     g=np.clip(grade(g,S[i][3]),0,255)*VG
     if i in BLUR:
         b=cv2.resize(cv2.GaussianBlur(cv2.resize(g,(270,480),interpolation=cv2.INTER_AREA),(0,0),2.2),(W,H));g=b*.55+np.float32([24,11,7])
-    if i==len(S)-1:
+    if i==len(S)-1 and not C.get('bk'):
         b=cv2.resize(cv2.GaussianBlur(cv2.resize(g,(270,480),interpolation=cv2.INTER_AREA),(0,0),5),(W,H));g=b*.26+np.float32([34,16,10])
     return g
 # الجوال: شاشة 618×1200 حقيقية داخل إطار، بميلان ثلاثي الأبعاد يهدأ بسرعة
