@@ -1,0 +1,6 @@
+# ingest.sh folder id id ...  : روابط مرقمة + لوحات معاينة A.png B.png C.png
+S=/tmp/claude-0/-home-user-video-ad-editor/b83edbaa-5c4f-52bb-9e3a-37a0f403f8a9/scratchpad; d=$1; shift; mkdir -p $S/$d/raw; cd $S/$d; i=0
+for id in $@; do i=$((i+1)); n=$(printf %02d $i); ln -sf /root/.claude/uploads/b83edbaa-5c4f-52bb-9e3a-37a0f403f8a9/$id-_______________.mp4 raw/$n.mp4; echo $n $(ffprobe -v error -select_streams v -show_entries stream=width,height:format=duration -of csv=p=0 raw/$n.mp4 | tr '\n' ' '); done
+sh1(){ D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 raw/$1.mp4); ffmpeg -v error -y -threads 1 -i raw/$1.mp4 -vf "fps=12/$D,scale=140:248:force_original_aspect_ratio=increase,crop=140:248,drawtext=text='$1  %{pts\:flt}':fontsize=16:fontcolor=yellow:x=2:y=2:box=1:boxcolor=black@.6,tile=12x1" -frames:v 1 s$1.png; }; export -f sh1
+seq -w 1 $i | xargs -P 3 -I{} bash -c 'sh1 $(printf %02d $((10#{})))'
+L=A; for s in 1 9 17 25; do [ $s -gt $i ] && break; f=""; c=0; for n in $(seq $s $((s+7))); do [ $n -le $i ] && { f="$f -i s$(printf %02d $n).png"; c=$((c+1)); }; done; [ $c = 1 ] && cp s$(printf %02d $s).png $L.png || ffmpeg -v error -y $f -filter_complex vstack=$c $L.png; L=$(echo $L | tr ABC BCD); done

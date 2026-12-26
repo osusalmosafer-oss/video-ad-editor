@@ -1,0 +1,3 @@
+# still.sh film frames...
+cd /tmp/claude-0/-home-user-video-ad-editor/b83edbaa-5c4f-52bb-9e3a-37a0f403f8a9/scratchpad/f$1; shift; rm -f st/0*.png ov/p_*; n=$(python3 -c "exec(open('cfg.py').read());print(len(S))"); for i in $(seq 0 $((n-1))); do python3 r.py pre $i & [ $((i%3)) = 2 ] && wait; done; wait
+node ov.js still $@; python3 r.py still $@; cd st; ffmpeg -v error -y -pattern_type glob -i '0*.png' -vf "scale=216:-1,tile=9x2" -frames:v 1 ../s.png; echo still

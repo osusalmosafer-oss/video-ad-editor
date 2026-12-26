@@ -1,0 +1,12 @@
+31 cn/raw/07.mp4 1.95 2.6 .68 hall
+31 cn/raw/01.mp4 5.75 1.8 .62 lifts
+31 cn/raw/02.mp4 2.05 2.0 .62 out
+31 cn/raw/03.mp4 1.75 .8 .27 mall
+31 cn/raw/04.mp4 1.0 4.1 1 exit
+32 n3/raw/02.mp4 0 2.45 .72 sign
+32 cn/raw/11.mp4 5.0 3.8 1 plaque
+32 cn/raw/09.mp4 3.0 3.3 1 lobby
+32 n3/raw/12.mp4 0.2 8.6 2.1 walk
+32 n3/raw/12.mp4 24.6 3.5 1 beds
+32 n3/raw/06.mp4 5.2 3.4 1 robe
+32 n3/raw/18.mp4 0.2 2.9 1 bath

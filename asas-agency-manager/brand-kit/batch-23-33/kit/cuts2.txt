@@ -1,0 +1,9 @@
+29 hc/raw/09.mp4 34.0 6.4 1.2 win
+29 hc/raw/16.mp4 0.2 3.6 1 lob
+29 hc/raw/15.mp4 0.3 3.8 1.1 lounge
+29 hc/raw/11.mp4 16.7 3.9 1.1 twin
+29 hc/raw/14.mp4 2.0 3.3 1 king
+29 hc/raw/13.mp4 0.1 2.6 .65 rev0
+30 hc/raw/06.mp4 11.3 1.55 .38 part0
+30 hc/raw/09.mp4 38.3 2.15 .55 full
+30 hc/raw/15.mp4 3.6 4.3 1 lounge2

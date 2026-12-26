@@ -1,0 +1,11 @@
+23 dl/raw/19.mp4 0.2 6.2 1.55 door
+23 dl/raw/16.mp4 6.3 3.3 1 bed
+23 dl/raw/19.mp4 23.0 4.2 1 lounge
+23 dl/raw/16.mp4 27.0 2.8 1 coffee
+24 vo/raw/36.mp4 0.1 3.0 .82 up
+24 vo/raw/57.mp4 2.9 3.2 1 sign2
+24 vo/raw/35.mp4 0 1.75 .5 sign2b
+24 vo/raw/02.mp4 0 3.5 1 lift
+24 vo/raw/06.mp4 0 3.5 1 lobby
+24 vo/raw/10.mp4 0 2.4 1 mall
+26 dl/raw/24.mp4 0 1.75 .42 quad
