@@ -1,12 +1,12 @@
 import sys;sys.path.insert(0,'kit');from gen import *
 def r(d,n):return f'{d}/raw/{n:02d}.mp4'
 NB=lambda n,x='':f"topS(s,R(-.2),99);bigN(s,170,'{n}',R(.2),99,330,B)"
-film('71',[S(3.4,(r('dl',16),4.6,4.6),vo=(r('dl',16),4.1,11.65),room='dl_room'),
- S(2.4,(r('dl',20),.2,3.0),room='cn_bath',tr='v'),
- S(None,(r('dl',25),.5,1.3),vo=(r('dl',16),14.1,16.75),room='cn_bath',tr='v'),
- S(None,(r('dl',16),18.0,4.0),vo=(r('dl',16),16.72,20.95),room='dl_room',tr='z'),
- S(None,(r('dl',16),26.95,3.2),vo=(r('dl',16),23.0,26.98),room='dl_room',tr='v')],
- ('دبل تري *العزيزية','يكفيكم؟'),cover=(3,2,'جناح العزيزية','صالة ودورتين مياه',165,112,1120),fix={'مغفرينها':'موفرينها'})
+film('71',[S(3.2,('f23/cl/bed.mp4',0,3.2),vo=(r('dl',18),2.6,7.95),room='dl_room'),
+ S(2.0,(r('dl',20),.2,2.6),room='cn_bath',tr='v'),
+ S(None,(r('dl',25),.5,1.3),vo=(r('dl',18),11.05,12.95),room='cn_bath',tr='v'),
+ S(None,(r('dl',18),14.0,3.9),vo=(r('dl',18),13.0,17.2),room='dl_room',tr='z'),
+ S(None,(r('dl',18),22.2,3.0),vo=(r('dl',18),17.95,22.55),room='dl_room',tr='v')],
+ ('دبل تري *العزيزية','يكفيكم؟'),cover=(3,2,'جناح العزيزية','صالة ودورتين مياه',165,112,1120))
 film('72',[S(3.0,(r('vo',31),16.9,2.5),vo=(r('vo',29),.05,9.95),room='vo_room'),
  S(2.4,(r('vo',29),6.35,1.9),room='vo_room',tr='v'),S(2.4,(r('vo',30),.2,3.4),room='vo_room',tr='z'),
  S(None,(r('vo',29),10.75,2.3),vo=(r('vo',29),13.5,15.6),room='vo_room',tr='v')],
