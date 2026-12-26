@@ -1,6 +1,6 @@
 # fallback.py NN : لو مقطع المصدر ما ينفتح، يأخذ نفس اللقطة من فيلم جاهز
 import sys,os
-M={('74','c4'):'f41/cl/c4.mp4',('74','c1'):'f33/cl/tub.mp4',('76','c0'):'f68/cl/c0.mp4',('76','c1'):'f68/cl/c2.mp4',('75','c0'):'f66/cl/c1.mp4',('78','c0'):'f56/cl/c2.mp4',('80','c3'):'f65/cl/c1.mp4',('81','c4'):'f41/cl/c3.mp4',('81','c2'):'f42/cl/c4.mp4',('82','c2'):'f44/cl/c1.mp4'}
+M={('74','c4'):'f41/cl/c4.mp4',('74','c1'):'f33/cl/tub.mp4',('76','c0'):'f68/cl/c0.mp4',('76','c1'):'f68/cl/c2.mp4',('75','c0'):'f66/cl/c1.mp4',('78','c0'):'f56/cl/c2.mp4',('80','c3'):'f65/cl/c1.mp4',('81','c4'):'f41/cl/c3.mp4',('82','c2'):'f44/cl/c1.mp4'}
 f=sys.argv[1];o=[]
 import subprocess
 for l in open(f'f{f}/cuts.txt'):
