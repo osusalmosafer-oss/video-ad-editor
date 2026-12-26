@@ -53,7 +53,8 @@ def mp(M,t):
         if t<q:return max(o,o+t-p)
     return M[-1][2]+t-M[-1][0]
 def capw(vo,at,fix):
-    f,a,b=vo;M,Lt=tight(vo);R=VX.get(f,[]);ws=[[w[0],a+mp(M,w[1]),a+mp(M,w[2])] for q in R for w in q['w'] if w[1]>=a-.15 and w[2]<=b+.2 and (tuple(vo) not in PCS or any(p-.05<=(w[1]+w[2])/2<=q+.05 for p,q in PCS[tuple(vo)]))];b=a+Lt;out=[];cur=[]
+    LT=.9 if vo[0]=='hc/raw/03.mp4' else .05
+    f,a,b=vo;M,Lt=tight(vo);R=VX.get(f,[]);ws=[[w[0],a+mp(M,w[1]),a+mp(M,w[2])] for q in R for w in q['w'] if w[1]>=a-.15 and w[2]<=b+.2 and (tuple(vo) not in PCS or any(p-LT<=(w[1]+w[2])/2<=q+LT for p,q in PCS[tuple(vo)]))];b=a+Lt;out=[];cur=[]
     BIND={'الله','التجاري','الملابس','المطاعم','السياحة','عنه','نجوم','بارك','الساعة','الحرام','الحرام؟','عمر','المؤتمرات','ريجنسي','تري','هيلتون','الأول','الأرضي','الخليل'}
     for q,w in enumerate(ws):
         cur.append(w);nx=re.sub('[،.]','',ws[q+1][0]) if q+1<len(ws) else ''
