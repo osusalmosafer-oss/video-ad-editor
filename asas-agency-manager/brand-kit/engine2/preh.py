@@ -7,9 +7,8 @@ for f in sys.argv[1:]:
         c=s['c'];L=T[c+1]-T[c]
         for u in((.6,) if len(S)>5 else (.25,.7) if len(S)>3 else (.2,.5,.85)):
             t=u*L-.06;o=0
-            for p,q in s['P']:
-                if t<o+q-p:break
-                o+=q-p
+            for p,q,o in s['P']:
+                if t<o+q-p or q-p==1:break
             fr.append(int((T[c]+u*L)*60));src.append((s['file'],p+t-o))
     subprocess.run(['node','ov.js','still']+[str(x) for x in fr],cwd=f'f{f}',capture_output=True);R=[]
     for x,(p,t) in zip(fr,src):
