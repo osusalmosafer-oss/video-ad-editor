@@ -54,7 +54,7 @@ for kd in set(map(kind,rooms)):
     ir=np.stack([nz(d*1.3),nz(d*1.3)],1)*np.exp(-np.arange(int(d*1.3*SR))/SR*6.9/d)[:,None];ir=sosfilt(butter(1,[250,6500 if d<1 else 4200],'bandpass',fs=SR,output='sos'),ir,axis=0);ir[:int(.012*SR)]=0;ir/=np.sqrt((ir**2).sum(0))
     for c in(0,1):wet[:,c]+=fftconvolve(FX[:,c]*m,ir[:,c])[:len(FX)]*g*2.0
 S=(FX+wet)[:N];VO=np.zeros(N,np.float32)
-OUTV=re.compile(r'(n7/raw/|n8/raw/0|vo/raw/(4[5-9]|5)|n3/raw/01|dl/raw/01|n5/raw/01|n6/raw/15|cn/raw/0[456])')
+OUTV=re.compile(r'(n7/raw/|n8/raw/0|vo/raw/(4[5-9]|5)|n3/raw/01|dl/raw/01|n5/raw/01|n6/raw/15|cn/raw/0[1-6])')
 for f,a,b,at,*g in C.get('vo',[]):
     HP,NR=85,9;src='../'+f
     if OUTV.search(f): # كلام في الشارع: يُفصل الصوت عن ضجيج الشارع والهواء
