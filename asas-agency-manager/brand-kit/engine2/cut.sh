@@ -1,6 +1,6 @@
 # cut.sh film raw ss dur speed name  : جودة عالية. توليد الإطارات فقط عند الإبطاء الشديد
 cd /tmp/claude-0/-home-user-video-ad-editor/b83edbaa-5c4f-52bb-9e3a-37a0f403f8a9/scratchpad
-case $2 in f*/cl/s[0-9]*.mp4) cp $2 f$1/cl/$6.mp4 && echo ok $1 $6; exit;; esac
+case $2 in f*/cl/s[0-9]*.mp4|rm/g3.mp4|rm/rs.mp4|rm/in.mp4) cp $2 f$1/cl/$6.mp4 && echo ok $1 $6; exit;; esac
 read r w c <<< $(ffprobe -v error -select_streams v -show_entries stream=r_frame_rate,width,codec_name -of default=nk=1:nw=1 $2 | head -3 | tr '\n' ' ' | awk '{print $3,$2,$1}')
 F=$(python3 -c "a,b=map(float,'$r'.split('/'));f=a/b*$5;print('M' if f<21 else 'N')")
 S='unsharp=5:5:0.55,unsharp=3:3:0.35'; [ "$w" -ge 1900 ] && S='unsharp=3:3:0.2'; D=''; [ $c = h264 ] && [ "$w" -le 1280 ] && [[ $2 == */raw/* ]] && D='deblock=filter=weak:block=8,hqdn3d=1:1:3:3,'
