@@ -1,0 +1,14 @@
+6.3 3.2 dt-lobby-seating
+25.4 2.6 dt-cafe-counter
+31.9 2.8 dt-cafe-seats
+39.0 7.0 dt-corridor
+50.2 5.0 dt-king-walk-in
+73.6 2.9 dt-king-armchair
+112.0 2.6 dt-suite-entrance
+121.9 5.0 dt-suite-lounge
+134.4 2.9 dt-suite-sofa
+151.6 3.2 dt-suite-bedroom
+167.2 7.0 dt-stairs-chandelier
+178.2 2.6 dt-lifts
+194.4 4.6 dt-parking crop=iw*.72:ih*.72:iw*.14:0
+203.6 5.4 dt-lobby-chandelier
