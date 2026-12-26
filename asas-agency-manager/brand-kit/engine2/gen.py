@@ -76,7 +76,7 @@ def capw(vo,at,fix):
             if w:L.append([w,round(max(0,x[1]-a)+at,2)])
         if L:r.append((L,round(e-a+at,2)))
     return r
-def film(f,sc,end=('أرسل *لنا','تاريخ وصولك'),big=(),foley=(),cover=None,fix={},blur=(),endd=3.5,mark=(),ambg=1.25,capz=112,capy=1440):
+def film(f,sc,end=('أرسل *لنا','تاريخ وصولك'),big=(),foley=(),cover=None,fix={},blur=(),endd=3.5,mark=(),ambg=1.25,capz=112,capy=1440,mz=(),endw=None):
     d=B+f'f{f}/'
     for x in('cl','seg','ov','st'):os.makedirs(d+x,exist_ok=True)
     T=[0];hits=[];js='';vo=[];caps=[]
@@ -99,7 +99,10 @@ def film(f,sc,end=('أرسل *لنا','تاريخ وصولك'),big=(),foley=(),c
             if s['cap']:caps+=capw(s['vo'],a+.06,fix)
         b=round(a+dur,2);T.append(b);A=a+s['at']
         if s['l1']:
-            l1=W(s['l1'],A);l2=W(s['l2'],l1[-1][1]+.38) if s['l2'] else 0;hits.append(l1[0][1]);o=dict(z1=s['z1'],z2=s['z2'],d=round(s['z1']*1.43))
+            l1=W(s['l1'],A);l2=W(s['l2'],l1[-1][1]+.38) if s['l2'] else 0
+            if s.get('wt'):
+                for w,t in zip(l1+(l2 or []),s['wt']):w[1]=round(a+t,2)
+            hits.append(l1[0][1]);o=dict(z1=s['z1'],z2=s['z2'],d=round(s['z1']*1.43))
             if not l2:o['y']=1430
             if s['y']:o['y']=s['y']
             if l2:hits.append(l2[0][1])
@@ -110,10 +113,15 @@ def film(f,sc,end=('أرسل *لنا','تاريخ وصولك'),big=(),foley=(),c
     for x,y in zip(vo,vo[1:]):
         if x[3]+x[2]-x[1]>y[3]+.02:print(f,'⚠ تداخل صوت عند',y[3])
     if vo and vo[-1][3]+vo[-1][2]-vo[-1][1]>T[-1]+.05:print(f,'⚠ الصوت يتعدى الختام',T[-1],round(vo[-1][3]+vo[-1][2]-vo[-1][1],2))
-    if vo:js+=f"scrimV({T[-1]-.2},{int(any(x['sync'] for x in sc))});"+''.join(f"cap({J(l)},{e},{capz},{capy});\n" for l,e in caps)
+    if vo and not mz:js+=f"scrimV({T[-1]-.2},{int(any(x['sync'] for x in sc))});"+''.join(f"cap({J(l)},{e},{capz},{capy});\n" for l,e in caps)
+    for f_,a_,b_,i_,l_ in mz:vo.append([f_,a_,b_,round(T[i_]+l_,3)])
     e=T[-1];n=len(sc);BK=sc[-1].get('bk')
     if BK:hits+=[]
-    else:T.append(round(e+endd,2));js+=f"end(S[{n}],{e},{J(W(end[0],e+.15))},{J(W(end[1],e+.65))});\n";hits+=[] if BK else [round(e+.2,2),round(e+1.9,2)]
+    else:
+        T.append(round(e+endd,2));E1,E2=W(end[0],e+.15),W(end[1],e+.65)
+        for w,t in zip(E1+E2,endw or ()):w[1]=round(e+t,2)
+        js+=f"end(S[{n}],{e},{J(E1)},{J(E2)});\n"
+        hits+=[round(e+.2,2),round(e+1.9,2)]
     H,two,F=json.load(open(B+'kit/ov2.json'));open(d+'ov.html','w').write(H+two+js+F)
     json.dump(dict(D=T[-1],cuts=T,hits=sorted(hits),big=list(big),foley=[list(x) for x in foley],vo=vo,amb=[],rooms=[s['room'] for s in sc]+([] if BK else ['dl_room']),tr=['h']+[s['tr'] for s in sc[1:]]+['h'],bk=bool(BK),hq=1,ambg=ambg),open(d+'conf.json','w'),ensure_ascii=False)
     names=[f'c{i}' for i in range(n)];open(d+'cfg.py','w').write('S='+repr([(f'cl/c{i}.mp4',0,1,s['g'],*s['z']) for i,s in enumerate(sc)]+([] if BK else [('cl/end.png',0,0,'e',1.0,1.08)]))+'\nSTB={};TGT={};BLUR=();PH=[];PHT=(99,99)\n')
