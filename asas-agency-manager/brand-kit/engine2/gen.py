@@ -1,0 +1,52 @@
+import json,os,re
+B=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';J=lambda x:json.dumps(x,ensure_ascii=False)
+def W(txt,at,step=.2):
+    o=[];t=at
+    for w in txt.split():
+        c=w.startswith('*');o.append([w.strip('*'),round(t,2)]+(['#6FD0FF'] if c else []));t+=step+.012*len(w)
+    return o
+def S(d=None,src=None,l1=None,l2=None,at=.45,z1=150,z2=128,js='',room='dl_room',tr='h',g='n',vo=None,cap=True,z=(1,1.05),y=None,hits=(),gap=.12):return dict(locals())
+FIX={}
+def capw(vo,at,fix):
+    f,a,b=vo;R=json.load(open(B+'voice/all.json')).get(f,[]);ws=[w for q in R for w in q['w'] if w[1]>=a-.15 and w[2]<=b+.2];out=[];cur=[]
+    for w in ws:
+        cur.append(w);T=' '.join(x[0] for x in cur)
+        if len(T)>=15 or len(cur)>=4 or re.search('[،؟.!,]$',w[0]):out.append(cur);cur=[]
+    if cur:
+        if out and len(cur)==1 and len(' '.join(x[0] for x in out[-1]))<14:out[-1]+=cur
+        else:out.append(cur)
+    r=[]
+    for i,c in enumerate(out):
+        e=out[i+1][0][1] if i+1<len(out) else b+.12;L=[]
+        for x in c:
+            w=re.sub('[،.,]','',x[0]);w=fix.get(w,w)
+            if w:L.append([w,round(max(0,x[1]-a)+at,2)])
+        if L:r.append((L,round(e-a+at,2)))
+    return r
+def film(f,sc,end=('أرسل *لنا','تاريخ وصولك'),big=(),foley=(),cover=None,fix={},blur=(),endd=3.5,mark=(),ambg=1.25,capz=112,capy=1440):
+    d=B+f'f{f}/'
+    for x in('cl','seg','ov','st'):os.makedirs(d+x,exist_ok=True)
+    T=[0];hits=[];js='';vo=[];caps=[]
+    for i,s in enumerate(sc):
+        a=T[-1];dur=s['d'] or round(s['vo'][2]-s['vo'][1]+s['gap'],2)
+        if s['vo']:
+            vo.append([*s['vo'],round(a+.06,2)])
+            if s['cap']:caps+=capw(s['vo'],a+.06,fix)
+        b=round(a+dur,2);T.append(b);A=a+s['at']
+        if s['l1']:
+            l1=W(s['l1'],A);l2=W(s['l2'],l1[-1][1]+.38) if s['l2'] else 0;hits.append(l1[0][1]);o=dict(z1=s['z1'],z2=s['z2'],d=round(s['z1']*1.43))
+            if not l2:o['y']=1430
+            if s['y']:o['y']=s['y']
+            if l2:hits.append(l2[0][1])
+            js+=f"two(S[{i}],{a-.25 if i else -1},99,{J(l1)},{J(l2)},{J(o)});\n"
+        if s['js']:js+='{const s=S[%d],R=x=>%s+x;%s}\n'%(i,a,s['js'])
+        hits+=[round(a+h,2) for h in s['hits']]
+    if vo:js+=f"scrimV({T[-1]-.2});"+''.join(f"cap({J(l)},{e},{capz},{capy});\n" for l,e in caps)
+    e=T[-1];T.append(round(e+endd,2));n=len(sc);js+=f"end(S[{n}],{e},{J(W(end[0],e+.15))},{J(W(end[1],e+.65))});\n";hits+=[round(e+.2,2),round(e+1.9,2)]
+    H,two,F=json.load(open(B+'kit/ov2.json'));open(d+'ov.html','w').write(H+two+js+F)
+    json.dump(dict(D=T[-1],cuts=T,hits=sorted(hits),big=list(big),foley=[list(x) for x in foley],vo=vo,amb=[],rooms=[s['room'] for s in sc]+['dl_room'],tr=['h']+[s['tr'] for s in sc[1:]]+['h'],ambg=ambg),open(d+'conf.json','w'),ensure_ascii=False)
+    names=[f'c{i}' for i in range(n)];open(d+'cfg.py','w').write('S='+repr([(f'cl/c{i}.mp4',0,1,s['g'],*s['z']) for i,s in enumerate(sc)]+[('cl/end.png',0,0,'e',1.0,1.08)])+'\nSTB={};TGT={};BLUR=();PH=[];PHT=(99,99)\n')
+    with open(d+'cuts.txt','w') as o:
+        for i,s in enumerate(sc):
+            p,a,dd=s['src'];L=T[i+1]-T[i]+(.24 if i==0 else .48)+.05;o.write(f'{f} {p} {a:.2f} {dd:.2f} {dd/L:.3f} c{i}\n')
+    open(d+'blur.txt','w').write('\n'.join(f'c{i}' for i in blur));cv=cover or (0,.5,'','',150,120,1120);json.dump(cv,open(d+'cover.json','w'),ensure_ascii=False);os.system(f'cp {B}kit/r2.py {d}r.py;cp {B}vo/g/ov.js {d};cp {B}kit/snd3.py {d}snd.py');print(f,'مدة',T[-1],'كابشن',len(caps))

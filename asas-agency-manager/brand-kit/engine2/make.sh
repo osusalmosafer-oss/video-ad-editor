@@ -1,0 +1,10 @@
+# make.sh film : من القص إلى الملف النهائي
+cd /tmp/claude-0/-home-user-video-ad-editor/b83edbaa-5c4f-52bb-9e3a-37a0f403f8a9/scratchpad; f=$1; rm -f f$f/ready f$f/done.txt
+xargs -P 4 -L 1 bash kit/cut.sh < f$f/cuts.txt > f$f/cut.log 2>&1
+for c in $(cat f$f/blur.txt); do python3 kit/faceblur.py f$f/cl/$c.mp4 f$f/cl/t.mp4 .45 && mv f$f/cl/t.mp4 f$f/cl/$c.mp4; done >> f$f/cut.log 2>&1
+python3 - $f <<'P'
+import json,sys,subprocess
+f=sys.argv[1];i,t,a,b,z1,z2,top=json.load(open(f'f{f}/cover.json'))
+subprocess.run(['ffmpeg','-v','error','-y','-ss',str(t),'-i',f'f{f}/cl/c{i}.mp4','-frames:v','1',f'f{f}/cv.png']);subprocess.run(['cp',f'f{f}/cv.png',f'f{f}/cl/end.png']);subprocess.run(['node','kit/cover.js',f'f{f}',a,b,str(z1),str(z2),str(top)])
+P
+bash kit/go.sh $f; rm -rf f$f/ov/*.png
