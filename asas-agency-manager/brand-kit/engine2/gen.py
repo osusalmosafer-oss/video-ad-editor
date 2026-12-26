@@ -1,4 +1,5 @@
 import json,os,re
+PCS={}
 B=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';J=lambda x:json.dumps(x,ensure_ascii=False)
 def W(txt,at,step=.2):
     o=[];t=at
@@ -9,9 +10,20 @@ def S(d=None,src=None,l1=None,l2=None,at=.45,z1=150,z2=128,js='',room='dl_room',
 def V_(vo,**k):
     "مشهد بلقطة المالك نفسها متزامنة مع كلامه ويده ظاهرة"
     return S(None,(vo[0],vo[1],1),vo=vo,sync=True,**k)
+# ختام المالك بدل بطاقة الختام
+BKG=('vo/raw/47.mp4',3.2,8.75);PCS[BKG]=[(3.2,5.0),(6.38,8.75)]      # وللحجز في فنادق مكة، الرابط في البايو
+BKV=('vo/raw/47.mp4',3.21,8.75);PCS[BKV]=[(3.21,8.75)]                 # وللحجز في فندق فوكو أو غيره من فنادق مكة...
+def BOOK(vo=None):
+    return dict(V_(vo or BKG,room='crowd',tr='z',js='book(s,R(0))',hits=[.12,.7],gap=.45),bk=True)
 VX=None
 import functools
-def tight(vo):return _t(tuple(vo))
+def tight(vo):
+    k=tuple(vo)
+    if k in PCS:
+        o=0;M=[]
+        for p,q in PCS[k]:M.append((p,q,round(o,3)));o+=q-p
+        return M,round(o,3)
+    return _t(k)
 @functools.lru_cache(None)
 def _t(vo):
     global VX
@@ -32,7 +44,7 @@ def mp(M,t):
         if t<q:return max(o,o+t-p)
     return M[-1][2]+t-M[-1][0]
 def capw(vo,at,fix):
-    f,a,b=vo;M,Lt=tight(vo);R=VX.get(f,[]);ws=[[w[0],a+mp(M,w[1]),a+mp(M,w[2])] for q in R for w in q['w'] if w[1]>=a-.15 and w[2]<=b+.2];b=a+Lt;out=[];cur=[]
+    f,a,b=vo;M,Lt=tight(vo);R=VX.get(f,[]);ws=[[w[0],a+mp(M,w[1]),a+mp(M,w[2])] for q in R for w in q['w'] if w[1]>=a-.15 and w[2]<=b+.2 and (tuple(vo) not in PCS or any(p-.12<=(w[1]+w[2])/2<=q+.12 for p,q in PCS[tuple(vo)]))];b=a+Lt;out=[];cur=[]
     BIND={'الله','التجاري','الملابس','المطاعم','السياحة','عنه','نجوم','بارك','الساعة','الحرام','الحرام؟','عمر','المؤتمرات','ريجنسي','تري','هيلتون','الأول','الأرضي','الخليل'}
     for q,w in enumerate(ws):
         cur.append(w);nx=re.sub('[،.]','',ws[q+1][0]) if q+1<len(ws) else ''
@@ -89,10 +101,12 @@ def film(f,sc,end=('أرسل *لنا','تاريخ وصولك'),big=(),foley=(),c
         if x[3]+x[2]-x[1]>y[3]+.02:print(f,'⚠ تداخل صوت عند',y[3])
     if vo and vo[-1][3]+vo[-1][2]-vo[-1][1]>T[-1]+.05:print(f,'⚠ الصوت يتعدى الختام',T[-1],round(vo[-1][3]+vo[-1][2]-vo[-1][1],2))
     if vo:js+=f"scrimV({T[-1]-.2},{int(any(x['sync'] for x in sc))});"+''.join(f"cap({J(l)},{e},{capz},{capy});\n" for l,e in caps)
-    e=T[-1];T.append(round(e+endd,2));n=len(sc);js+=f"end(S[{n}],{e},{J(W(end[0],e+.15))},{J(W(end[1],e+.65))});\n";hits+=[round(e+.2,2),round(e+1.9,2)]
+    e=T[-1];n=len(sc);BK=sc[-1].get('bk')
+    if BK:hits+=[]
+    else:T.append(round(e+endd,2));js+=f"end(S[{n}],{e},{J(W(end[0],e+.15))},{J(W(end[1],e+.65))});\n";hits+=[] if BK else [round(e+.2,2),round(e+1.9,2)]
     H,two,F=json.load(open(B+'kit/ov2.json'));open(d+'ov.html','w').write(H+two+js+F)
-    json.dump(dict(D=T[-1],cuts=T,hits=sorted(hits),big=list(big),foley=[list(x) for x in foley],vo=vo,amb=[],rooms=[s['room'] for s in sc]+['dl_room'],tr=['h']+[s['tr'] for s in sc[1:]]+['h'],ambg=ambg),open(d+'conf.json','w'),ensure_ascii=False)
-    names=[f'c{i}' for i in range(n)];open(d+'cfg.py','w').write('S='+repr([(f'cl/c{i}.mp4',0,1,s['g'],*s['z']) for i,s in enumerate(sc)]+[('cl/end.png',0,0,'e',1.0,1.08)])+'\nSTB={};TGT={};BLUR=();PH=[];PHT=(99,99)\n')
+    json.dump(dict(D=T[-1],cuts=T,hits=sorted(hits),big=list(big),foley=[list(x) for x in foley],vo=vo,amb=[],rooms=[s['room'] for s in sc]+([] if BK else ['dl_room']),tr=['h']+[s['tr'] for s in sc[1:]]+['h'],bk=bool(BK),ambg=ambg),open(d+'conf.json','w'),ensure_ascii=False)
+    names=[f'c{i}' for i in range(n)];open(d+'cfg.py','w').write('S='+repr([(f'cl/c{i}.mp4',0,1,s['g'],*s['z']) for i,s in enumerate(sc)]+([] if BK else [('cl/end.png',0,0,'e',1.0,1.08)]))+'\nSTB={};TGT={};BLUR=();PH=[];PHT=(99,99)\n')
     SY=[]
     with open(d+'cuts.txt','w') as o:
         for i,s in enumerate(sc):
