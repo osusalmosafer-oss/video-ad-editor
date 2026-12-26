@@ -56,8 +56,12 @@ for kd in set(map(kind,rooms)):
 S=(FX+wet)[:N];VO=np.zeros(N,np.float32)
 OUTV=re.compile(r'(n7/raw/|n8/raw/0|vo/raw/(4[5-9]|5)|n3/raw/01|dl/raw/01|n5/raw/01|n6/raw/15|cn/raw/0[456])')
 for f,a,b,at,*g in C.get('vo',[]):
-    HP,NR=(150,16) if OUTV.search(f) else (85,9) # كلام في الشارع: يُنظَّف من الهواء
-    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(max(0,a-.02)),'-t',str(b-a+.06),'-i','../'+f,'-vn','-ac','1','-ar','48000','-af',f'highpass=f={HP},afftdn=nr={NR}:nf=-38,equalizer=f=3000:t=q:w=1.2:g=2.5,acompressor=threshold=-24dB:ratio=3:attack=5:release=110','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy()
+    HP,NR=85,9;src='../'+f
+    if OUTV.search(f): # كلام في الشارع: يُفصل الصوت عن ضجيج الشارع والهواء
+        nm=f.replace('/','_').rsplit('.',1)[0]+'.wav';src='../dn/out/'+nm;NR=4
+        if not os.path.exists(src):
+            subprocess.run(['ffmpeg','-v','error','-y','-i','../'+f,'-vn','-ac','1','-ar','48000','../dn/in/'+nm],check=True);subprocess.run(['../dn/df','-o','../dn/out','../dn/in/'+nm],check=True,capture_output=True);os.remove('../dn/in/'+nm)
+    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(max(0,a-.02)),'-t',str(b-a+.06),'-i',src,'-vn','-ac','1','-ar','48000','-af',f'highpass=f={HP},afftdn=nr={NR}:nf=-38,equalizer=f=3000:t=q:w=1.2:g=2.5,acompressor=threshold=-24dB:ratio=3:attack=5:release=110','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy()
     r=np.sqrt(np.convolve(x**2,np.ones(9600)/9600,'same'));x*=.15/np.percentile(r,80);k=int(.03*SR);x[:k]*=np.linspace(0,1,k);x[-k:]*=np.linspace(1,0,k);p=int(at*SR);n=min(len(x),N-p);VO[p:p+n]+=x[:n]*(g[0] if g else 1)
 bg=amb.track(cuts,rooms,N,.38)*C.get('ambg',1.25)
 e=np.sqrt(np.convolve((S**2).mean(1),np.ones(2400)/2400,'same'));dk=np.convolve(np.clip(e/.12,0,1),np.ones(7200)/7200,'same');bg*=(1-.45*dk)[:,None]
