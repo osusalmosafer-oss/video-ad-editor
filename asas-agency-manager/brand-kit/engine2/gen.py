@@ -81,6 +81,7 @@ def film(f,sc,end=('أرسل *لنا','تاريخ وصولك'),big=(),foley=(),c
             js+=f"two(S[{i}],{a-.25 if i else -1},99,{J(l1)},{J(l2)},{J(o)});\n"
         if s['js']:js+='{const s=S[%d],R=x=>%s+x;%s}\n'%(i,a,s['js'])
         hits+=[round(a+h,2) for h in s['hits']]
+    caps=[(l,min(e,caps[q+1][0][0][1]) if q+1<len(caps) else e) for q,(l,e) in enumerate(caps)] # clamp
     if vo:js+=f"scrimV({T[-1]-.2});"+''.join(f"cap({J(l)},{e},{capz},{capy});\n" for l,e in caps)
     e=T[-1];T.append(round(e+endd,2));n=len(sc);js+=f"end(S[{n}],{e},{J(W(end[0],e+.15))},{J(W(end[1],e+.65))});\n";hits+=[round(e+.2,2),round(e+1.9,2)]
     H,two,F=json.load(open(B+'kit/ov2.json'));open(d+'ov.html','w').write(H+two+js+F)
