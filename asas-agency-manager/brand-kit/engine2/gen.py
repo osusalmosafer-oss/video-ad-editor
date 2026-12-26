@@ -88,7 +88,7 @@ def film(f,sc,end=('أرسل *لنا','تاريخ وصولك'),big=(),foley=(),c
     for x,y in zip(vo,vo[1:]):
         if x[3]+x[2]-x[1]>y[3]+.02:print(f,'⚠ تداخل صوت عند',y[3])
     if vo and vo[-1][3]+vo[-1][2]-vo[-1][1]>T[-1]+.05:print(f,'⚠ الصوت يتعدى الختام',T[-1],round(vo[-1][3]+vo[-1][2]-vo[-1][1],2))
-    if vo:js+=f"scrimV({T[-1]-.2});"+''.join(f"cap({J(l)},{e},{capz},{capy});\n" for l,e in caps)
+    if vo:js+=f"scrimV({T[-1]-.2},{int(any(x['sync'] for x in sc))});"+''.join(f"cap({J(l)},{e},{capz},{capy});\n" for l,e in caps)
     e=T[-1];T.append(round(e+endd,2));n=len(sc);js+=f"end(S[{n}],{e},{J(W(end[0],e+.15))},{J(W(end[1],e+.65))});\n";hits+=[round(e+.2,2),round(e+1.9,2)]
     H,two,F=json.load(open(B+'kit/ov2.json'));open(d+'ov.html','w').write(H+two+js+F)
     json.dump(dict(D=T[-1],cuts=T,hits=sorted(hits),big=list(big),foley=[list(x) for x in foley],vo=vo,amb=[],rooms=[s['room'] for s in sc]+['dl_room'],tr=['h']+[s['tr'] for s in sc[1:]]+['h'],ambg=ambg),open(d+'conf.json','w'),ensure_ascii=False)
