@@ -6,9 +6,30 @@ def W(txt,at,step=.2):
         c=w.startswith('*');o.append([w.strip('*'),round(t,2)]+(['#6FD0FF'] if c else []));t+=step+.012*len(w)
     return o
 def S(d=None,src=None,l1=None,l2=None,at=.45,z1=150,z2=128,js='',room='dl_room',tr='h',g='n',vo=None,cap=True,z=(1,1.05),y=None,hits=(),gap=.12):return dict(locals())
-FIX={}
+VX=None
+import functools
+def tight(vo):return _t(tuple(vo))
+@functools.lru_cache(None)
+def _t(vo):
+    global VX
+    f,a,b=vo
+    if VX is None:VX=json.load(open(B+'voice/all.json'))
+    import subprocess,numpy as np
+    from faster_whisper.vad import get_speech_timestamps,VadOptions
+    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(a),'-t',str(b-a),'-i',B+f,'-vn','-ac','1','-ar','16000','-af','highpass=f=120','-f','f32le','-'],capture_output=True).stdout,np.float32)
+    g=[(q['start']/16000+a,q['end']/16000+a) for q in get_speech_timestamps(x,VadOptions(threshold=.5,min_silence_duration_ms=260,min_speech_duration_ms=120,speech_pad_ms=70))];P=[];st=a if not g or g[0][0]-a<.3 else g[0][0]-.05
+    for u,v in zip(g,g[1:]):
+        if v[0]-u[1]>.14:P.append([st,u[1]+.05]);st=v[0]-.05
+    if g:b=min(b,g[-1][1]+.12)
+    P.append([st,b]);o=0;M=[]
+    for p,q in P:M.append((p,q,round(o,3)));o+=q-p
+    return M,round(o,3)
+def mp(M,t):
+    for p,q,o in M:
+        if t<q:return max(o,o+t-p)
+    return M[-1][2]+t-M[-1][0]
 def capw(vo,at,fix):
-    f,a,b=vo;R=json.load(open(B+'voice/all.json')).get(f,[]);ws=[w for q in R for w in q['w'] if w[1]>=a-.15 and w[2]<=b+.2];out=[];cur=[]
+    f,a,b=vo;M,Lt=tight(vo);R=VX.get(f,[]);ws=[[w[0],a+mp(M,w[1]),a+mp(M,w[2])] for q in R for w in q['w'] if w[1]>=a-.15 and w[2]<=b+.2];b=a+Lt;out=[];cur=[]
     BIND={'الله','التجاري','الملابس','المطاعم','السياحة','عنه','نجوم','بارك','الساعة','الحرام','الحرام؟','عمر','المؤتمرات','ريجنسي','تري','هيلتون','الأول','الأرضي','الخليل'}
     for q,w in enumerate(ws):
         cur.append(w);nx=re.sub('[،.]','',ws[q+1][0]) if q+1<len(ws) else ''
@@ -34,10 +55,22 @@ def film(f,sc,end=('أرسل *لنا','تاريخ وصولك'),big=(),foley=(),c
     d=B+f'f{f}/'
     for x in('cl','seg','ov','st'):os.makedirs(d+x,exist_ok=True)
     T=[0];hits=[];js='';vo=[];caps=[]
+    i=0
+    while i<len(sc):
+        j=i+1
+        if sc[i]['vo']:
+            while j<len(sc) and not sc[j]['vo'] and not sc[j]['l1'] and sc[i]['d']:j+=1
+            L=tight(sc[i]['vo'])[1]+sc[i]['gap']
+            if not sc[i]['d']:sc[i]['d']=round(L,2)
+            else:
+                k=L/sum(x['d'] for x in sc[i:j])
+                if .5<k<1.15:
+                    for x in sc[i:j]:x['d']=round(x['d']*k,2)
+        i=j
     for i,s in enumerate(sc):
         a=T[-1];dur=s['d'] or round(s['vo'][2]-s['vo'][1]+s['gap'],2)
         if s['vo']:
-            vo.append([*s['vo'],round(a+.06,2)])
+            M=tight(s['vo'])[0];vo+=[[s['vo'][0],round(p,3),round(q,3),round(a+.06+o,3)] for p,q,o in M];s['js']=re.sub(r'V\(([\d.]+)\)',lambda m:f'R({mp(M,float(m[1]))+.06:.2f})',s['js']);s['hits']=[mp(M,h[0])+.06 if isinstance(h,tuple) else h for h in s['hits']]
             if s['cap']:caps+=capw(s['vo'],a+.06,fix)
         b=round(a+dur,2);T.append(b);A=a+s['at']
         if s['l1']:
