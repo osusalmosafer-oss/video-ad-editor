@@ -6,7 +6,7 @@ c=cv2.VideoCapture(f);fps=c.get(5);c.set(1,round(a*fps));F=[c.read()[1] for _ in
 G=[cv2.cvtColor(x,6) for x in F];K=[cv2.ORB_create(2500).detectAndCompute(x,None) for x in G]
 def H(i,j):
     M=sorted(cv2.BFMatcher(cv2.NORM_HAMMING,True).match(K[j][1],K[i][1]),key=lambda x:x.distance)[:600];h,q=cv2.findHomography(np.float32([K[j][0][x.queryIdx].pt for x in M]),np.float32([K[i][0][x.trainIdx].pt for x in M]),cv2.RANSAC,1.5);return h if h is not None and q.sum()>80 else None
-S=np.diag([1.5,1.5,1.])
+S=np.diag([1080/F[0].shape[1],1920/F[0].shape[0],1.])
 def one(i):
     ref=cv2.resize(F[i],(1080,1920),interpolation=cv2.INTER_LANCZOS4).astype(np.float32);A=ref.copy();W=np.ones((1920,1080,1),np.float32)
     for j in range(max(0,i-6),min(n,i+7)):
