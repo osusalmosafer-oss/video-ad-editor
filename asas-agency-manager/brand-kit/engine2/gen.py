@@ -76,7 +76,7 @@ def capw(vo,at,fix):
             if w:L.append([w,round(max(0,x[1]-a)+at,2)])
         if L:r.append((L,round(e-a+at,2)))
     return r
-def film(f,sc,end=('أرسل *لنا','تاريخ وصولك'),big=(),foley=(),cover=None,fix={},blur=(),endd=3.5,mark=(),ambg=1.25,capz=112,capy=1440,mz=(),endw=None):
+def film(f,sc,end=('أرسل *لنا','تاريخ وصولك'),big=(),foley=(),cover=None,fix={},blur=(),endd=3.5,mark=(),ambg=1.25,capz=112,capy=1440,mz=(),endw=None,v4=None):
     d=B+f'f{f}/'
     for x in('cl','seg','ov','st'):os.makedirs(d+x,exist_ok=True)
     T=[0];hits=[];js='';vo=[];caps=[]
@@ -103,6 +103,7 @@ def film(f,sc,end=('أرسل *لنا','تاريخ وصولك'),big=(),foley=(),c
             if s.get('wt'):
                 for w,t in zip(l1+(l2 or []),s['wt']):w[1]=round(a+t,2)
             hits.append(l1[0][1]);o=dict(z1=s['z1'],z2=s['z2'],d=round(s['z1']*1.43))
+            if s.get('tx'):o['k']=s['tx']
             if not l2:o['y']=1430
             if s['y']:o['y']=s['y']
             if l2:hits.append(l2[0][1])
@@ -122,9 +123,9 @@ def film(f,sc,end=('أرسل *لنا','تاريخ وصولك'),big=(),foley=(),c
         for w,t in zip(E1+E2,endw or ()):w[1]=round(e+t,2)
         js+=f"end(S[{n}],{e},{J(E1)},{J(E2)});\n"
         hits+=[round(e+.2,2),round(e+1.9,2)]
-    H,two,F=json.load(open(B+'kit/ov2.json'));open(d+'ov.html','w').write(H+two+js+F)
-    json.dump(dict(D=T[-1],cuts=T,hits=sorted(hits),big=list(big),foley=[list(x) for x in foley],vo=vo,amb=[],rooms=[s['room'] for s in sc]+([] if BK else ['dl_room']),tr=['h']+[s['tr'] for s in sc[1:]]+['h'],bk=bool(BK),hq=1,ambg=ambg),open(d+'conf.json','w'),ensure_ascii=False)
-    names=[f'c{i}' for i in range(n)];open(d+'cfg.py','w').write('S='+repr([(f'cl/c{i}.mp4',0,1,s['g'],*s['z']) for i,s in enumerate(sc)]+([] if BK else [('cl/end.png',0,0,'e',1.0,1.08)]))+'\nSTB={};TGT={};BLUR=();PH=[];PHT=(99,99)\n')
+    H,two,F=json.load(open(B+'kit/ov2.json'));F=F.replace("else if(ed&&ki=='v')","else if(ed&&'wuxdsigfpk'.includes(ki)){const p=inn?(t-T[i]+TR)/(2*TR):(t-T[i+1]+TR)/(2*TR);d.style.transform='';if(ki=='x'||ki=='k'){if(t<T[i]||t>=T[i+1])d.style.visibility='hidden'}else d.style.opacity=inn?cl((p-.55)/.25):1-cl((p-.12)/.25)}else if(ed&&ki=='v')");two=two.replace('words(s,o.y||1330,o.z1||140,l1)','wordsK(s,o.y||1330,o.z1||140,l1,o)').replace('words(s,(o.y||1330)+(o.d||205),o.z2||120,l2)','wordsK(s,(o.y||1330)+(o.d||205),o.z2||120,l2,o)')+open(B+'kit/ovx.js').read();open(d+'ov.html','w').write(H+two+js+F)
+    json.dump(dict(D=T[-1],cuts=T,hits=sorted(hits),big=list(big),foley=[list(x) for x in foley],vo=vo,amb=[],rooms=[s['room'] for s in sc]+([] if BK else ['dl_room']),tr=['h']+[s['tr'] for s in sc[1:]]+['h'],bk=bool(BK),hq=1,ambg=ambg,**(v4 or {}),v4=1 if v4 is not None else 0),open(d+'conf.json','w'),ensure_ascii=False)
+    names=[f'c{i}' for i in range(n)];open(d+'cfg.py','w').write('S='+repr([(f'cl/c{i}.mp4',0,1,s['g'],*s['z']) for i,s in enumerate(sc)]+([] if BK else [('cl/end.png',0,0,'e',1.0,1.08)]))+'\nSTB={};TGT={};BLUR=();PH=[];PHT=(99,99);MV='+repr({i:s['mv'] for i,s in enumerate(sc) if s.get('mv')})+'\n')
     SY=[]
     with open(d+'cuts.txt','w') as o:
         for i,s in enumerate(sc):
@@ -133,4 +134,4 @@ def film(f,sc,end=('أرسل *لنا','تاريخ وصولك'),big=(),foley=(),c
                 lead=.06 if i==0 else .30;SY.append(dict(c=i,file=s['vis'][0],P=[[s['vis'][1],s['vis'][1]+1,0]],lead=lead,L=round(L_,3)) if s.get('vis') else dict(c=i,file=s['vo'][0],P=[[p,q,o] for p,q,o in tight(s['vo'])[0]],lead=lead,L=round(L_,3)));o.write(f'{f} f{f}/cl/s{i}.mp4 0 {L_:.2f} 1.000 c{i}\n');continue
             p,a,dd=s['src'];L=T[i+1]-T[i]+(.24 if i==0 else .48)+.05;o.write(f'{f} {p} {a:.2f} {dd:.2f} {dd/L:.3f} c{i}\n')
     json.dump(SY,open(d+'sync.json','w'))
-    open(d+'blur.txt','w').write('\n'.join(f'c{i}' for i in blur));cv=cover or (0,.5,'','',150,120,1120);json.dump(cv,open(d+'cover.json','w'),ensure_ascii=False);os.system(f'cp {B}kit/r2.py {d}r.py;cp {B}vo/g/ov.js {d};cp {B}kit/snd3.py {d}snd.py');print(f,'مدة',T[-1],'كابشن',len(caps))
+    open(d+'blur.txt','w').write('\n'.join(f'c{i}' for i in blur));cv=cover or (0,.5,'','',150,120,1120);json.dump(cv,open(d+'cover.json','w'),ensure_ascii=False);r_,s_=('r4','snd4') if v4 is not None else ('r2','snd3');os.system(f'cp {B}kit/{r_}.py {d}r.py;cp {B}vo/g/ov.js {d};cp {B}kit/{s_}.py {d}snd.py');print(f,'مدة',T[-1],'كابشن',len(caps))

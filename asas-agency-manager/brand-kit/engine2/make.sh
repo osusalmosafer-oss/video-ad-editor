@@ -10,4 +10,5 @@ import json,sys,subprocess
 f=sys.argv[1];i,t,a,b,z1,z2,top=json.load(open(f'f{f}/cover.json'))
 subprocess.run(['ffmpeg','-v','error','-y','-ss',str(t),'-i',f'f{f}/cl/c{i}.mp4' if str(i).isdigit() else f'f{f}/cl/{i}.mp4','-frames:v','1',f'f{f}/cv.png']);subprocess.run(['cp',f'f{f}/cv.png',f'f{f}/cl/end.png']);subprocess.run(['node','kit/cover.js',f'f{f}',a,b,str(z1),str(z2),str(top)])
 P
-cp kit/snd3.py f$f/snd.py; cp kit/r2.py f$f/r.py; bash kit/go.sh $f; rm -rf f$f/ov/*.png
+python3 kit/endbg.py $f
+if grep -q '"v4": 1' f$f/conf.json; then cp kit/snd4.py f$f/snd.py; cp kit/r4.py f$f/r.py; else cp kit/snd3.py f$f/snd.py; cp kit/r2.py f$f/r.py; fi; bash kit/go.sh $f; rm -rf f$f/ov/*.png
