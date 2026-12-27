@@ -69,7 +69,7 @@ def NF(n,f,t0,cuts,shots,texts,end,cover,room='haram',blur=()):
     T=[t0]+cuts;L=[]
     for i,(p,a) in enumerate(shots):
         d=round(T[i+1]-T[i],2);tx=texts.get(i);tr=('f','w','f','u','f','d')[i%6] if i else 'h'
-        L.append(X(S(d,(R_(p) if isinstance(p,int) else p,a,round(d+.53,2)),*(tx[:2] if tx else ()),z1=tx[2] if tx else 150,z2=tx[3] if tx else 128,at=.15,room=room,tr=tr,z=(1,1.0)),'blur' if tx else None,mv=('push','pull','dl','dr')[i%4]))
+        L.append(X(S(d,(R_(p) if str(p).isdigit() else p,a,round(d+.53,2)),*(tx[:2] if tx else ()),z1=tx[2] if tx else 150,z2=tx[3] if tx else 128,at=.15,room=room,tr=tr,z=(1,1.0)),'blur' if tx else None,mv=('push','pull','dl','dr')[i%4]))
     NS[n]=(f,t0);film(n,L,end,cover=cover,blur=blur,endd=3.4,v4=dict(open='none',txs=['none'],beats=[],fx=[]))
 # 138 «إليك وإلا لا تُشد الركائب»: من باب الفندق إلى الحرم
 NF('138','4',25.2,[27.14,30.9,33.78,37.5,40.36,44.0,47.12,50.75],[(41,.3),(88,14),(42,1.2),(43,3.0),(48,.2),(8,.4),(62,.2),('n7/raw/19.mp4',.6)],{0:('من باب','*فندقك',190,210),2:('إلى','*الحرم',190,230),5:('13 دقيقة','*مشي',180,210)},('ريان *الجوار','متى ناوي؟'),(0,.8,'من باب فندقك','إلى الحرم',160,180,1180))
