@@ -68,7 +68,9 @@ def warp(im,z=1,r=0,dx=0,dy=0):
     M=cv2.getRotationMatrix2D((W/2,H/2),r,z);M[0,2]+=dx;M[1,2]+=dy;return cv2.warpAffine(im,M.astype(np.float32),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
 def mix(kd,v,act,t):
     i=act[1];p=min(1,max(0,(t-T[i]+TR)/(2*TR)));e=4*p**3 if p<.5 else 1-(-2*p+2)**3/2;sg=1 if i%2 else -1
-    A=shot(v,act[0],t) if p<.999 else 0;B=shot(v,i,t)
+    B=shot(v,i,t)
+    if p>=.999:return B.astype(np.float32) # نهاية الانتقال
+    A=shot(v,act[0],t)
     if kd in 'wu': # سحبة كاميرا خاطفة بتمويه الحركة
         de=(12*p**2 if p<.5 else 3*(2-2*p)**2);k=int(min(230,de*95))|1;g=np.empty((H,W,3),np.float32)
         if kd=='w':
