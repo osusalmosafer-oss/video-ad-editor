@@ -20,7 +20,7 @@ words(s,1190,130,[['{unit}',R(1.3),B]]);words(s,1390,80,{json.dumps([[w,0] for w
 KB='real/px/40124009.mp4';TW='real/px/35189268.mp4';NT='nc/raw/50.mp4';SU='lib/px36503838.mp4'
 DZ='lib/out/doubletree-aziziyah-street.mp4'
 # 110
-film('110',[P(2.6,('n3/raw/01.mp4',.5),'*كونراد','ولا فوكو؟',z1=200,z2=165,room='cn_street'),
+film('110',[P(2.6,('w2/con2.mp4',0),'*كونراد','ولا فوكو؟',z1=200,z2=165,room='cn_street'),
  P(2.9,('cn/raw/04.mp4',3.6),'الأقرب؟','*كونراد',z1=150,z2=190,js=CH('3 دقايق و40 ثانية',1.0,660),room='cn_street',tr='z'),
  P(2.9,('vo/raw/46.mp4',12.3),'ما تبغى *تمشي؟','فوكو، وباصه *مجاني',z1=140,z2=124,js=CH('أو 19 دقيقة مشي',1.0,560),room='vo_street',tr='h'),
  P(2.9,('n3/raw/12.mp4',26.6),'لشخصين؟','*كونراد',z1=150,z2=190,room='dj_room',tr='z'),
