@@ -50,8 +50,8 @@ F('127',[(X(P(3.1,(SK,8),'*3 *طرق','تحجز فيها فندق مكة',z1=230
  WY(2,4.4,('dl/raw/15.mp4',5),'موقع *الحجز',150,('فنادق كثيرة',1),('ما يعرف وضعك',0),'v','pull','dj_room'),
  WY(3,4.6,('na/raw/13.mp4',11.5),'*وكالة تعرف مكة',122,('شخص تكلمه',1),('ويقارن لك الفنادق',1),'x','push','dj_room'),
  (X(P(3.0,('n8/raw/11.mp4',.3),'الاثنين','*مع *بعض',z1=190,z2=210,room='dj_corr',wt=(.12,.8,1.05)),'box',tr='d',mv='pull'),[['boomcin',.82,.8],['tap',1.07,.5]]),
- (X(P(3.0,('n7/raw/07.mp4',1.8),'*اسألنا','قبل ما تدفع',z1=220,z2=150,room='haram',wt=(.12,.8,1.0,1.2)),'drop',tr='u',mv='push'),[['hit',.14,.8],['tick',.8,.5],['tick',1.0,.5],['tick',1.2,.5]])],
- ('إنت كيف تحجز؟','*اكتب لنا'),(0,1.9,'3 طرق','تحجز فيها فندق مكة',230,108,1150),fx=[['whairy', 2.45, 0.4]],beats=[(0,.12),(1,1.3),(2,1.3),(3,1.3),(3,2.3),(4,.82)])
+ (X(P(2.9,('n7/raw/07.mp4',1.8),'وبسعر','*أقل',z1=190,z2=260,room='haram',wt=(.12,.5)),'slam',tr='x',mv='push'),[['ris1',.45,.4],['boombig',.52,.9]])],
+ ('احجز معنا','*بسعر أقل'),(0,1.9,'3 طرق','تحجز فيها فندق مكة',230,108,1150),fx=[['whairy', 2.45, 0.4]],beats=[(0,.12),(1,1.3),(2,1.3),(3,1.3),(3,2.3),(4,.82)])
 # 128 نفس الغرفة والسعر مختلف: عدّاد يلف ثم علامة استفهام
 RL=DK(620)+WK(990,150,'والسعر؟',.1,'drop')+"""{const n=el(s,'t','left:0;top:1200px;width:1080px;text-align:center;font-size:300px;font-weight:900;line-height:1.1;color:#fff;direction:ltr;text-shadow:0 10px 40px rgba(5,10,35,.7)','');an.push(t=>{const u=t-R(.55);if(u<0){n.style.opacity=0;return}n.style.opacity=1;const e=u>1.45,k=Math.floor(u*22);n.innerHTML=e?'<span style="color:#6FD0FF">? ? ?</span>':[0,1,2].map(i=>'<span style="display:inline-block;width:.62em">'+((k*(3+i*2)+i*4)%10)+'</span>').join('');n.style.transform='scale('+(e?1+.25*Math.exp(-(u-1.45)*9):1)+') translateY('+(e?0:(u*22%1-.5)*26)+'px)'})};"""+WK(1550,120,'*مختلف',2.05,'slam')
 def NR(i,d,src,l1,l2,z1,z2,**k):return P(d,src,l1,l2,n=i,z1=z1,z2=z2,**k)
