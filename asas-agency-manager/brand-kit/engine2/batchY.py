@@ -2,10 +2,28 @@ import sys;sys.path.insert(0,'kit')
 # 129 إلى 132: بصوت المالك من لقطاته المتفرقة، كل فيلم سؤال واحد وعدة فنادق. بلا ترتيب «الأفضل» وبلا سعر (27 ديسمبر 2026)
 exec(open('kit/batchV.py').read().split('HK="""')[0]);import gen;gen.VX=json.load(open('voice/all.json'))
 FIX={'ساعة':'سعة','ساحة':'سعة','مبارك':'بارك','مبارك،':'بارك،','كينك':'كينغ','ورقية':'ورقيّه','فوقه':'فوكو','دبلترية':'دبل تري','سرّة':'أسرّة','أسرسة':'أسرّة','القراند':'القراند','مؤتمرات':'المؤتمرات','مؤتمرات،':'المؤتمرات،','وإطلالت':'وإطلالات','شوف':'شوفوا'}
+import subprocess as _sp,functools as _ft,numpy as _np
+@_ft.lru_cache(None)
+def _rms(k):
+    x=_np.frombuffer(_sp.run(['ffmpeg','-v','error','-i',B+k,'-vn','-ac','1','-ar','16000','-af','highpass=f=120','-f','f32le','-'],capture_output=True).stdout,_np.float32);n=len(x)//160;return _np.sqrt((x[:n*160].reshape(n,160)**2).mean(1))
+def soft(k,ps,room=.32):
+    "نهاية طبيعية: تكمل ذيل الكلمة وصمتاً قصيراً بعدها ما لم يبدأ كلام جديد، وبداية تسبق الكلام قليلاً"
+    if not os.path.exists(B+k):return ps
+    r=_rms(k)
+    if len(r)<20:return ps
+    a,b=ps[0][0],ps[-1][1]
+    th=max(_np.percentile(r[int(a*100):int(b*100)],80)*.16,_np.percentile(r,8)*1.6);i=int(b*100);m=min(len(r)-8,i+int(room*100)+12);j=i
+    while j<m and r[j]>th:j+=1
+    if j>=i+20:j=i # الكلام مستمر: لا تمديد
+    e=j
+    while e<m and e-j<int(room*100) and r[e]<=th*1.3:e+=1
+    s=int(a*100);q=s
+    while q>1 and s-q<14 and r[q-1]<=th:q-=1
+    P=[list(p) for p in ps];P[0][0]=round(q/100,2);P[-1][1]=round(max(b,e/100-.02),2);return [tuple(p) for p in P]
 LABEL=1 # 1: اسم المكان فقط إذا ما انذكر في الكلام
 def VV(k,ps,name,room,tr,mv,num=None,js='',yy=1235,keep=''):
     "كلام متزامن: ps مقاطع الكلام المأخوذة، name اسم المكان على الشاشة"
-    vo=(k,ps[0][0],ps[-1][1]);PCS[vo]=ps
+    ps=soft(k,ps);vo=(k,ps[0][0],ps[-1][1]);PCS[vo]=ps
     j=f"chip(s,{yy},'{name}',R(.18),99,{{w:{max(420,len(name)*37+110)},h:108,z:60,blue:1}});"+js
     j=(f"chip(s,{yy},'{name}',R(.18),99,{{w:{max(420,len(name)*37+110)},h:108,z:60,blue:1}});" if LABEL else '')+keep
     return X(V_(vo,room=room,tr=tr,js=j),mv=mv)
@@ -59,9 +77,9 @@ G('131',[
 Hy="{const w=el(FX,'t','inset:0');"+GR.replace('900px','1000px')+";wordsK(w,1290,170,[['أي',.05],['إطلالة',.25,B]],{k:'rise'});wordsK(w,1510,150,[['تعجبك؟',.6]],{k:'rise'});an.push(t=>{w.style.opacity=1-cl((t-1.35)/.12)})}"
 SH=lambda t0=.05:[['shut',t0,.6],['tog',.2,.4]]
 G('132',[
- (VV('hc/raw/06.mp4',[(1.15,4.57)],'غرفة في هيلتون المؤتمرات','hc_room','k','push',1),SH()),
- (VV('n4/raw/16.mp4',[(.08,4.64)],'غرفة في كونراد','cn_room','w','pull',2),SH()),
- (VV('n8/raw/12.mp4',[(.18,5.33)],'دبل تري جبل عمر','dj_room','w','push',3),SH()),
+ (VV('hc/raw/06.mp4',[(1.15,5.95)],'غرفة في هيلتون المؤتمرات','hc_room','k','push',1),SH()),
+ (VV('n4/raw/16.mp4',[(.08,6.3)],'غرفة في كونراد','cn_room','w','pull',2),SH()),
+ (VV('n8/raw/12.mp4',[(.18,6.8)],'دبل تري جبل عمر','dj_room','w','push',3),SH()),
  (VV('n9/raw/05.mp4',[(.95,5.5)],'ممرات دبل تري','dj_corr','g','push',4),SH()),
- (VV('n6/raw/08.mp4',[(3.2,6.92),(12.0,15.38)],'مطاعم سوق الخليل','mall2','w','push',5),SH()),
+ (VV('n6/raw/08.mp4',[(3.2,6.92),(10.35,15.35)],'مطاعم سوق الخليل','mall2','w','push',5),SH()),
  (X(BOOK()),[])],('اكتب لنا','*رقمها'),(2,1.5,'أي إطلالة','تعجبك؟',195,190,1180))
