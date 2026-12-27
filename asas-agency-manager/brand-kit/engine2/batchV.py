@@ -65,19 +65,16 @@ film('103',[X(P(2.7,(KB,.3),'صلاة *وحدة','بكم سنة؟',z1=185,z2=175
  ('أرسلها للي','*بيصلي في الحرم'),cover=(0,1.4,'صلاة وحدة','بـ55 سنة',200,190,1180),blur=(0,4),endd=3.2,
  v4=dict(open='none',txs=['none'],focus={'0':.9},beats=[.92,1.75,4.45,7.05,11.4],fx=[['ris1',.92,.5],['boomdark',.95,.85],['hit',1.75,.7],['count',3.05,1.4,.55,44],['boomcin',4.45,.7],['hit',7.05,.8],['clock',9.2,.5],['clock',9.6,.5,1],['clock',10.0,.5],['clock',10.5,.55,1],['ris2',11.4,.35],['boombig',11.4,.95]]))
 # 100 مزار: ثلاث سحبات سريعة وباص يمر، والمحطات تدق وقت المرور
-n_=len(ST);D_=9.6
-def pas(i):
-    import numpy as np
-    u=np.linspace(0,1,4000);e=np.where(u<.5,2*u*u,1-(-2*u+2)**2/2);v=.25*e+.75*u;return .1+float(np.interp(i/(n_-1),v,u))*(D_-.9)
-A_=2.95
+from road2 import ROAD2,ST2,times
+RT,D_=times();A_=2.95
 film('100',[X(S(.75,(SU,.4,1.28),js="{const w=el(FX,'t','inset:0');const d=el(w,'t','left:0;top:1080px;width:1080px;height:840px;background:linear-gradient(rgba(10,18,48,0),rgba(10,18,48,.74) 45%,rgba(10,18,48,.88))');wordsK(w,1290,160,[['معالم',.1],['مكة',.3,B]],{k:'side'});wordsK(w,1510,160,[['بباص',.95],['واحد؟',1.7,B]],{k:'side'});an.push(t=>{w.style.opacity=1-cl((t-2.75)/.12)})}",room='haram'),mv='push'),
  X(S(.75,('lib/px35170537.mp4',9,1.28),room='cn_street',tr='w'),mv='push'),X(S(.7,(TW,1,1.23),room='cn_street',tr='w'),mv='push'),X(S(.75,('lib/px35189261.mp4',2,1.28),room='cn_street',tr='w'),mv='push'),
- X(S(D_,(TW,3,10.13),js=ROAD(D_),room='cn_street',tr='d',z=(1,1.0)),mv='none'),
+ X(S(D_,('w2/mzbg60.mp4',0,round(D_+.53,2)),js=ROAD2(),room='cn_street',tr='d',z=(1,1.0)),mv='none'),
  X(P(2.4,('lib/px35170537.mp4',12),'الجولة','*5 *ساعات',z1=170,z2=190,room='haram'),'flip',tr='u',mv='push'),
  X(P(3.0,('lib/px35189261.mp4',4),'*45 *ريال','للشخص',z1=210,z2=115,js=CH('أقل من 12 سنة مجاناً',1.3,740),room='haram'),'slam',tr='x',mv='pull'),
- X(P(3.2,(TW,9),'الانطلاق من','*فيرمونت *وأنجم',z1=140,z2=140,js=CH('الحجز من تطبيق مزار',1.2,720),room='cn_street'),'box',tr='w',mv='dr')],
+ X(P(2.8,(TW,9),'الحجز من','*تطبيق *مزار',z1=150,z2=170,room='cn_street'),'box',tr='w',mv='dr')],
  ('أرسلها للي','*أول مرة يزور مكة'),cover=(0,.5,'معالم مكة','بباص واحد',210,170,1180),endd=3.3,
- v4=dict(open='none',txs=['none'],beats=[0.02,15.1],fx=[['boomtight',.03,.7],['bus',2.2,.75]]+[['hit' if k else 'tap',round(A_+pas(i),2),.75 if k else .5] for i,(_,k) in enumerate(ST) if i]+[['boomcin',15.1,.7],['tap',16.25,.6],['tap',19.15,.6]]))
+ v4=dict(open='none',txs=['none'],beats=[0.02]+[round(A_+t,2) for t,x in zip(RT,ST2) if x[1]]+[round(A_+D_+2.55,2)],fx=[['boomtight',.03,.7],['bus',2.1,.75]]+[c for t,x in zip(RT,ST2) for c in ([['shut',round(A_+t,2),.75],['boomtight' if x[1] else 'hit',round(A_+t,2),.8 if x[1] else .7]])]+[['whlow',round(A_+t-.2,2),.32] for t in RT[1:]]+[['bus',round(A_+t+1.2,2),.5] for t,x in zip(RT,ST2) if x[1]][:-1]+[['boomcin',round(A_+D_+2.55,2),.7],['tap',round(A_+D_+3.7,2),.6],['tap',round(A_+D_+6.6,2),.6]]))
 # 123 آخر الممر: لقطة وحدة تتسارع، خطوات، سكتة، ثم الكشف
 film('123',[X(S(6.4,('w2/hk123.mp4',0,6.93),js="sc2(s,-1,R(3.2),1290);{const q=[wordsK(s,1290,175,[['وش',R(.15)],['في',R(.4)],['آخر',R(.65),B]],{k:'blur'}),wordsK(s,1530,190,[['هالممر؟',R(1.05)]],{k:'slam'})];q.forEach(d=>an.push(t=>{d.style.opacity=1-cl((t-R(3.0))/.25)}));const z=wordsK(s,1430,170,[['قرّبنا..',R(4.7)]],{k:'blur'});an.push(t=>{z.style.opacity=1-cl((t-R(5.85))/.12)})}",room='dj_corr'),mv='none'),
  X(S(3.6,('n8/raw/10.mp4',45.6,4.13),js="sc2(s,R(.8),99,1430);wordsK(s,1430,260,[['شوف',R(1.1),B]],{k:'blur'})",room='dj_corr',tr='x'),mv='pull'),
