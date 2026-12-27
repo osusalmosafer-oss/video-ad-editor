@@ -16,6 +16,7 @@ def put(x,at,g=1,pan=0):
     if x.ndim==1:x=np.stack([x*np.cos((pan+1)*np.pi/4),x*np.sin((pan+1)*np.pi/4)],1)*1.2
     p=int(at*SR);o=max(0,-p);x=x[o:];p=max(0,p);n=min(len(x),len(FX)-p)
     if n>0:FX[p:p+n]+=x[:n]*g
+CT=np.zeros_like(FX) # عدّاد الأرقام: لا ينخفض تحت الكلام
 def nz(d):return rg.normal(0,1,int(d*SR)).astype(np.float32)
 def norm(x):return x/np.abs(x).max()
 def sweep(d,f0,fp,f1,w=.9,pk=.5,sharp=2.2): # ضجيج مرشح يتحرك تردده
@@ -44,12 +45,14 @@ def cue(n,t,g=.6,rate=1.,pan=0):
 def heart(t,g=.9):put(sub(.34,82,46,15),t,g);put(sub(.26,72,40,19),t+.23,g*.62)
 def clock(t,g=.6,hi=0):put(click(2900 if hi else 2100,.05,.35),t,g,.2 if hi else -.2);put(thud(190,60),t,g*.35)
 def step(t,g=.6,s=1):put(sweep(.16,900,420,160,1.1,.12,1.2),t,g*.4,.25*s);put(thud(62,34),t,g)
-def count(t,d,g=.45,n=34): # نقرة مع كل قفزة رقم: تبدأ سريعة وتهدأ مع الرقم، ثم ضربة الوصول
-    last=-1
+def count(t,d,g=.6,n=34): # نقرة مع كل قفزة رقم: سريعة أول ثم تهدأ مع الرقم، وترتفع حدتها لين الوصول
+    global FX
+    last=-1;keep=FX;FX=CT
     for k in range(1,n+1):
-        q=t+d*(1-(1-k/n)**(1/3)) if k<n else t+d
-        if q-last<.026:continue
-        last=q;cue('tick',q,g*(.7+.5*k/n),1+.55*k/n,.35*(1 if k%2 else -1));put(click(2400+1500*k/n,.018,.5),q,g*.35)
+        q=t+d*(1-(1-k/n)**(1/3))
+        if q-last<.034:continue
+        last=q;u=k/n;v=g*(.55+.6*u);p=.3*(1 if k%2 else -1);cue('tap',q,v*1.1,1.15+.75*u,p);put(click(1900+1700*u,.03,.45),q,v*.8,p);put(thud(150+90*u,55),q,v*.35)
+    FX=keep
 def bus(t,g=.6): # مرور حافلة من جهة لجهة
     x=sweep(1.5,120,260,90,1.1,.5,1.6)+.5*sweep(1.5,500,1300,350,.9,.5,2.4);put(move(norm(x),-1,1),t,g)
 FN=dict(heart=heart,clock=clock,step=step,count=count,bus=bus)
@@ -94,6 +97,6 @@ for f,a,b,at,*g in C.get('vo',[]):
 bg=amb.track(cuts,rooms,N,.38)*C.get('ambg',1.25)
 e=np.sqrt(np.convolve((S**2).mean(1),np.ones(2400)/2400,'same'));dk=np.convolve(np.clip(e/.12,0,1),np.ones(7200)/7200,'same');bg*=(1-.45*dk)[:,None]
 ev=np.sqrt(np.convolve(VO**2,np.ones(4800)/4800,'same'));dv=np.convolve(np.clip(ev/.05,0,1),np.ones(9600)/9600,'same')[:,None];bg*=1-.62*dv;S=S*(1-.6*dv)+np.tanh(VO*1.15)[:,None]*.62
-A=S*1.3+bg*1.2;k=int(.5*SR);A[-k:]*=np.linspace(1,0,k)[:,None];A[:240]*=np.linspace(0,1,240)[:,None]
+A=S*1.3+CT[:N]*.85+bg*1.2;k=int(.5*SR);A[-k:]*=np.linspace(1,0,k)[:,None];A[:240]*=np.linspace(0,1,240)[:,None]
 A.astype(np.float32).tofile('mix.f32')
 subprocess.run(['ffmpeg','-v','error','-y','-i','v.mp4','-f','f32le','-ar','48000','-ac','2','-i','mix.f32','-map','0:v','-map','1:a','-af','acompressor=threshold=-14dB:ratio=2:attack=12:release=160:makeup=1.55,alimiter=limit=0.8:level=0:attack=2:release=70','-c:v','copy','-c:a','aac','-b:a','256k','-movflags','+faststart','raw.mp4'],check=True)
