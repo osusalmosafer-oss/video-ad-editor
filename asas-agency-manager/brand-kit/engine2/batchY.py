@@ -2,17 +2,20 @@ import sys;sys.path.insert(0,'kit')
 # 129 إلى 132: بصوت المالك من لقطاته المتفرقة، كل فيلم سؤال واحد وعدة فنادق. بلا ترتيب «الأفضل» وبلا سعر (27 ديسمبر 2026)
 exec(open('kit/batchV.py').read().split('HK="""')[0]);import gen;gen.VX=json.load(open('voice/all.json'))
 FIX={'ساعة':'سعة','ساحة':'سعة','مبارك':'بارك','مبارك،':'بارك،','كينك':'كينغ','ورقية':'ورقيّه','فوقه':'فوكو','دبلترية':'دبل تري','سرّة':'أسرّة','أسرسة':'أسرّة','القراند':'القراند','مؤتمرات':'المؤتمرات','مؤتمرات،':'المؤتمرات،','وإطلالت':'وإطلالات','شوف':'شوفوا'}
-def VV(k,ps,name,room,tr,mv,num=None,js='',yy=1235):
+LABEL=1 # 1: اسم المكان فقط إذا ما انذكر في الكلام
+def VV(k,ps,name,room,tr,mv,num=None,js='',yy=1235,keep=''):
     "كلام متزامن: ps مقاطع الكلام المأخوذة، name اسم المكان على الشاشة"
     vo=(k,ps[0][0],ps[-1][1]);PCS[vo]=ps
     j=f"chip(s,{yy},'{name}',R(.18),99,{{w:{max(420,len(name)*37+110)},h:108,z:60,blue:1}});"+js
-    if num:j=f"topS(s,R(-.2),99);bigN(s,170,'{num}',R(.1),99,320,B);"+j
+    j=(f"chip(s,{yy},'{name}',R(.18),99,{{w:{max(420,len(name)*37+110)},h:108,z:60,blue:1}});" if LABEL else '')+keep
     return X(V_(vo,room=room,tr=tr,js=j),mv=mv)
 def D(s):return s['d'] or tight(s['vo'])[1]+s['gap']
 def G(n,sc,end,cover,blur=(),beats=()):
+    "صوت المالك يبدأ الفيلم (ملاحظته 27 ديسمبر): لا مؤثر في أول 1.2 ثانية، وباقي المؤثرات أهدى"
     t=0;o=[];L=[]
     for s,q in sc:
         o+=[[c[0],round(t+c[1],2)]+list(c[2:]) for c in q];L.append(s);t+=D(s) if not s.get('_in') else s['d']
+    if L[0]['vo']:o=[[c[0],c[1]]+([round(c[2]*.55,2)] if len(c)>2 else [.35])+c[3:] for c in o if c[1]>1.2]
     film(n,L,end,cover=cover,blur=blur,fix=FIX,v4=dict(open='none',txs=['none'],beats=list(beats),fx=o))
 WK=lambda y,z,ws,k='slam':f"wordsK(s,{y},{z},{json.dumps(ws,ensure_ascii=False)}.map(w=>[w[0],R(w[1]),w[2]?B:undefined]),{{k:'{k}'}});"
 DK=lambda a=850:f"{{const d=el(s,'t','left:0;top:{a}px;width:1080px;height:{1920-a}px;background:linear-gradient(rgba(10,18,48,0),rgba(10,18,48,.72) 38%,rgba(10,18,48,.86))');s.prepend(d)}}"
@@ -20,7 +23,7 @@ def HKV(vo,shots,js,room,trs):
     "هوك: كلامه على عدة لقطات سريعة"
     PCS[vo]=[(vo[1],vo[2])];d=round((vo[2]-vo[1]+.06)/len(shots),2);o=[]
     for i,(f,a) in enumerate(shots):
-        s=S(d,(f,a,round(d+.53,2)),room=room,tr=trs[i],js=js if i==0 else '',z=(1,1.0),vo=vo if i==0 else None,cap=False)
+        s=S(d,(f,a,round(d+.53,2)),room=room,tr=trs[i],js='',z=(1,1.0),vo=vo if i==0 else None)
         o.append(X(s,mv='push'))
     return o
 FXT=lambda t,k:f"{{const w=el(FX,'t','inset:0');{k};an.push(t=>{{w.style.opacity=1-cl((t-{t})/.12)}})}}"
@@ -46,19 +49,19 @@ G('130',[(H[0],[['boomcin',.12,.75]]),(H[1],[['whairy',0,.3]]),
 Hx="{const w=el(FX,'t','inset:0');"+GR+";wordsK(w,1180,250,[['كم',.02],['أنتم؟',.22,B]],{k:'slam'});an.push(t=>{w.style.opacity=1-cl((t-1.0)/.12)})}"
 def NM(k,ps,n,u,name,room,tr,mv,js=''):
     return (VV(k,ps,name,room,tr,mv,n,js=js+f"hd(s,560,84,[['{u}',R(.45)]],99);"),[['swup',0,.4],['hit',.12,.9],['keys',.5,.35]])
-G('131',[(X(S(1.1,('dl/raw/16.mp4',2,1.63),js=Hx,room='dl_room',z=(1,1.0)),mv='punch'),[['boomtight',.04,.9],['hit',.24,.8]]),
+G('131',[
  NM('vo/raw/29.mp4',[(1.88,5.93),(13.55,15.6)],2,'شخصين','فوكو مكة','vo_room','u','push'),
  NM('dl/raw/27.mp4',[(3.88,7.28)],3,'أشخاص','دبل تري العزيزية','dl_room','u','push'),
  NM('dl/raw/24.mp4',[(2.2,5.7)],4,'أشخاص','دبل تري العزيزية','dl_room','u','pull'),
  NM('vo/raw/27.mp4',[(1.8,7.65),(9.95,15.02),(17.4,20.85)],7,'أشخاص','فوكو مكة','vo_room','u','push'),
- (X(BOOK()),[])],('أرسل لنا','*كم *شخص'),(4,2.5,'كم أنتم؟','غرفة لشخصين إلى 7',200,108,1180))
+ (X(BOOK()),[])],('أرسل لنا','*كم *شخص'),(3,2.5,'كم أنتم؟','غرفة لشخصين إلى 7',200,108,1180))
 # 132 أي إطلالة؟
 Hy="{const w=el(FX,'t','inset:0');"+GR.replace('900px','1000px')+";wordsK(w,1290,170,[['أي',.05],['إطلالة',.25,B]],{k:'rise'});wordsK(w,1510,150,[['تعجبك؟',.6]],{k:'rise'});an.push(t=>{w.style.opacity=1-cl((t-1.35)/.12)})}"
 SH=lambda t0=.05:[['shut',t0,.6],['tog',.2,.4]]
-G('132',[(X(S(1.45,('n8/raw/10.mp4',45.6,1.98),js=Hy,room='dj_corr',z=(1,1.0)),mv='push'),[['shut',.06,.9],['shut',.62,.6]]),
+G('132',[
  (VV('hc/raw/06.mp4',[(1.15,4.57)],'غرفة في هيلتون المؤتمرات','hc_room','k','push',1),SH()),
  (VV('n4/raw/16.mp4',[(.08,4.64)],'غرفة في كونراد','cn_room','w','pull',2),SH()),
  (VV('n8/raw/12.mp4',[(.18,5.33)],'دبل تري جبل عمر','dj_room','w','push',3),SH()),
  (VV('n9/raw/05.mp4',[(.95,5.5)],'ممرات دبل تري','dj_corr','g','push',4),SH()),
  (VV('n6/raw/08.mp4',[(3.2,6.92),(12.0,15.38)],'مطاعم سوق الخليل','mall2','w','push',5),SH()),
- (X(BOOK()),[])],('اكتب لنا','*رقمها'),(3,1.5,'أي إطلالة','تعجبك؟',195,190,1180))
+ (X(BOOK()),[])],('اكتب لنا','*رقمها'),(2,1.5,'أي إطلالة','تعجبك؟',195,190,1180))

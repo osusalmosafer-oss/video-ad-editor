@@ -124,6 +124,8 @@ def film(f,sc,end=('أرسل *لنا','تاريخ وصولك'),big=(),foley=(),c
         js+=f"end(S[{n}],{e},{J(E1)},{J(E2)});\n"
         hits+=[round(e+.2,2),round(e+1.9,2)]
     H,two,F=json.load(open(B+'kit/ov2.json'));F=F.replace("else if(ed&&ki=='v')","else if(ed&&'wuxdsigfpk'.includes(ki)){const p=inn?(t-T[i]+TR)/(2*TR):(t-T[i+1]+TR)/(2*TR);d.style.transform='';if(ki=='x'||ki=='k'){if(t<T[i]||t>=T[i+1])d.style.visibility='hidden'}else d.style.opacity=inn?cl((p-.55)/.25):1-cl((p-.12)/.25)}else if(ed&&ki=='v')");two=two.replace('words(s,o.y||1330,o.z1||140,l1)','wordsK(s,o.y||1330,o.z1||140,l1,o)').replace('words(s,(o.y||1330)+(o.d||205),o.z2||120,l2)','wordsK(s,(o.y||1330)+(o.d||205),o.z2||120,l2,o)')+open(B+'kit/ovx.js').read();open(d+'ov.html','w').write(H+two+js+F)
+    if v4 is not None and v4.get('light',1):
+        _h=open(d+'ov.html').read();_h=re.sub(r'rgba\(10,18,48,(\.\d+)\)',lambda m:'rgba(10,18,48,%.2f)'%(float(m[1])*v4.get('lite',.42)),_h);open(d+'ov.html','w').write(_h)
     json.dump(dict(D=T[-1],cuts=T,hits=sorted(hits),big=list(big),foley=[list(x) for x in foley],vo=vo,amb=[],rooms=[s['room'] for s in sc]+([] if BK else ['dl_room']),tr=['h']+[s['tr'] for s in sc[1:]]+['h'],bk=bool(BK),hq=1,ambg=ambg,**(v4 or {}),v4=1 if v4 is not None else 0),open(d+'conf.json','w'),ensure_ascii=False)
     names=[f'c{i}' for i in range(n)];open(d+'cfg.py','w').write('S='+repr([(f'cl/c{i}.mp4',0,1,s['g'],*s['z']) for i,s in enumerate(sc)]+([] if BK else [('cl/end.png',0,0,'e',1.0,1.08)]))+'\nSTB={};TGT={};BLUR=();PH=[];PHT=(99,99);MV='+repr({i:s['mv'] for i,s in enumerate(sc) if s.get('mv')})+'\n')
     SY=[]
