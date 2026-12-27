@@ -19,13 +19,6 @@ def BIG(to,unit,note,lbl):
 words(s,1190,130,[['{unit}',R(1.3),B]]);words(s,1390,80,{json.dumps([[w,0] for w in note.split()],ensure_ascii=False)}.map((w,i)=>[w[0],R(1.5)+i*.12]))"""
 KB='real/px/40124009.mp4';TW='real/px/35189268.mp4';NT='nc/raw/50.mp4';SU='lib/px36503838.mp4'
 DZ='lib/out/doubletree-aziziyah-street.mp4'
-# 110
-film('110',[P(2.6,('w2/con2.mp4',0),'*كونراد','ولا فوكو؟',z1=200,z2=165,room='cn_street'),
- P(2.9,('cn/raw/04.mp4',3.6),'الأقرب؟','*كونراد',z1=150,z2=190,js=CH('3 دقايق و40 ثانية',1.0,660),room='cn_street',tr='z'),
- P(2.9,('vo/raw/46.mp4',12.3),'ما تبغى *تمشي؟','فوكو، وباصه *مجاني',z1=140,z2=124,js=CH('أو 19 دقيقة مشي',1.0,560),room='vo_street',tr='h'),
- P(2.9,('n3/raw/12.mp4',26.6),'لشخصين؟','*كونراد',z1=150,z2=190,room='dj_room',tr='z'),
- P(2.9,('vo/raw/26.mp4',21.3),'لين *7 أشخاص؟','*فوكو',z1=135,z2=190,room='dl_room',tr='h')],
- ('كونراد ولا فوكو؟','*اكتب *اختيارك'),cover=(1,1.5,'كونراد','ولا فوكو؟',220,190,1180))
 # 111
 film('111',[P(2.4,('na/raw/13.mp4',37.6),'اختر *سريرك','الليلة',z1=165,z2=190,room='dj_room'),
  P(2.7,('w2/king.mp4',0),'*كينغ','فوكو مكة',n='1',z1=210,z2=140,room='dl_room'),
