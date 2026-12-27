@@ -25,13 +25,16 @@ G('133',[
  (VV(R_(77),[(.3,7.8)],'مجمع تجاري','cn_street','w','none',js=NP(3,.15)),[['boomtight',.15,.8]]),
  (VV(R_(73),[(2.0,6.32)],'سعر اقتصادي','cn_street','w','none',js=NP(4,.15)),[['boomtight',.15,.8]]),
  (X(BOOK((R_(102),2.12,7.6))),[])],
- ('ريان *الجوار','أرسل لنا تاريخك'),(0,1.2,'ريان الجوار','4 أشياء تميّزه',185,150,1180))
+ ('ريان *الجوار','أرسل لنا تاريخك'),(0,1.2,'ريان الجوار','4 أشياء تميّزه',185,150,1180),blur=(0,1,2,3,4))
 # 134 كم تمشي من ريان الجوار للحرم؟ 11:45 عند الفندق، والملف 11:58 عند بداية الساحات = 13 دقيقة، والرجعة 13 كذلك
 RB=(R_(86),2.12,7.6)
 MAPK=lambda t,a:CHZ(t,a,max(420,len(t)*36+120))
 TM="{const w=el(s,'t','left:290px;top:330px;width:500px;height:170px;border-radius:50px;background:#fff;box-shadow:0 18px 50px rgba(5,10,35,.35);text-align:center;font-size:100px;line-height:160px;font-weight:900;color:#2884FF','13 دقيقة');an.push(t=>{const u=t-R(1.7);w.style.opacity=u<0?0:cl(u/.15)})}"
-G('134',[(VV(R_(k),[p],'','cn_street',tr,'none',keep=kp),[]) for k,p,tr,kp in ((17,(2.6,9.65),'h',''),(19,(14.95,18.8),'f',''),('08',(.85,12.62),'f',''),(12,(.65,7.6),'f',''),(10,(4.2,6.72),'f',''),('01',(4.6,8.1),'f',TM))]+[(EB(BOOK()),[])],
- ('جربت *الطريق؟','اكتب لنا'),(0,4.5,'كم دقيقة؟','من ريان الجوار للحرم',190,108,1180))
+_f0=dict(FIX);FIX.update({'غير':'غير','11':'11:45','.45':'','45':'','عشرة':'10','ماشي':'مشي','الان':'الآن'})
+G('134',[(VV(R_(k),[p],'','cn_street',tr,'none'),[]) for k,p,tr in ((17,(2.6,9.65),'h'),(19,(14.95,18.8),'f'),('08',(.85,12.62),'f'),(12,(.65,8.85),'f'),(10,(4.2,10.6),'f'))]+
+ [(X(P(2.6,(R_(62),.4),'*13 *دقيقة','من ريان الجوار',room='haram',z1=185,z2=130),'slam',mv='none',tr='f'),[['hit',.15,.6]]),(EB(BOOK()),[])],
+ ('جربت *الطريق؟','اكتب لنا'),(0,4.5,'كم دقيقة؟','من ريان الجوار للحرم',190,108,1180),blur=(0,1,2,3,4))
+FIX.clear();FIX.update(_f0)
 # 135 خارج من باب الصفا
 AR=lambda x,a,fl:f"""{{const d=el(s,'t','left:{x}px;top:560px;width:380px;height:380px','<svg viewBox="0 0 100 100" width="380" height="380" style="transform:scaleX({fl})"><circle cx="50" cy="50" r="48" fill="#2884FF"/><path d="M68 50H30M48 30L28 50L48 70" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>');an.push(t=>{{const u=t-R({a});d.style.opacity=u<0?0:cl(u/.08);d.style.transform='translateX('+({-fl if 0 else 1}*(Math.sin(Math.max(0,u)*7)*{-16 if fl>0 else 16}))+'px) scale('+(u<0?1.5:1+.5*Math.exp(-u*9))+')'}})}}"""
 G('135',[
