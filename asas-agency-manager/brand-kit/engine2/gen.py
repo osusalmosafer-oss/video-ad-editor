@@ -109,7 +109,7 @@ def film(f,sc,end=('أرسل *لنا','تاريخ وصولك'),big=(),foley=(),c
             if not l2:o['y']=1430
             if s['y']:o['y']=s['y']
             if l2:hits.append(l2[0][1])
-            js+=f"two(S[{i}],{a-.25 if i else -1},99,{J(l1)},{J(l2)},{J(o)});\n"
+            js+=f"two(S[{i}],{a-.25 if i else -1},999,{J(l1)},{J(l2)},{J(o)});\n"
         if s['js']:js+='{const s=S[%d],R=x=>%s+x;%s}\n'%(i,a,s['js'])
         hits+=[round(a+h,2) for h in s['hits']]
     caps=[(l,min(e,caps[q+1][0][0][1]) if q+1<len(caps) else e) for q,(l,e) in enumerate(caps)] # clamp
