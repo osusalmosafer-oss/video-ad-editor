@@ -14,7 +14,7 @@ def V_(vo,**k):
 BKG=('vo/raw/47.mp4',3.2,8.75);PCS[BKG]=[(3.2,4.98),(6.45,8.75)]      # وللحجز في فنادق مكة، الرابط في البايو
 BKV=('vo/raw/47.mp4',3.21,8.75);PCS[BKV]=[(3.21,8.75)]                 # وللحجز في فندق فوكو أو غيره من فنادق مكة...
 import wave as _w
-VIS={'bk/gen.wav':('real/px/35019531.mp4',2.0,'cn_street'),'bk/cn.wav':('n3/raw/16.mp4',17.35,'cn_room'),'bk/dl.wav':('dl/raw/27.mp4',2.6,'dl_room'),'bk/dj.wav':('n9/raw/08.mp4',12.45,'dj_room')}
+VIS={'bk/rj.wav':('rj/raw/41.mp4',.2,'cn_street'),'bk/gen.wav':('real/px/35019531.mp4',2.0,'cn_street'),'bk/cn.wav':('n3/raw/16.mp4',17.35,'cn_room'),'bk/dl.wav':('dl/raw/27.mp4',2.6,'dl_room'),'bk/dj.wav':('n9/raw/08.mp4',12.45,'dj_room')}
 def BKN(k): # ختام داخل غرفة الفندق نفسه وباسمه
     f=f'bk/{k}.wav';D=_w.open(B+f).getnframes()/48000;vo=(f,0,round(D,3));PCS[vo]=[(0,round(D,3))];return BOOK(vo)
 def BOOK(vo=None):

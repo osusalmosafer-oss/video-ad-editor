@@ -20,6 +20,8 @@ def soft(k,ps,room=.32):
     e=j
     while e<m and e-j<int(room*100) and r[e]<=th*1.3:e+=1
     s=int(a*100);q=s
+    if (k,a) in globals().get('CAPST',()):q=0;s=0 if False else s
+    if q==0:q=s;th=-1
     while q>1 and s-q<14 and r[q-1]<=th:q-=1
     P=[list(p) for p in ps];P[0][0]=round(q/100,2);P[-1][1]=round(max(b,e/100-.02),2);return [tuple(p) for p in P]
 LABEL=1 # 1: اسم المكان فقط إذا ما انذكر في الكلام
@@ -53,10 +55,11 @@ def HKV(vo,shots,js,room,trs):
     return o
 FXT=lambda t,k:f"{{const w=el(FX,'t','inset:0');{k};an.push(t=>{{w.style.opacity=1-cl((t-{t})/.12)}})}}"
 GR="const d=el(w,'t','left:0;top:900px;width:1080px;height:1020px;background:linear-gradient(rgba(10,18,48,0),rgba(10,18,48,.74) 45%,rgba(10,18,48,.88))')"
+gen.VX['n3/raw/15.mp4'][0]['w'][0]=['تخيل',1.56,2.1];CAPST={('n3/raw/15.mp4',1.56)} # يبدأ من كلمة «تخيل» نفسها: قبلها تكة ونفخة وواو منفصلة (المالك، 28 ديسمبر)
 # 129 أصغر غرفة: كل فندق لقطة واحدة متصلة بجملته كاملة
 def ONE(k,a,b,name,room,tr='f'):return (VV(k,[(a,b)],name,room,tr,'none'),[])
-G('129',[ONE('n3/raw/15.mp4',1.02,14.1,'كونراد جبل عمر','cn_room','h'),ONE('hc/raw/03.mp4',8.0,17.3,'هيلتون المؤتمرات','hc_room'),ONE('na/raw/11.mp4',.34,9.55,'دبل تري جبل عمر','dj_room'),
- (X(BOOK()),[])],('أي وحدة','*تختار؟'),(0,4.5,'أصغر غرفة','في 3 فنادق بجبل عمر',185,104,1180))
+G('129',[ONE('n3/raw/15.mp4',1.56,14.1,'كونراد جبل عمر','cn_room','h'),ONE('hc/raw/03.mp4',8.0,17.3,'هيلتون المؤتمرات','hc_room'),ONE('na/raw/11.mp4',.34,9.55,'دبل تري جبل عمر','dj_room'),
+ (X(BOOK()),[])],('أي وحدة','*تختار؟'),(0,3.75,'أصغر غرفة','في 3 فنادق بجبل عمر',185,104,1180))
 # 130 أكبر وحدة
 G('130',[ONE('hc/raw/09.mp4',.37,12.55,'هيلتون المؤتمرات','hc_suite','h'),ONE('hc/raw/09.mp4',17.78,20.9,'هيلتون المؤتمرات','hc_suite'),
  ONE('n4/raw/06.mp4',8.68,13.5,'كونراد جبل عمر','cn_suite'),ONE('n4/raw/06.mp4',32.3,37.28,'كونراد جبل عمر','cn_suite'),ONE('n4/raw/06.mp4',79.8,83.6,'كونراد جبل عمر','cn_suite'),

@@ -32,7 +32,7 @@ MAPK=lambda t,a:CHZ(t,a,max(420,len(t)*36+120))
 TM="{const w=el(s,'t','left:290px;top:330px;width:500px;height:170px;border-radius:50px;background:#fff;box-shadow:0 18px 50px rgba(5,10,35,.35);text-align:center;font-size:100px;line-height:160px;font-weight:900;color:#2884FF','13 دقيقة');an.push(t=>{const u=t-R(1.7);w.style.opacity=u<0?0:cl(u/.15)})}"
 _f0=dict(FIX);FIX.update({'غير':'غير','11':'11:45','.45':'','45':'','عشرة':'10','ماشي':'مشي','الان':'الآن'})
 G('134',[(VV(R_(k),[p],'','cn_street',tr,'none'),[]) for k,p,tr in ((17,(2.6,9.65),'h'),(19,(14.95,18.8),'f'),(12,(.65,8.85),'f'),('08',(.85,12.62),'f'),(10,(4.2,10.6),'f'))]+
- [(X(P(2.6,(R_(62),.4),'*13 *دقيقة','من ريان الجوار',room='haram',z1=185,z2=130),'slam',mv='none',tr='f'),[['hit',.15,.6]]),(EB(BOOK()),[])],
+ [(X(P(2.6,(R_(62),.4),'*13 *دقيقة','من ريان الجوار',room='haram',z1=185,z2=130),'slam',mv='none',tr='f'),[['hit',.15,.6]]),(EB(gen.BKN('rj') if hasattr(gen,'BKN') else BKN('rj')),[])],
  ('جربت *الطريق؟','اكتب لنا'),(0,4.5,'كم دقيقة؟','من ريان الجوار للحرم',190,108,1180),blur=(0,1,2,3,4))
 _c=json.load(open('f134/conf.json'));_c['nat']=1;json.dump(_c,open('f134/conf.json','w'),ensure_ascii=False) # المالك، 28 ديسمبر: صوت الشارع الأصلي كما سُجّل، بلا عزل
 FIX.clear();FIX.update(_f0)
