@@ -23,11 +23,16 @@ def soft(k,ps,room=.32):
     while q>1 and s-q<14 and r[q-1]<=th:q-=1
     P=[list(p) for p in ps];P[0][0]=round(q/100,2);P[-1][1]=round(max(b,e/100-.02),2);return [tuple(p) for p in P]
 LABEL=1 # 1: اسم المكان فقط إذا ما انذكر في الكلام
+_LN=[None]
+def NAMEP(name,num,yy):
+    "اسم الفندق فوق بجانب الشعار (المالك، 28 ديسمبر: تحت كان يغطي الأسرّة). يدخل بحركة عند كل فندق جديد فقط"
+    if num:w=max(420,len(name)*37+110);return f"chip(s,{yy},'{name}',R(.18),99,{{w:{w},h:108,z:60,blue:1}});"
+    w=max(420,len(name)*35+110);a='.18' if _LN[0]!=name else '-1';_LN[0]=name
+    return f"chip(s,196,'{name}',R({a}),99,{{w:{w},h:108,z:60,blue:1,dx:{round(298-w/2)}}});"
 def VV(k,ps,name,room,tr,mv,num=None,js='',yy=1235,keep=''):
     "كلام متزامن: ps مقاطع الكلام المأخوذة، name اسم المكان على الشاشة"
     ps=soft(k,ps);vo=(k,ps[0][0],ps[-1][1]);PCS[vo]=ps
-    j=f"chip(s,{yy},'{name}',R(.18),99,{{w:{max(420,len(name)*37+110)},h:108,z:60,blue:1}});"+js
-    j=(f"chip(s,{yy},'{name}',R(.18),99,{{w:{max(420,len(name)*37+110)},h:108,z:60,blue:1}});" if LABEL else '')+keep
+    j=(NAMEP(name,num,yy) if LABEL else '')+keep
     return X(V_(vo,room=room,tr=tr,js=j),mv=mv)
 def D(s):return s['d'] or tight(s['vo'])[1]+s['gap']
 def G(n,sc,end,cover,blur=(),beats=()):
