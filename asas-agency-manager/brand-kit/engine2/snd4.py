@@ -86,8 +86,14 @@ for kd in set(map(kind,rooms)):
     for c in(0,1):wet[:,c]+=fftconvolve(FX[:,c]*m,ir[:,c])[:len(FX)]*g*2.0
 S=(FX+wet)[:N];VO=np.zeros(N,np.float32)
 OUTV=re.compile(r'(rj/raw/(0|1[0-9]\.|6[49]|7[03-8]|8[07])|n7/raw/|n8/raw/0|vo/raw/(4[5-9]|5)|n3/raw/01|dl/raw/01|n5/raw/01|n6/raw/15|cn/raw/0[1-6])')
+NAT=np.zeros((N,2),np.float32);NM=np.zeros(N,np.float32) # nat: صوت التصوير الأصلي بشارعه (ستيريو، بلا عزل)
 for f,a,b,at,*g in C.get('vo',[]):
     HP,NR=85,9;src='../'+f
+    if C.get('nat') and f.startswith('rj/raw/'):
+        i=int(np.searchsorted(cuts,at+.02,'right'))-1;st=max(0,cuts[i]-.1);ss=a-(at-st);lead=max(0,-ss);ss=max(0,ss);dur=cuts[i+1]-st+.14-lead
+        x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',f'{ss:.3f}','-t',f'{dur:.3f}','-i',src,'-vn','-ac','2','-ar','48000','-af','highpass=f=105,equalizer=f=260:t=q:w=1:g=-2,equalizer=f=3400:t=q:w=.9:g=5,treble=g=5:f=7000,acompressor=threshold=-20dB:ratio=2:attack=8:release=180','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2).copy()
+        r=np.sqrt(np.convolve((x**2).mean(1),np.ones(9600)/9600,'same'));x*=.15/np.percentile(r,80);k=int(.22*SR);x[:k]*=np.sin(np.linspace(0,np.pi/2,k))[:,None];x[-k:]*=np.cos(np.linspace(0,np.pi/2,k))[:,None]
+        p=int((st+lead)*SR);n=min(len(x),N-p);NAT[p:p+n]+=x[:n];NM[p:p+n]=1;continue
     if OUTV.search(f): # كلام في الشارع: يُفصل الصوت عن ضجيج الشارع والهواء
         nm=f.replace('/','_').rsplit('.',1)[0]+'.wav';src='../dn/out/'+nm;NR=4
         if not os.path.exists(src):
@@ -96,7 +102,7 @@ for f,a,b,at,*g in C.get('vo',[]):
     r=np.sqrt(np.convolve(x**2,np.ones(9600)/9600,'same'));x*=.15/np.percentile(r,80);k=int(.04*SR);x[:k]*=np.linspace(0,1,k);k=int(.16*SR);x[-k:]*=np.cos(np.linspace(0,np.pi/2,k))**1.5;p=int(at*SR);n=min(len(x),N-p);VO[p:p+n]+=x[:n]*(g[0] if g else 1)
 bg=amb.track(cuts,rooms,N,.38)*C.get('ambg',1.25)
 e=np.sqrt(np.convolve((S**2).mean(1),np.ones(2400)/2400,'same'));dk=np.convolve(np.clip(e/.12,0,1),np.ones(7200)/7200,'same');bg*=(1-.45*dk)[:,None]
-ev=np.sqrt(np.convolve(VO**2,np.ones(4800)/4800,'same'));dv=np.convolve(np.clip(ev/.05,0,1),np.ones(9600)/9600,'same')[:,None];bg*=1-.62*dv;S=S*(1-.6*dv)+np.tanh(VO*1.15)[:,None]*.62
+ev=np.sqrt(np.convolve(VO**2,np.ones(4800)/4800,'same'));dv=np.convolve(np.clip(ev/.05,0,1),np.ones(9600)/9600,'same')[:,None];bg*=1-.62*dv;bg*=(1-.85*np.convolve(NM,np.ones(9600)/9600,'same'))[:,None];S=S*(1-.6*dv)+np.tanh(VO*1.15)[:,None]*.62+np.tanh(NAT*1.15)*.62
 A=S*1.3+CT[:N]*.85+bg*1.2;k=int(.5*SR);A[-k:]*=np.linspace(1,0,k)[:,None];A[:240]*=np.linspace(0,1,240)[:,None]
 A.astype(np.float32).tofile('mix.f32')
 subprocess.run(['ffmpeg','-v','error','-y','-i','v.mp4','-f','f32le','-ar','48000','-ac','2','-i','mix.f32','-map','0:v','-map','1:a','-af','acompressor=threshold=-14dB:ratio=2:attack=12:release=160:makeup=1.55,alimiter=limit=0.8:level=0:attack=2:release=70','-c:v','copy','-c:a','aac','-b:a','256k','-movflags','+faststart','raw.mp4'],check=True)
