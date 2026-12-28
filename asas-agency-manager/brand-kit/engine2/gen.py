@@ -14,12 +14,12 @@ def V_(vo,**k):
 BKG=('vo/raw/47.mp4',3.2,8.75);PCS[BKG]=[(3.2,4.98),(6.45,8.75)]      # وللحجز في فنادق مكة، الرابط في البايو
 BKV=('vo/raw/47.mp4',3.21,8.75);PCS[BKV]=[(3.21,8.75)]                 # وللحجز في فندق فوكو أو غيره من فنادق مكة...
 import wave as _w
-VIS={'bk/rj.wav':('rj/raw/41.mp4',.2,'cn_street'),'bk/gen.wav':('real/px/35019531.mp4',2.0,'cn_street'),'bk/cn.wav':('n3/raw/16.mp4',17.35,'cn_room'),'bk/dl.wav':('dl/raw/27.mp4',2.6,'dl_room'),'bk/dj.wav':('n9/raw/08.mp4',12.45,'dj_room')}
+VIS={'bk/rj.wav':('rj/raw/41.mp4',.2,'cn_street'),'bk/gen.wav':('real/px/35019531.mp4',2.0,'cn_street'),'bk/gen2.wav':('real/px/35019531.mp4',2.0,'cn_street'),'bk/cn.wav':('n3/raw/16.mp4',17.35,'cn_room'),'bk/dl.wav':('dl/raw/27.mp4',2.6,'dl_room'),'bk/dj.wav':('n9/raw/08.mp4',12.45,'dj_room')}
 def BKN(k): # ختام داخل غرفة الفندق نفسه وباسمه
     f=f'bk/{k}.wav';D=_w.open(B+f).getnframes()/48000;vo=(f,0,round(D,3));PCS[vo]=[(0,round(D,3))];return BOOK(vo)
 def BOOK(vo=None):
     "بلا اسم فندق: تسجيل المالك النظيف المتصل من دروس الحرمين (bk/gen.wav). القديم vo/raw/47 ملصوق من جملتين ومصور في الشارع (ملاحظة المالك 27 ديسمبر)"
-    if vo is None:vo=('bk/gen.wav',0,4.25);PCS[vo]=[(0,4.25)]
+    if vo is None:vo=('bk/gen2.wav',0,3.38);PCS[vo]=[(0,3.38)] # بلا فراغات داخل الجملة (المالك، 28 ديسمبر)
     if vo[0] in VIS:
         f,a,rm=VIS[vo[0]];s=dict(V_(vo,room=rm,tr='h',js='book(s,R(0))',hits=[.12,.7],gap=.45),bk=True);s['vis']=(f,a);return s
     return dict(V_(vo,room='crowd',tr='h',js='book(s,R(0))',hits=[.12,.7],gap=.45),bk=True)
