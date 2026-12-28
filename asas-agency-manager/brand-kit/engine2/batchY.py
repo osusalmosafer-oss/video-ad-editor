@@ -74,12 +74,22 @@ for q in gen.VX['n4/raw/06.mp4']:
         if w[0]=='على' and w[1]==55.18:w[1]=56.14
         if w[0]=='على' and w[1]==21.66:w[1]=22.0
 gen.VX['na/raw/16.mp4'][0]['w']=[[w[0],5.33,w[2]] if w[1]==4.62 else w for w in gen.VX['na/raw/16.mp4'][0]['w']]
+CAPEND[('n4/raw/06.mp4',69.95)]=69.95
+for k_,t0,t1,nw in(('hc/raw/09.mp4',22.35,22.8,None),('n4/raw/06.mp4',67.19,67.45,None),('hc/raw/09.mp4',23.77,23.77,'الثانية،'),('n4/raw/06.mp4',31.1,31.3,None),('n4/raw/06.mp4',52.08,52.62,None),('n4/raw/06.mp4',53.56,53.56,'للغرفة،')):
+    for q in gen.VX[k_]:
+        for w in q['w']:
+            if w[1]==t0:w[1]=t1;w[0]=nw or w[0]
 H,C,DT='هيلتون المؤتمرات','كونراد جبل عمر','دبل تري جبل عمر'
-G('130',[ONE('hc/raw/09.mp4',.99,20.9,H,'hc_suite','h'),ONE('hc/raw/09.mp4',26.1,31.4,H,'hc_suite'),ONE('hc/raw/09.mp4',33.75,39.2,H,'hc_suite'),
- ONE('n4/raw/06.mp4',8.68,13.5,C,'cn_suite'),ONE('n4/raw/06.mp4',17.95,21.62,C,'cn_suite'),ONE('n4/raw/06.mp4',67.4,74.0,C,'cn_suite'),ONE('n4/raw/06.mp4',78.9,86.75,C,'cn_suite'),ONE('n4/raw/06.mp4',54.25,57.5,C,'cn_suite'),
- (X(S(2.3,('n4/raw/06.mp4',60.0,2.83),js=NAMEP(C,None,0),room='cn_suite',tr='f',z=(1,1.0)),mv='none'),[]),ONE('n4/raw/06.mp4',45.85,48.5,C,'cn_suite'),
+def DUB(k,a,b,vf,vs,d,name,room,tr='f'): # صوت المالك من موضع على لقطة ثانية لنفس المكان (أجازه المالك 28 ديسمبر لتسلسل المكان)
+    s=VV(k,[(a,b)],name,room,tr,'none');s['vis']=(vf,vs);s['d']=d;return (s,[])
+CR='n4/raw/06.mp4'
+# التسلسل كأن العميل يمشي: الصالة وركنها، طاولة الأكل والمطبخ، الشباك، نطلع من باب الصالة، دورة المياه، غرفة النوم. لا رجوع للصالة من بابها
+G('130',[ONE('hc/raw/09.mp4',.99,20.9,H,'hc_suite','h'),ONE('hc/raw/09.mp4',22.75,31.4,H,'hc_suite'),ONE('hc/raw/09.mp4',33.75,39.2,H,'hc_suite'),
+ ONE(CR,8.68,13.5,C,'cn_suite'),DUB(CR,67.4,69.95,CR,88.3,2.67,C,'cn_suite'),ONE(CR,78.9,86.75,C,'cn_suite'),ONE(CR,17.95,21.62,C,'cn_suite'),
+ DUB(CR,29.15,31.1,CR,27.0,4.45,C,'cn_suite'),ONE(CR,45.4,48.5,C,'cn_suite'),ONE(CR,52.6,57.5,C,'cn_suite'),
+ (X(S(2.3,(CR,60.0,2.83),js=NAMEP(C,None,0),room='cn_suite',tr='f',z=(1,1.0)),mv='none'),[]),
  ONE('na/raw/16.mp4',5.33,22.1,DT,'dj_room'),
- (X(BOOK()),[])],('كم *أنتم؟','نرشح لك الجناح'),(5,4.6,'أكبر جناح','في 3 فنادق بجبل عمر',190,104,1130))
+ (X(BOOK()),[])],('كم *أنتم؟','نرشح لك الجناح'),(4,1.9,'أكبر جناح','في 3 فنادق بجبل عمر',190,104,1130))
 # 131 كم أنتم؟ رقم كبير لكل غرفة
 Hx="{const w=el(FX,'t','inset:0');"+GR+";wordsK(w,1180,250,[['كم',.02],['أنتم؟',.22,B]],{k:'slam'});an.push(t=>{w.style.opacity=1-cl((t-1.0)/.12)})}"
 def NM(k,ps,n,u,name,room,tr,mv,js=''):
