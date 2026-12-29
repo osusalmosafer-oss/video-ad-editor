@@ -5,12 +5,12 @@ import json;Y0=1180;_m=open('kit/batchMZ2.py').read();exec(_m[_m.index('def FIT2
 TS="{const d=el(s,'t','left:0;top:0;width:1080px;height:1040px;background:linear-gradient(rgba(10,18,48,.62),rgba(10,18,48,.5) 65%,rgba(10,18,48,0))');s.prepend(d)}"
 def C(d,src,l1,l2,wt,en,tx='slam',mv='push',tr='w',room='haram',z1=150,z2=160,js='',fx=(),top=0):return dict(top=top,s=X(P(d,src,l1,l2,z1=z1,z2=z2,room=room,wt=list(wt),tr=tr,js=(TS if top else '')+js),tx,mv=mv),en=en,fx=fx)
 def MK(n,sc,end,ende,cover,vo,blur=()):
-    t=0;EL=[];o=[];Q=[]
+    t=0;EL=[];o=[];Q=[];one=vo[0]=='mz/bk.wav' and vo[2]>4 # ختام مازن كاملاً من تسجيل واحد متصل
     for c in sc:
         s=c['s'];y=(s.update(y=370,z1=min(s['z1'],150),z2=min(s['z2'],160)) or round(370+s['z1']*1.43+s['z2']*1.44)) if c.get('top') else FIT2(s);d=s['d'];EL.append([c['en'],round(t+.12,2),round(t+d-.02,2),y,min(54,round(54*37/len(c['en'])))]);o+=[[x[0],round(t+x[1],2)]+list(x[2:]) for x in c['fx']];Q.append(s);t+=d
-    k=len(Q);film(n,Q,end,cover=cover,blur=blur,endd=4.35,endw=[.18,.75],mz=[(*vo,k,.14),('mz/bk.wav',2.18,4.73,k,1.62)],v4=dict(open='none',txs=['none'],beats=[],fx=o))
+    k=len(Q);film(n,Q,end,cover=cover,blur=blur,endd=5.05 if one else 4.35,endw=[.18,.75],mz=[(*vo,k,.14)]+([] if one else [('mz/bk.wav',2.18,4.73,k,1.62)]),v4=dict(open='none',txs=['none'],beats=[],fx=o))
     D=json.load(open(f'f{n}/conf.json'))['D'];e=round(t,2)
-    EL+=[[ende,e+.3,D-.05,985,46],['Message us to book your Makkah hotel',e+1.7,D-.05,1150,40],['Link in bio',e+2.6,D-.05,1492,38]]
+    EL+=[[ende,e+.3,D-.05,985,46],['Message us to book your Makkah hotel',e+(2.1 if one else 1.7),D-.05,1150,40],['Link in bio',e+2.6,D-.05,1492,38]]
     json.dump(dict(lines=EL,names=[],end=1),open(f'kit/en_{n}.json','w'),ensure_ascii=False,indent=0)
 
 SLAB="{const d=el(s,'t','left:260px;top:470px;width:700px;height:380px','<svg viewBox=\"0 0 700 380\" width=\"700\" height=\"380\"><defs><linearGradient id=\"mg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#DCE6F7\"/></linearGradient></defs><path d=\"M150 40H610L500 190H40Z\" fill=\"url(#mg)\"/><path d=\"M40 190H500V300H40Z\" fill=\"#C3D1EA\"/><path d=\"M500 190L610 40V150L500 300Z\" fill=\"#9FB3D8\"/><path d=\"M180 80C260 110 300 60 380 110S470 150 520 100M110 150C200 130 240 170 330 150\" fill=\"none\" stroke=\"#B7C6E3\" stroke-width=\"5\"/></svg>');const m=el(s,'t','left:95px;top:640px;width:180px;height:150px;text-align:center;direction:ltr;font-weight:900;font-size:60px;line-height:150px;color:#fff;text-shadow:0 4px 18px rgba(5,10,35,.8)','5 cm');const b=el(s,'t','left:284px;top:662px;width:8px;height:108px;background:#2884FF;border-radius:4px','');an.push(t=>{const u=t-R(.1),v=t-R(.55);d.style.opacity=cl(u/.1);d.style.transform='translateY('+(-240*Math.exp(-Math.max(0,u)*9))+'px)';m.style.opacity=b.style.opacity=cl(v/.12);b.style.transform='scaleY('+cl(v/.2)+')'})}"
@@ -28,7 +28,7 @@ if __name__=='__main__':
   C(2.2,('n7/raw/19.mp4',5.2),'سماكته','*5 *سنتي',(.12,.7,1.0),'5 cm thick',tx='rise',tr='u',mv='none',js=SLAB,fx=[('boommetal',.3,.7),('hit',.7,.5)]),
   C(2.4,('pxn/35189259.mp4',1),'بالليل يمتص','*الرطوبة',(.12,.6,1.15),'At night it absorbs moisture',tr='d',js=DROP(0),fx=[('whlow',.1,.4),('hit',1.15,.5)]),
   C(2.5,('n7/raw/17.mp4',0),'وبالنهار يطلّعها','*ويبقى *بارد',(.12,.65,1.3,1.6),'By day it releases it and stays cool',tr='i',js=DROP(1),fx=[('ris1',.4,.35),('boomcin',1.3,.75)])],
-  ('أرسلها *لأهلك','قبل العمرة'),'Send it to your family before Umrah',(0,1.2,'ليش أرض الحرم','باردة؟',150,230,1130),('mz/bk.wav',0,1.9),blur=())
+  ('أرسلها *لأهلك','قبل العمرة'),'Send it to your family before Umrah',(0,1.2,'ليش أرض الحرم','باردة؟',150,230,1130),('mz/bk.wav',0,4.73),blur=())
  # 176: عكاظ 16 أغسطس 2026 (عربات التحلل من النسك المجانية، عند باب المروة، على مدار الساعة، للرجال والنساء)
  MK('176',[
   C(2.6,('pxn/k1.mp4',.3),'حلاقة *مجاناً','عند الحرم!',(.12,.55,1.2,1.4),'Free haircut at the Haram!',tr='h',fx=[('shut',.12,.7),('hit',.55,.7),('shut',.95,.4)]),
