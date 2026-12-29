@@ -2,7 +2,7 @@ import sys;sys.path.insert(0,'kit')
 # نسخ مازن الثنائية (29 ديسمبر 2026): 125 128 147 بالنطق المصحح (mz4) وختام «ولحجز فندقكْ» الجديد، عربي وإنجليزي (en_NN.json). الصوت متصل كما سُجّل، وكل مشهد يبدأ مع جملته، وكل كلمة مع نطقها. ثم ختام البنك
 _w=open('kit/batchW.py').read();exec(_w.split('# 125 أفشل طريقة')[0])
 exec(_w[_w.index('# 128 نفس الغرفة'):_w.index('def NR(')])
-T0=.12;BK=(0,2.76);import json;Y0=1180
+T0=.12;BK=(2.18,4.73);import json;Y0=1180
 def FIT2(s):
     'العربي أعلى قليلاً ليتسع للإنجليزي تحته. يرجع موضع الإنجليزي'
     if not s.get('l1'):return None
@@ -21,7 +21,7 @@ def VZ(n,k,sc,end,ew,te,cover,blur=(),en=(),ende='',names=()):
     for i,(x,s) in enumerate(zip(en,L)):
         y=FIT2(s);tx_,y=(x if isinstance(x,tuple) else (x,y));EN.append([tx_,round(st[i]+.12,2),round(st[i+1]-.02,2),y,min(54,round(54*37/max(1,max(map(len,tx_.split('<br>'))))))])
     e=st[-1];lag=round(te+T0-e+.35,2)
-    film(n,L,end,cover=cover,blur=blur,endd=round(lag+2.76+.4,2),endw=[round(x+T0-e,2) for x in ew],mz=[(f'mz4/{n}.wav',0,te+.1,0,T0),('mz4/bk.wav',*BK,len(L),lag)],v4=dict(open='none',txs=['none'],beats=[],fx=[[c[0],c[1],round((c[2] if len(c)>2 else .5)*.6,2)]+c[3:] for c in o]))
+    film(n,L,end,cover=cover,blur=blur,endd=round(lag+BK[1]-BK[0]+.4,2),endw=[round(x+T0-e,2) for x in ew],mz=[(f'mz4/{n}.wav',0,te+.1,0,T0),('mz/bk.wav',*BK,len(L),lag)],v4=dict(open='none',txs=['none'],beats=[],fx=[[c[0],c[1],round((c[2] if len(c)>2 else .5)*.6,2)]+c[3:] for c in o]))
     ENDEN(n,EN,e,json.load(open(f'f{n}/conf.json'))['D'],ende,names)
 def ENDEN(n,EN,e,D,ende,names=()):
     EN+=[[ende,round(e+.3,2),round(D-.05,2),985,46],['Message us to book your Makkah hotel',round(e+1.5,2),round(D-.05,2),1150,40],['Link in bio',round(e+2.5,2),round(D-.05,2),1492,38]]

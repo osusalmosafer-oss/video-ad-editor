@@ -25,8 +25,8 @@ SC(2.0,('w2/m42h.mp4',0),'ومن هنا','تشوف *الحرم',(.14,.42,.75,1.2
 SC(2.45,('rm/g4.mp4',0),'ومن *مدخل *كونراد','بوابة *3',(.14,.5,.85,1.35,1.85),tx='box',tr='d',mv='none',z1=125,z2=200,fx=[('tog',.14,.4),('hit',1.85,.6)],vo=[(V,12.8,15.04,.1)])
 SC(1.5,('rm/rs2.mp4',.5),'تطلع','*للرومانسية',(.14,.62),tr='u',mv='push',z1=150,z2=175,fx=[('hit',.62,.6)],vo=[(V,15.2,16.47,.12)])
 SC(2.05,('rm/in2b.mp4',0),'*الدور *الثالث','كله له',(.14,.5,1.05,1.3),tx='flip',tr='w',mv='none',z1=160,z2=170,fx=[('tap',.5,.4),('hit',1.05,.5)],vo=[(V,16.65,18.46,.12)])
-# عربي + إنجليزي (29 ديسمبر): الإنجليزي تحت العربي، والختام بصوت مازن الجديد
-_m=open('kit/batchMZ2.py').read();exec("T0=.12;BK=(0,2.76);import json;Y0=1180\n"+_m[_m.index('def FIT2'):_m.index('R_=lambda')]+_m[_m.index('def ENDEN'):_m.index('def SH(')])
+# عربي + إنجليزي (29 ديسمبر): الإنجليزي تحت العربي، والختام بنطق «فندقك» المعتمد (mz/bk.wav)
+_m=open('kit/batchMZ2.py').read();exec("T0=.12;BK=(2.18,4.73);import json;Y0=1180\n"+_m[_m.index('def FIT2'):_m.index('R_=lambda')]+_m[_m.index('def ENDEN'):_m.index('def SH(')])
 EN_=['Where to eat in Jabal Omar',None,None,'Two entrances to the restaurants floor','Hyatt Regency','And Hilton Suites','Go up to the 4th floor','Get AlBaik','Or Al Tazaj','Find a table by the window','From here you can see the Haram','From the Conrad entrance, Gate 3','Go up to Al Romansiah','It has the whole 3rd floor']
 EL=[];t_=0
 for s_,x_ in zip(Q42,EN_):
@@ -35,8 +35,8 @@ for s_,x_ in zip(Q42,EN_):
         e_=1.82 if t_==0 else t_+s_['d']-.02
         EL.append([x_,round(t_+.12,2),round(e_,2),1625 if t_==0 else (y_ or 1535),min(54,round(54*37/len(x_)))])
     t_+=s_['d']
-n=len(Q42);MZ_+=[(V,18.74,19.95,n,.14),('mz4/bk.wav',0,2.76,n,1.42)]
-film('42',Q42,('احفظها','*لعمرتك'),cover=(10,1.3,'وين تتغدى','في جبل عمر؟',180,150,1120),blur=(13,),endd=4.45,endw=(.18,.75),mz=MZ_,v4=dict(open='none',txs=['none'],beats=[],fx=[[c[0],c[1],round(c[2]*.8,2)]+c[3:] for c in FX_]))
+n=len(Q42);MZ_+=[(V,18.74,19.95,n,.14),('mz/bk.wav',2.18,4.73,n,1.42)]
+film('42',Q42,('احفظها','*لعمرتك'),cover=(10,1.3,'وين تتغدى','في جبل عمر؟',180,150,1120),blur=(13,),endd=4.35,endw=(.18,.75),mz=MZ_,v4=dict(open='none',txs=['none'],beats=[],fx=[[c[0],c[1],round(c[2]*.8,2)]+c[3:] for c in FX_]))
 C=json.load(open('f42/conf.json'));C['rooms']=['cn_street']*len(C['rooms']);json.dump(C,open('f42/conf.json','w'),ensure_ascii=False)
 ENDEN('42',EL,t_,C['D'],'Save it for your Umrah')
 e=0
