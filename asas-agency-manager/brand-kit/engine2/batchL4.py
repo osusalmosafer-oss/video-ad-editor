@@ -22,8 +22,8 @@ if __name__=='__main__':
  MK('180',[
   C(2.7,('pxn/31944465.mp4',.2),'والدك ما يقدر','*يمشي *كثير؟',(.12,.5,.75,1.3,1.6),"Can't your father walk far?",tr='h',mv='none',fx=[('boomcin',.12,.85),('hit',1.3,.6)]),
   C(2.5,('pxn/8527587.mp4',10.0),'في الحرم عربات','*مجانية',(.12,.35,.8,1.35),'Free wheelchairs at the Haram',tr='x',mv='none',js=BS,fx=[('boombig',.15,.7),('hit',1.35,.6)]),
-  C(2.4,UP(282,1.3),'وين؟ في','*الساحة *الشرقية',(.12,.55,.95,1.3),'Where? The eastern courtyard',tx='box',tr='f',mv='none',fx=[('tog',.12,.5),('hit',.95,.6)]),
-  C(2.3,('pxn/8527587.mp4',13.2),'عند *جسر *الأرقم','وجسر الصفا',(.12,.45,.75,1.25,1.5),'At Al-Arqam and Safa bridges',tr='f',mv='none',js=BS,fx=[('tap',.45,.6)]),
+  C(2.4,('pxn/east.mp4',0),'وين؟ في','*الساحة *الشرقية',(.12,.55,.95,1.3),'Where? The eastern courtyard',tx='box',tr='f',mv='none',fx=[('tog',.12,.5),('hit',.95,.6)]),
+  C(2.3,('pxn/8527587.mp4',13.2),'عند *جسر *الأرقم','وجسر الصفا',(.12,.45,.75,1.25,1.5),'At Al-Arqam and Safa bridges',tr='f',mv='none',js=BS,fx=[('tap',.45,.6),('hit',1.25,.5),('tap',1.75,.4)]),
   C(2.1,UP(280,1.0),'وعند جسر','*الشبيكة',(.12,.45,.9),'And at Shubaikah bridge',tr='w',mv='none',fx=[('hit',.9,.6)]),
   C(2.2,('pxn/8527587.mp4',22.3),'وتدفها أنت','*بنفسك',(.12,.55,1.0),'You push it yourself',tx='side',tr='f',mv='none',js=BS,fx=[('swup',.1,.4),('hit',1.0,.5)]),
   C(2.5,('pxn/35189249.mp4',8.2),'تبغى أحد *يدفها؟','موجود، بأجر',(.12,.45,.8,1.35,1.7),'Need a pusher? Available for a fee',tr='w',mv='none',fx=[('tap',.8,.5),('hit',1.7,.5)])],
@@ -33,8 +33,8 @@ if __name__=='__main__':
   C(2.6,UP(901,.4),'لا تحط *زمزم','في شنطتك!',(.12,.35,.75,1.35,1.55),"Don't pack Zamzam in your suitcase!",tr='h',room='cn_lobby',mv='none',fx=[('boomdark',.12,.9),('hit',.75,.7)]),
   C(2.3,('pxn/18478923.mp4',.5),'ممنوع داخل','*الحقيبة *المشحونة',(.12,.55,1.0,1.4),'Not allowed in checked bags',tx='box',tr='x',room='cn_lobby',mv='none',fx=[('boomtight',.12,.8),('hit',1.0,.5)]),
   C(2.3,('pxn/18478923.mp4',5.5),'يفتحون شنطتك','*وتتأخر',(.12,.55,1.15),'They open your bag and you get delayed',tr='w',room='cn_lobby',mv='none',fx=[('hit',1.15,.7)]),
-  C(2.5,('pxn/33182811.mp4',.5),'اشحنه *لحاله','بشروط الطيران',(.12,.55,1.2,1.5),'Ship it separately, by airline rules',tr='f',room='dj_room',mv='none',js=BOX,fx=[('tog',.15,.6),('hit',.55,.6)]),
-  C(2.5,('pxn/31040837.mp4',2),'*والباور بنك؟','في شنطة اليد فقط',(.12,.5,1.1,1.25,1.55,1.75),'Power bank? Hand bag only',tr='w',room='dj_room',mv='none',js=PWR,fx=[('tog',.15,.6),('hit',1.1,.5)]),
+  C(2.5,('pxn/33182811.mp4',.5),'اشحنه *لحاله','بشروط الطيران',(.12,.55,1.2,1.5),'Ship it separately, by airline rules',tr='f',room='dj_room',mv='none',js=BOX,fx=[('tog',.15,.6),('hit',.55,.6),('tap',1.2,.6),('sw2',1.75,.35)]),
+  C(2.5,('pxn/31040837.mp4',2),'*والباور بنك؟','في شنطة اليد فقط',(.12,.5,1.1,1.25,1.55,1.75),'Power bank? Hand bag only',tr='w',room='dj_room',mv='none',js=PWR,fx=[('tog',.15,.6),('tap',.55,.5),('hit',1.1,.5),('tap',1.75,.6)]),
   C(2.5,('pxn/37130582.mp4',.6),'وكن في المطار','قبل رحلتك *بأربع *ساعات',(.12,.35,.5,1.05,1.25,1.5,1.7),'Be at the airport 4 hours early',tx='rise',tr='d',room='cn_lobby',mv='none',js=BS,fx=[('clock',.6,.6,0),('clock',1.0,.6,1),('hit',1.4,.7)])],
   ('احفظها','*لعمرتك'),'Save it for your Umrah',(0,1.0,'لا تحط زمزم','في شنطتك!',185,190,1180),V42,blur=())
  CR('181',[(0,'1240:2204:920:1150'),(1,'1215:2160:1700:0'),(2,'1215:2160:150:0'),(5,'1215:2160:2000:0')])
