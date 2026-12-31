@@ -4,13 +4,14 @@ _l=open('kit/batchL4.py').read();exec(_l[:_l.index('\nif __name__')])
 def NM(n,L):
     p=f'kit/en_{n}.json';E=json.load(open(p));E['names']=L;json.dump(E,open(p,'w'),ensure_ascii=False,indent=0)
 if __name__=='__main__':
+ O=sys.argv[1:];_K=MK;_R=CR;_N=NM;MK=lambda n,*a,**k:(not O or n in O) and _K(n,*a,**k);CR=lambda n,L:(not O or n in O) and _R(n,L);NM=lambda n,L:(not O or n in O) and _N(n,L)
  MK('101',[
   C(2.7,UP(218,.2),'للحرم بـ','*4 *ريالات؟',(.12,.5,.8),'To the Haram for 4 riyals?',tr='h',room='cn_street',mv='none',fx=[('boomcin',.12,.85),('bus',.3,.5),('hit',.5,.7)]),
   C(2.3,UP(129,.1),'اسمها','*حافلات *مكة',(.12,.55,.9),"It's called Makkah Bus",tr='x',room='cn_street',mv='none',fx=[('boomtight',.55,.8),('hit',.9,.5),('bus',1.25,.5)]),
   C(2.2,UP(238,9.4),'اركب من','*مسجد *التنعيم',(.12,.45,.8,1.1),'Board at Taneem Mosque',tx='box',tr='f',room='haram',mv='none',fx=[('tog',.12,.5),('hit',.8,.6)]),
   C(2.4,UP(212,.1),'اشتر *التذكرة','من الكشك',(.12,.5,1.1,1.35),'Buy your ticket at the kiosk',tr='f',room='cn_street',mv='none',fx=[('tap',.5,.6),('hit',1.1,.5),('tap',1.6,.5)]),
   C(2.6,UP(234,2.4),'واركب باص','*12 *جرول',(.12,.45,.9,1.25),'Take bus 12 to Jarwal',tr='w',room='cn_street',mv='none',fx=[('bus',.15,.5),('boombig',.9,.7)]),
-  C(2.7,UP(119,.5),'وكمّل *مشي','للحرم',(.12,.5,1.1),'Then walk to the Haram',tx='rise',tr='d',room='haram',mv='none',fx=[('step',.2,.6,1),('step',.5,.6,-1),('step',.8,.6,1),('boomcin',1.1,.75)])],
+  C(2.7,UP(119,.5),'وكمّل *مشي','للحرم',(.12,.5,1.1),'Then walk to the Haram',tr='d',room='haram',mv='none',fx=[('step',.2,.6,1),('step',.5,.6,-1),('step',.8,.6,1),('boomcin',1.1,.75)])],
   ('احفظها','*لعمرتك'),'Save it for your Umrah',(0,2.2,'للحرم بكم؟','4 ريالات بس',190,170,1180),V42,blur=())
  CR('101',[(2,'660:1173:30:0'),(3,'500:889:0:391')])
  MK('157',[
