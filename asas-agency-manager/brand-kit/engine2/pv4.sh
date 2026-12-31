@@ -1,0 +1,2 @@
+# pv4.sh out id:t …  معاينة مقاطع النت بأبعادها
+o=$1; shift; rm -f fb/h/z_*; export L="$*"; i=100; for q in "$@"; do echo "$i $q"; i=$((i+1)); done | xargs -P 6 -L1 bash -c 'q=$1; ffmpeg -nostdin -v error -y -ss ${q#*:} -i pxn/${q%:*}.mp4 -frames:v 1 -vf "scale=300:300:force_original_aspect_ratio=decrease,pad=300:300,drawtext=text=${q%:*}_${q#*:}:fontsize=20:fontcolor=yellow:box=1:boxcolor=black" fb/h/z_$0.jpg'; ffmpeg -v error -y -start_number 100 -i fb/h/z_%d.jpg -vf tile=7x4 -frames:v 1 $o

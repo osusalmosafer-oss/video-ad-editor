@@ -1,0 +1,76 @@
+{
+"lines": [
+[
+"Driving to Makkah in Ramadan?",
+0.12,
+2.78,
+1625,
+54
+],
+[
+"Where do you park?",
+2.92,
+4.68,
+1512,
+54
+],
+[
+"From Jeddah: Zaidi, Laith, Nawariyah",
+4.82,
+7.58,
+1641,
+54
+],
+[
+"From Taif: Sharai, Hada",
+7.72,
+10.08,
+1641,
+54
+],
+[
+"From Madinah: Nawariyah",
+10.22,
+12.38,
+1641,
+54
+],
+[
+"Then take the bus to the Haram",
+12.52,
+14.88,
+1625,
+54
+],
+[
+"Or stay close and skip the trip",
+15.02,
+17.68,
+1625,
+54
+],
+[
+"Save it for your Umrah",
+18.0,
+22.0,
+985,
+46
+],
+[
+"Message us to book your Makkah hotel",
+19.4,
+22.0,
+1150,
+40
+],
+[
+"Link in bio",
+20.3,
+22.0,
+1492,
+38
+]
+],
+"names": [],
+"end": 1
+}
