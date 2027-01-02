@@ -12,7 +12,7 @@ fx=[('boomcin',.12,.85),('hit',.55,.6),('hit',1.35,.5)]
 for g,a,b,_,_ in HG:
     fx.append(('boombig',a-.3,.6))
     for i in range(len(g)):fx.append(('tap' if i%2 else 'tog',a+i*G.ST,.6))
-fx+=[('boomcin',G.Q-.2,.75),('hit',G.Q+.8,.5),('tap',G.Q+1.6,.4)]
+fx+=[('boomcin',G.Q-.2,.75),('hit',G.Q+.8,.5),('tap',G.Q+1.6,.5),('tog',G.Q+2.15,.5),('tap',G.Q+2.7,.5),('hit',G.Q+3.1,.4)]
 MK('185',[C(G.D,('aer/base2.mp4',0),'أ',None,(.1,),'x',mv='none',tr='h',room='haram',fx=fx)],('احفظها','*لعمرتك'),'Save it for your Umrah',(0,.6,'وين فندقك','حول الحرم؟',170,170,330),V42,blur=())
 def done():
     p='f185/ov.html';h=open(p).read();i=h.index('two(S[0]');e=h.index('\n',i);h=h[:i]+h[e+1:]

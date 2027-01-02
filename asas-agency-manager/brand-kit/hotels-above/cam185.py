@@ -7,7 +7,7 @@ ST=.62;A0=3.1;A1=A0+9*ST+.15;B0=A1+.75;B1=B0+5*ST+.15;C0=B1+.75;C1=C0+5*ST+.15;Q
 def at(c,wd,sy=900):  # مركز c يظهر عند y=sy
     return (c[0],c[1]+(960-sy)*wd/1080,wd)
 O=px(21.4214,39.8230)
-K=[(0,at(O,4350,1140)),(2.35,at(O,4000,1140)),(A0+.05,at(s(840,830),1760)),(A1,at(s(840,830),1640)),(B0,at(w(1060,1360),1450)),(B1,at(w(1060,1360),1370)),(C0,at(v(690,760),1400,965)),(C1,at(v(690,760),1330,965)),(Q-.05,at(O,4000,1140)),(D+.1,at(O,4250,1140))]
+K=[(0,at(O,4350,1210)),(2.35,at(O,4000,1210)),(A0+.05,at(s(840,830),1760)),(A1,at(s(840,830),1640)),(B0,at(w(1060,1360),1450)),(B1,at(w(1060,1360),1370)),(C0,at(v(690,760),1400,965)),(C1,at(v(690,760),1330,965)),(Q-.05,at(O,4000,1210)),(D+.1,at(O,4250,1210))]
 def cam(t):
     for (a,p),(b,q) in zip(K,K[1:]):
         if t<=b:
@@ -17,12 +17,12 @@ def cam(t):
     return K[-1][1]
 if __name__=='__main__':
     import cv2,subprocess as sp
-    im=cv2.imread('aer/e19.png');pyr=[im]
+    im=cv2.imread('aer/e19n.png');N=1024;pyr=[im]
     for i in range(3):pyr.append(cv2.pyrDown(pyr[-1]))
     o=sp.Popen('ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s 1080x1920 -r 60 -i - -c:v libx264 -crf 12 -preset veryfast -pix_fmt yuv420p -vf scale=out_color_matrix=bt709 -colorspace bt709 -color_primaries bt709 -color_trc bt709 aer/base2.mp4'.split(),stdin=sp.PIPE)
     lut=np.clip(np.arange(256)*1.06+3,0,255).astype(np.uint8)
     for n in range(int((D+1.5)*60)):
-        x,y,W=cam(n/60);z=1080/W;l=min(3,max(0,int(math.log2(1/z)+.35))) if z<1 else 0;k=z*2**l;r=2**l
+        x,y,W=cam(n/60);y+=N;assert y-960*W/1080>0 and y+960*W/1080<im.shape[0] and x-W/2>0 and x+W/2<im.shape[1],(n,x,y,W);z=1080/W;l=min(3,max(0,int(math.log2(1/z)+.35))) if z<1 else 0;k=z*2**l;r=2**l
         M=np.float32([[k,0,540-k*x/r],[0,k,960-k*y/r]])
         o.stdin.write(lut[cv2.warpAffine(pyr[l],M,(1080,1920),flags=cv2.INTER_LINEAR if k<1 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)].tobytes())
     o.stdin.close();o.wait()
