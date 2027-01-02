@@ -1,12 +1,12 @@
 # توزيع أسماء الفنادق على الصورة الثابتة بلا تراكب ولا تقاطع
 import math,random,json,sys
-S=.4337;X0=640;Y0=600
+S=.4337;X0=665;Y0=600
 # المفتاح: عربي، إنجليزي، نقطة المبنى في الصورة الأصلية، العرض، خلف مبنى آخر
 H={'fairmont':('فيرمونت','Fairmont',885,480,170,0),'qibla':('سويس أوتيل مكة','Swissôtel Makkah',770,1560,262,0),'hajar':('موفنبيك هاجر','Mövenpick Hajar',925,1560,226,0),
 'pullman':('بولمان زمزم','Pullman ZamZam',1085,1290,212,0),'maqam':('سويس أوتيل المقام','Swissôtel Al Maqam',1247,1302,300,0),'marwa':('المروة ريحان','Al Marwa Rayhaan',1150,1425,218,0),'raffles':('رافلز','Raffles',1310,1378,232,1),
 'safwah':('أبراج الصفوة','Al Safwah Towers',1160,1850,216,0),'mtowers':('أبراج مكة','Makkah Towers',1540,1675,180,0),'jumeirah':('جميرا','Jumeirah',1525,1480,122,0),
 'conrad':('كونراد','Conrad',1700,1460,222,1),'hyatt':('حياة ريجنسي','Hyatt Regency',1888,1460,214,1),'hsuites':('هيلتون الأجنحة','Hilton Suites',2035,1450,240,0),'tawhid':('دار التوحيد','Dar Al Tawhid',1962,1592,196,0),'address':('العنوان','Address',2338,1215,140,0),'hconv':('هيلتون المؤتمرات','Hilton Convention',2520,1415,266,0),
-'dtree':('دبل تري','DoubleTree',2610,1290,142,0),'marriott':('ماريوت','Marriott',2680,1420,140,0),'anjum':('أنجم','Anjum',2877,1430,112,0),'sheraton':('شيراتون','Sheraton',3062,1445,158,0)}
+'dtree':('دبل تري','DoubleTree',2610,1290,142,0),'marriott':('ماريوت','Marriott',2680,1420,140,0),'anjum':('أنجم','Anjum',2877,1430,112,0),'sheraton':('شيراتون','Sheraton',3105,1446,158,0),'tilal':('تلال','Tilal',3025,1450,100,0)}
 SM={'maqam':32,'qibla':32,'hconv':32,'hsuites':34,'raffles':33,'conrad':34,'hyatt':34,'marwa':34,'pullman':34}
 _w=json.load(open('aer/w185.json'));H={k:v[:4]+(round((_w[k]-26)*SM.get(k,36)/36)+26,v[5]) for k,v in H.items()}
 K=list(H);PH=78;HT={k:PH+(74 if H[k][5] else 0) for k in H};D={k:((H[k][2]-X0)*S,Y0+H[k][3]*S) for k in K}
@@ -51,7 +51,7 @@ def one(k,P):
     return c
 def solve(seed,n=48000):
     R=random.Random(seed);rows=lambda k:LOW if k in BOT else ([r+43 for r in UP[:-1]] if H[k][5] else UP)
-    def rp(k):return (725,1292) if k=='tawhid' else (min(max(D[k][0]+R.gauss(0,130),24+H[k][4]/2),1056-H[k][4]/2),R.choice(rows(k)))
+    def rp(k):return (714,1292) if k=='tawhid' else (min(max(D[k][0]+R.gauss(0,130),24+H[k][4]/2),1056-H[k][4]/2),R.choice(rows(k)))
     P={k:rp(k) for k in K};O={k:one(k,P) for k in K};Q={(i,j):pair(K[i],K[j],P) for i in range(len(K)) for j in range(i+1,len(K))}
     cost=sum(O.values())+sum(Q.values());best=(cost,dict(P))
     for it in range(n):

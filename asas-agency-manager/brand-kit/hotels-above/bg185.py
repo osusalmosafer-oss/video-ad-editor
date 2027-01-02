@@ -1,6 +1,6 @@
 # الصورة الثابتة: Saudipics (CC BY-SA 4.0)، قص بلا تكبير، والسماء ممدودة لفوق بلونها
 import cv2,numpy as np
-i=cv2.imread('ph/k1.jpg').astype(np.float32);S=.4337;X0=640;Y0=600;w=int(1080/S)
+i=cv2.imread('ph/k1.jpg').astype(np.float32);S=.4337;X0=665;Y0=600;w=int(1080/S)
 a=i[:,X0:X0+w];h=round(a.shape[0]*S);a=cv2.resize(a,(1080,h),interpolation=cv2.INTER_AREA)
 b=cv2.GaussianBlur(a,(0,0),1.1);a=np.clip(a+.55*(a-b),0,255)
 # إزالة الضباب: تباين أعلى ولون أدفى للمباني
