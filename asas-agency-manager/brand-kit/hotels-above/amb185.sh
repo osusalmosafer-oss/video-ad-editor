@@ -1,0 +1,4 @@
+cd /tmp/claude-0/s/416931145637/scratchpad; F=d4/185-fanadeq-hawl-alharam.mp4
+ffmpeg -nostdin -v error -y -i up/119.mp4 -i up/119.mp4 -filter_complex "[0:a]atrim=0.4:14.4,asetpts=PTS-STARTPTS[a];[1:a]atrim=1.5:9,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=2.5:c1=qsin:c2=qsin,highpass=f=110,afftdn=nr=6:nf=-45,acompressor=threshold=-38dB:ratio=3:attack=20:release=300,atrim=0:18,afade=t=in:d=0.1,afade=t=out:st=17.85:d=0.15[o]" -map "[o]" -ar 48000 aer/am.wav
+L=$(ffmpeg -nostdin -i aer/am.wav -af ebur128 -f null - 2>&1 | grep "I:" | tail -1 | awk '{print $2}'); G=$(python3 -c "print(round(-20-($L),2))"); echo $L $G
+ffmpeg -nostdin -v error -y -i $F -i aer/am.wav -map 0:v -map 1:a -c:v copy -af "volume=${G}dB,alimiter=limit=0.7:level=false" -c:a aac -b:a 192k -t 18 -movflags +faststart f185/n.mp4 && mv f185/n.mp4 $F
