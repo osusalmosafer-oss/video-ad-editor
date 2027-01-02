@@ -38,4 +38,4 @@ def done():
     open(p,'w').write(h[:j]+w+h[j:])
 if __name__=='__main__':
     E=json.load(open('kit/en_185.json'));E['lines']=[];json.dump(E,open('kit/en_185.json','w'),ensure_ascii=False,indent=0)
-    import subprocess;subprocess.run(['python3','kit/en.py','185'],check=True);done();c=json.load(open('f185/conf.json'));c['hits']=[];c['vo']=[];c['ambg']=1.0;json.dump(c,open('f185/conf.json','w'));print(json.load(open('f185/conf.json'))['D'])
+    import subprocess;subprocess.run(['python3','kit/en.py','185'],check=True);done();g=open('f185/cfg.py').read();assert "'n', 1, 1.05" in g;open('f185/cfg.py','w').write(g.replace("'n', 1, 1.05","'n', 1, 1"));c=json.load(open('f185/conf.json'));c['hits']=[];c['vo']=[];c['ambg']=1.0;json.dump(c,open('f185/conf.json','w'));print(json.load(open('f185/conf.json'))['D'])
